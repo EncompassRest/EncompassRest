@@ -294,6 +294,43 @@ namespace EncompassRest.Tests
         }
 
         [TestMethod]
+        public async Task Schema_GetVirtualFieldsV3Raw_UsesV3Route()
+        {
+            HttpRequestMessage request = null;
+            var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test/" });
+            client.AccessToken.Token = "token";
+            client.SetPrimaryHandler(new RecordingHandler(message =>
+            {
+                request = message;
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[{\"id\":\"FICO\"}]") };
+            }));
+
+            var json = await client.Schema.GetVirtualFieldsV3RawAsync("instanceSpecifierType=None");
+
+            Assert.AreEqual(HttpMethod.Get, request.Method);
+            Assert.AreEqual("https://example.test/encompass/v3/schemas/loan/virtualFields?instanceSpecifierType=None", request.RequestUri.AbsoluteUri);
+            Assert.AreEqual("[{\"id\":\"FICO\"}]", json);
+        }
+
+        [TestMethod]
+        public void LoanFieldDescriptors_GetFieldIdPattern_UsesLastInstanceSpecifier()
+        {
+            Assert.AreEqual("IR{0:00}64", LoanFieldDescriptors.GetFieldIdPattern("IRNN64"));
+            Assert.AreEqual("NBOC{0:00}01", LoanFieldDescriptors.GetFieldIdPattern("NBOCNB01"));
+            Assert.AreEqual("FANNIEIC{0:00}01", LoanFieldDescriptors.GetFieldIdPattern("FANNIEICNN01"));
+            Assert.AreEqual("INVESTORCONN{0:00}04", LoanFieldDescriptors.GetFieldIdPattern("INVESTORCONNNN04"));
+        }
+
+        [TestMethod]
+        public void LoanFieldDescriptors_EmbeddedPatternsHaveOneInstanceSpecifier()
+        {
+            foreach (var fieldId in new[] { "FANNIEIC0101", "INVESTORCONN0104", "IR0164" })
+            {
+                Assert.IsNotNull(LoanFieldDescriptors.StandardFields[fieldId], fieldId);
+            }
+        }
+
+        [TestMethod]
         public async Task Webhook_GetEvents_EmptyWhenNoEventsFound()
         {
             var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test/" });

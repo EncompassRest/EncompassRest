@@ -141,6 +141,14 @@ namespace EncompassRest.Schema
         /// Gets a page of V3 standard field definitions. <paramref name="start"/> and <paramref name="limit"/> are required.
         /// </summary>
         Task<string> GetStandardFieldsV3RawAsync(int start, int limit, string? ids = null, CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Gets the V3 virtual field definitions as raw JSON.
+        /// </summary>
+        /// <param name="queryString">The query string to include in the request, e.g. <c>instanceSpecifierType</c> or <c>virtualFieldTypes</c>.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+        /// <returns></returns>
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/reference/get-virtual-fields">V3 Get Virtual Fields</see>.</remarks>
+        Task<string> GetVirtualFieldsV3RawAsync(string? queryString = null, CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -271,5 +279,8 @@ namespace EncompassRest.Schema
             }
             return SendFullUriAsync(HttpMethod.Get, $"{Client.BaseAddress}encompass/v3/schemas/loan/standardFields", query.ToString(), null, nameof(GetStandardFieldsV3RawAsync), null, cancellationToken, ReadAsStringFunc);
         }
+
+        /// <inheritdoc/>
+        public Task<string> GetVirtualFieldsV3RawAsync(string? queryString = null, CancellationToken cancellationToken = default) => SendFullUriAsync(HttpMethod.Get, $"{Client.BaseAddress}encompass/v3/schemas/loan/virtualFields", queryString, null, nameof(GetVirtualFieldsV3RawAsync), null, cancellationToken, ReadAsStringFunc);
     }
 }
