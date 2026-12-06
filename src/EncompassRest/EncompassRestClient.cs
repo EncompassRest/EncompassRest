@@ -107,6 +107,14 @@ namespace EncompassRest
         /// </summary>
         IWebhook Webhook { get; }
         /// <summary>
+        /// The Resource Lock Apis.
+        /// </summary>
+        ResourceLocks.IResourceLocks ResourceLocks { get; }
+        /// <summary>
+        /// V3 Loan Apis. Prefer these for new integrations. V1 loan routes remain available on <see cref="Loans"/>.
+        /// </summary>
+        Loans.V3.ILoansV3 LoansV3 { get; }
+        /// <summary>
         /// Property for sharing common cache between multiple clients such as custom field descriptors.
         /// </summary>
         CommonCache CommonCache { get; }
@@ -243,6 +251,7 @@ namespace EncompassRest
         private int _timeoutRetryCount;
 
         private HttpClient? _httpClient;
+        private HttpMessageHandler? _primaryHandler;
         private Loans.Loans? _loans;
         private Schema.Schema? _schema;
         private Webhook.Webhook? _webhook;
@@ -258,6 +267,8 @@ namespace EncompassRest
         private Calculators.Calculators? _calculators;
         private BaseApiClient? _baseApiClient;
         private EFolder.EFolder? _eFolder;
+        private Loans.V3.LoansV3? _loansV3;
+        private bool _usesExternalHttpPipeline;
 
         #region Properties
         /// <summary>
@@ -268,7 +279,7 @@ namespace EncompassRest
         IAccessToken IEncompassRestClient.AccessToken => AccessToken;
 
         /// <inheritdoc/>
-        public TokenExpirationHandling TokenExpirationHandling => _tokenInitializer != null ? TokenExpirationHandling.RetrieveNewToken : TokenExpirationHandling.Default;
+        public TokenExpirationHandling TokenExpirationHandling => _tokenInitializer != null || _usesExternalHttpPipeline ? TokenExpirationHandling.RetrieveNewToken : TokenExpirationHandling.Default;
 
         /// <inheritdoc/>
         public TimeSpan Timeout { get; }
@@ -405,7 +416,10 @@ namespace EncompassRest
 
         IContacts IEncompassRestClient.Contacts => Contacts;
 
-        internal ResourceLocks.ResourceLocks ResourceLocks
+        /// <summary>
+        /// The Resource Lock Apis.
+        /// </summary>
+        public ResourceLocks.ResourceLocks ResourceLocks
         {
             get
             {
@@ -512,6 +526,22 @@ namespace EncompassRest
 
         IEFolder IEncompassRestClient.EFolder => EFolder;
 
+        /// <summary>
+        /// V3 Loan Apis.
+        /// </summary>
+        public Loans.V3.LoansV3 LoansV3
+        {
+            get
+            {
+                var loans = _loansV3;
+                return loans ?? Interlocked.CompareExchange(ref _loansV3, (loans = new Loans.V3.LoansV3(this)), null) ?? loans;
+            }
+        }
+
+        Loans.V3.ILoansV3 IEncompassRestClient.LoansV3 => LoansV3;
+
+        ResourceLocks.IResourceLocks IEncompassRestClient.ResourceLocks => ResourceLocks;
+
         /// <inheritdoc/>
         public CommonCache CommonCache { get; }
 
@@ -522,7 +552,7 @@ namespace EncompassRest
                 var httpClient = _httpClient;
                 if (httpClient == null)
                 {
-                    httpClient = new HttpClient(new RetryHandler(this, _tokenInitializer != null))
+                    httpClient = new HttpClient(new RetryHandler(this, _tokenInitializer != null, _primaryHandler))
                     {
                         Timeout = Timeout
                     };
@@ -588,6 +618,11 @@ namespace EncompassRest
             ApiResponse?.Invoke(this, new ApiResponseEventArgs(response));
         }
 
+        internal void InvokeTimeoutRetry(HttpRequestMessage request, HttpResponseMessage response, int retryCount)
+        {
+            TimeoutRetry?.Invoke(this, new TimeoutRetryEventArgs(request, response, retryCount));
+        }
+
         internal EncompassRestClient(ClientParameters parameters, Func<TokenCreator, Task<string>>? tokenInitializer = null)
         {
             Timeout = parameters.Timeout > TimeSpan.Zero ? parameters.Timeout : TimeSpan.FromSeconds(100);
@@ -598,6 +633,27 @@ namespace EncompassRest
             CommonCache = (parameters.CommonCache ??= new CommonCache());
             UndefinedCustomFieldHandling = parameters.UndefinedCustomFieldHandling;
             BaseAddress = (parameters.BaseAddress?.Length ?? 0) == 0 ? "https://api.elliemae.com/" : parameters.BaseAddress!;
+        }
+
+        /// <summary>
+        /// Creates a client that sends requests through HTTP clients supplied by the caller, typically <see cref="System.Net.Http.IHttpClientFactory"/>.
+        /// The API client is expected to apply the bearer token and retry policy itself.
+        /// </summary>
+        internal EncompassRestClient(ClientParameters parameters, HttpClient httpClient, HttpClient tokenHttpClient)
+            : this(parameters, null)
+        {
+            _httpClient = httpClient;
+            _usesExternalHttpPipeline = true;
+            AccessToken.UseHttpClient(tokenHttpClient);
+        }
+
+        internal void SetPrimaryHandler(HttpMessageHandler handler)
+        {
+            if (_httpClient != null)
+            {
+                throw new InvalidOperationException("The HTTP client has already been created.");
+            }
+            _primaryHandler = handler;
         }
 
 #if IASYNC_DISPOSABLE
@@ -628,8 +684,8 @@ namespace EncompassRest
             private readonly bool _retryOnUnauthorized;
             private readonly SemaphoreSlim _semaphoreSlim = new SemaphoreSlim(1);
 
-            public RetryHandler(EncompassRestClient client, bool retryOnUnauthorized)
-                : base(new HttpClientHandler())
+            public RetryHandler(EncompassRestClient client, bool retryOnUnauthorized, HttpMessageHandler? innerHandler = null)
+                : base(innerHandler ?? new HttpClientHandler())
             {
                 _client = client;
                 _retryOnUnauthorized = retryOnUnauthorized;

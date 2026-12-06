@@ -118,12 +118,16 @@ namespace EncompassRest.Token
                 KeyValuePair.Create("code", authorizationCode)
             }, methodName, cancellationToken);
 
-        internal Task<string> GetTokenFromClientCredentialsAsync(string instanceId, string methodName, CancellationToken cancellationToken) => GetTokenAsync(new[]
+        internal Task<string> GetTokenFromClientCredentialsAsync(string instanceId, string methodName, CancellationToken cancellationToken) => GetTokenFromClientCredentialsAsync(instanceId, "lp", methodName, cancellationToken);
+
+        internal Task<string> GetTokenFromClientCredentialsAsync(string instanceId, string scope, string methodName, CancellationToken cancellationToken) => GetTokenAsync(new[]
             {
                 KeyValuePair.Create("grant_type", "client_credentials"),
-                KeyValuePair.Create("scope", "lp"),
+                KeyValuePair.Create("scope", scope),
                 KeyValuePair.Create("instance_id", instanceId)
             }, methodName, cancellationToken);
+
+        internal void UseHttpClient(HttpClient httpClient) => _tokenClient = httpClient;
 
         private async Task<string> GetTokenAsync(IEnumerable<KeyValuePair<string, string>> nameValueCollection, string methodName, CancellationToken cancellationToken)
         {

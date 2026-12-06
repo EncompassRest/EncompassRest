@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿#pragma warning disable CS1591
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using EncompassRest.Utilities;
@@ -6,7 +7,10 @@ using EnumsNET;
 
 namespace EncompassRest.ResourceLocks
 {
-    internal sealed class ResourceLocks : ApiObject
+    /// <summary>
+    /// The Resource Lock Apis. See <see href="https://developer.icemortgagetechnology.com/developer-connect/reference/get-resource-locks">Resource Locks</see>.
+    /// </summary>
+    public sealed class ResourceLocks : ApiObject, IResourceLocks
     {
         internal ResourceLocks(EncompassRestClient client)
             : base(client, "encompass/v1/resourceLocks")

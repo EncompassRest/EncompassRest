@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using EncompassRest.Utilities;
@@ -13,7 +14,7 @@ namespace EncompassRest.Contacts
     /// </summary>
     public sealed class BusinessContact : Contact
     {
-        private DirtyValue<BusinessContactCategory?>? _categoryId;
+        private DirtyValue<StringEnumValue<BusinessContactCategory>>? _categoryId;
         private DirtyList<BusinessCategoryField>? _categoryFields;
         private DirtyValue<string?>? _companyName;
         private DirtyValue<int?>? _fees;
@@ -22,10 +23,11 @@ namespace EncompassRest.Contacts
         private DirtyValue<bool?>? _noSpam;
 
         /// <summary>
-        /// The business category ID for the business contact.
+        /// The business category id. Known categories are available from <see cref="BusinessContactCategory"/>.
+        /// Custom categories configured in Encompass Settings are accepted as their id string.
         /// </summary>
-        [EnumFormat(EnumFormat.DecimalValue)]
-        public BusinessContactCategory? CategoryId { get => _categoryId; set => SetField(ref _categoryId, value); }
+        [JsonConverter(typeof(BusinessContactCategoryConverter))]
+        public StringEnumValue<BusinessContactCategory> CategoryId { get => _categoryId; set => SetField(ref _categoryId, value); }
 
         /// <summary>
         /// BusinessContact CategoryFields
@@ -108,6 +110,41 @@ namespace EncompassRest.Contacts
         [JsonConstructor]
         public BusinessContact()
         {
+        }
+    }
+
+    internal sealed class BusinessContactCategoryConverter : JsonConverter
+    {
+        public override bool CanConvert(Type objectType) => objectType == typeof(StringEnumValue<BusinessContactCategory>);
+
+        public override object ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
+        {
+            if (reader.TokenType == JsonToken.Null)
+            {
+                return new StringEnumValue<BusinessContactCategory>((string?)null);
+            }
+            var text = reader.Value?.ToString();
+            if (text != null && int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id) && Enum.IsDefined(typeof(BusinessContactCategory), id))
+            {
+                text = ((BusinessContactCategory)id).ToString();
+            }
+            return new StringEnumValue<BusinessContactCategory>(text);
+        }
+
+        public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
+        {
+            var text = value is StringEnumValue<BusinessContactCategory> enumValue ? enumValue.Value : value?.ToString();
+            if (text != null && Enums.TryParse(text, false, out BusinessContactCategory category, EnumFormat.Name, EnumFormat.EnumMemberValue))
+            {
+                writer.WriteValue((int)category);
+                return;
+            }
+            if (text != null && int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id))
+            {
+                writer.WriteValue(id);
+                return;
+            }
+            writer.WriteValue(text);
         }
     }
 }

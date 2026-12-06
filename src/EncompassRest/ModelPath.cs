@@ -176,6 +176,16 @@ namespace EncompassRest
                                 }
                                 break;
                             default:
+                                if (c == '%')
+                                {
+                                    Increment(ref i);
+                                    if (modelPath[i] != ']')
+                                    {
+                                        throw new ArgumentException("only digits in non-filter brackets");
+                                    }
+                                    segments.Add(new ArraySegment(this, wildcard: true));
+                                    break;
+                                }
                                 index = 0;
                                 while (char.IsDigit(c))
                                 {
@@ -600,9 +610,17 @@ namespace EncompassRest
 
             public ObjectFilter? Filter { get; }
 
+            public bool IsWildcard { get; }
+
             public ArraySegment(ModelPath path, int index)
                 : this(path, null, index)
             {
+            }
+
+            public ArraySegment(ModelPath path, bool wildcard)
+                : base(path)
+            {
+                IsWildcard = wildcard;
             }
 
             public ArraySegment(ModelPath path, ObjectFilter? filter, int? index = null)
@@ -664,6 +682,11 @@ namespace EncompassRest
                 }
 
                 var indexOffset = settings?.IndexOffset ?? Path.Context.DefaultIndexOffset;
+
+                if (IsWildcard && !Index.HasValue)
+                {
+                    return filteredList.Count > 0 ? filteredList[0] : null;
+                }
 
                 var index = (Index ?? indexOffset) - indexOffset;
                 if (index < filteredList.Count)
@@ -727,6 +750,10 @@ namespace EncompassRest
                     Path.Context.Settings.TryGetValue(GetPropertyPath(), out var settings);
                     var indexOffset = settings?.IndexOffset ?? Path.Context.DefaultIndexOffset;
                     index -= indexOffset;
+                }
+                if (IsWildcard && !index.HasValue)
+                {
+                    return "[%]";
                 }
                 return $"{(Filter != null ? $"[{(attributePath ? "?" : string.Empty)}({Filter.ToString(propertyNameTransformer, attributePath)})]" : string.Empty)}{(index.HasValue ? (attributePath ? (Filter == null ? $"/{index}" : string.Empty) : $"[{index}]") : string.Empty)}";
             }

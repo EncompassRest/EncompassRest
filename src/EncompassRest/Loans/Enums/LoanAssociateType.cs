@@ -1,4 +1,6 @@
-﻿namespace EncompassRest.Loans.Enums
+﻿using System;
+
+namespace EncompassRest.Loans.Enums
 {
     /// <summary>
     /// LoanAssociateType
@@ -10,8 +12,13 @@
         /// </summary>
         User = 0,
         /// <summary>
+        /// Group. Developer Connect names this associate type Group.
+        /// </summary>
+        Group = 1,
+        /// <summary>
         /// UserGroup
         /// </summary>
-        UserGroup = 1
+        [Obsolete("Use Group. Encompass Developer Connect names this associate type Group.")]
+        UserGroup = Group
     }
 }

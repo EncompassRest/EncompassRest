@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using EncompassRest.Utilities;
 
 namespace EncompassRest.Webhook
@@ -74,11 +75,11 @@ namespace EncompassRest.Webhook
             }
             if (StartTime != null)
             {
-                queryParameters.Add("startTime", StartTime?.ToString("o"));
+                queryParameters.Add("startTime", FormatTime(StartTime.Value));
             }
             if (EndTime != null)
             {
-                queryParameters.Add("endTime", EndTime?.ToString("o"));
+                queryParameters.Add("endTime", FormatTime(EndTime.Value));
             }
             if (Start != null)
             {
@@ -93,6 +94,20 @@ namespace EncompassRest.Webhook
                 queryParameters.Add("status", Status);
             }
             return queryParameters;
+        }
+
+        internal static string FormatTime(DateTime value)
+        {
+            // The events API returns 404 when the timestamp includes fractional seconds.
+            if (value.Kind == DateTimeKind.Local)
+            {
+                return value.ToString("yyyy-MM-ddTHH:mm:ssK", CultureInfo.InvariantCulture);
+            }
+            if (value.Kind == DateTimeKind.Utc)
+            {
+                return value.ToString("yyyy-MM-ddTHH:mm:ss'Z'", CultureInfo.InvariantCulture);
+            }
+            return value.ToString("yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture);
         }
     }
 }

@@ -4,7 +4,7 @@
 [![Build status](https://img.shields.io/azure-devops/build/tydude4christ/Public/1.svg?style=popout-square&logoColor=lightgray&logo=azuredevops)](https://dev.azure.com/tydude4christ/Public/_build?definitionId=1)
 
 # EncompassRest
-Encompass API Client Library for .NET Framework 4.5+ and .NET Standard 1.1+.
+Encompass API Client Library for .NET Standard 2.0+ and .NET 8+.
 
 ## Why does this exist?
 You may wonder why this library exists when Ellie Mae has provided their own [Encompass API .NET Language Bindings](https://github.com/EllieMae/developerconnect-dotnet-bindings).
@@ -109,7 +109,58 @@ using (var client = await EncompassRestClient.CreateFromAccessTokenAsync(
 ```
 
 ### Use `EncompassRestClient` object
-Use the various properties on `EncompassRestClient` such as `Loans`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate` to make Encompass API calls.
+Use the various properties on `EncompassRestClient` such as `Loans`, `LoansV3`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate` to make Encompass API calls. New integrations should prefer `LoansV3` and the other V3 routes. V1 routes that ICE has deprecated stay available and are marked obsolete.
+
+### Dependency injection
+Register the client with `Microsoft.Extensions.DependencyInjection`. The extension configures options, a named `IHttpClientFactory` client (`EncompassRest`), a separate token client, and `ILogger` through the HTTP pipeline. Inject `IEncompassRestClient` or `IEncompassRestClientProvider` when the first call should stay asynchronous.
+
+```c#
+services.AddEncompassRest(configuration.GetSection("EncompassRest"));
+```
+
+`AddEncompassRest` also accepts `IConfiguration` (section name `EncompassRest`) or a configuration delegate:
+
+```c#
+services.AddEncompassRest(options =>
+{
+    options.ApiClientId = "apiClientId";
+    options.ApiClientSecret = "apiClientSecret";
+    options.InstanceId = "BE11111111";
+    options.UserId = "user";
+    options.Password = "password";
+    // options.AuthenticationFlow = EncompassAuthenticationFlow.ClientCredentials;
+});
+
+public class LoanController
+{
+    private readonly IEncompassRestClientProvider _clientProvider;
+
+    public LoanController(IEncompassRestClientProvider clientProvider) => _clientProvider = clientProvider;
+
+    public async Task<string> GetRawLoanAsync(string loanId)
+    {
+        var client = await _clientProvider.GetClientAsync();
+        return await client.LoansV3.GetLoanRawAsync(loanId);
+    }
+}
+```
+
+```json
+{
+  "EncompassRest": {
+    "ApiClientId": "apiClientId",
+    "ApiClientSecret": "apiClientSecret",
+    "InstanceId": "BE11111111",
+    "UserId": "user",
+    "Password": "password",
+    "BaseAddress": "https://api.elliemae.com/",
+    "Timeout": "00:01:40",
+    "TimeoutRetryCount": 1
+  }
+}
+```
+
+The returned `IHttpClientBuilder` is the API client, so additional handlers can be added after `AddEncompassRest`. The client keeps that `HttpClient` for its lifetime and recycles connections on .NET 8+ through `SocketsHttpHandler.PooledConnectionLifetime`.
 
 ---
 

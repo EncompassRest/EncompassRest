@@ -129,13 +129,19 @@ namespace EncompassRest
         /// <inheritdoc/>
         public IEnumerable<string> Fields { get; }
 
-        internal Cursor(ApiObject apiObject, EncompassRestClient client, string? cursorId, int count, IEnumerable<string>? fields)
+        /// <summary>
+        /// When set, sent with each cursor page so archived loans stay included.
+        /// </summary>
+        internal bool? IncludeArchivedLoans { get; }
+
+        internal Cursor(ApiObject apiObject, EncompassRestClient client, string? cursorId, int count, IEnumerable<string>? fields, bool? includeArchivedLoans = null)
         {
             _apiObject = apiObject;
             Client = client;
             CursorId = cursorId;
             Count = count;
             Fields = fields ?? Array<string>.Empty;
+            IncludeArchivedLoans = includeArchivedLoans;
         }
 
         /// <inheritdoc/>
@@ -177,7 +183,7 @@ namespace EncompassRest
             {
                 queryParameters.Add("limit", limit.ToString());
             }
-            var content = JsonStreamContent.Create(new { Fields = fields ?? Fields });
+            var content = JsonStreamContent.Create(new { Fields = fields ?? Fields, IncludeArchivedLoans });
 
             return _apiObject.PostAsync<List<TItem>>(null, queryParameters.ToString(), content, nameof(GetItemsAsync), null, cancellationToken);
         }
@@ -205,7 +211,7 @@ namespace EncompassRest
             {
                 queryParameters.Add("limit", limit.ToString());
             }
-            var content = JsonStreamContent.Create(new { Fields = fields ?? Fields });
+            var content = JsonStreamContent.Create(new { Fields = fields ?? Fields, IncludeArchivedLoans });
 
             return _apiObject.PostRawAsync(null, queryParameters.ToString(), content, nameof(GetItemsRawAsync), null, cancellationToken);
         }

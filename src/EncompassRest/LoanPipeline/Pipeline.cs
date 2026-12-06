@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using EncompassRest.Utilities;
@@ -79,6 +80,15 @@ namespace EncompassRest.LoanPipeline
         /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
         /// <returns></returns>
         Task<string> ViewPipelineRawAsync(string parameters, string? queryString = null, CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Views the pipeline with the V3 route. <paramref name="start"/> and <paramref name="limit"/> are required by <c>POST /encompass/v3/loanPipeline</c>.
+        /// </summary>
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/reference/view-pipeline-with-pagination-1">V3 Loan Pipeline</see>.</remarks>
+        Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Views the V3 pipeline as raw JSON. <paramref name="queryString"/> must include start and limit.
+        /// </summary>
+        Task<string> ViewPipelineV3RawAsync(string parameters, string queryString, CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -148,7 +158,7 @@ namespace EncompassRest.LoanPipeline
                     }
                     cursorId = cursorIds.First();
                 }
-                return new LoanPipelineCursor(Client, cursorId, count, parameters.Fields);
+                return new LoanPipelineCursor(Client, cursorId, count, parameters.Fields, parameters.IncludeArchivedLoans);
             });
         }
 
@@ -193,6 +203,34 @@ namespace EncompassRest.LoanPipeline
             Preconditions.NotNullOrEmpty(parameters, nameof(parameters));
 
             return PostRawAsync(null, queryString, new JsonStringContent(parameters), nameof(ViewPipelineRawAsync), null, cancellationToken);
+        }
+
+        /// <inheritdoc/>
+        public Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, CancellationToken cancellationToken = default)
+        {
+            Preconditions.NotNull(parameters, nameof(parameters));
+            Preconditions.GreaterThanOrEquals(start, nameof(start), 0);
+            Preconditions.GreaterThan(limit, nameof(limit), 0);
+            var query = new QueryParameters();
+            query.Add("start", start.ToString());
+            query.Add("limit", limit.ToString());
+            if (!string.IsNullOrEmpty(include))
+            {
+                query.Add("include", include);
+            }
+            if (ignoreInvalidFields.HasValue)
+            {
+                query.Add("ignoreInvalidFields", ignoreInvalidFields.Value ? "true" : "false");
+            }
+            return SendFullUriAsync(HttpMethod.Post, $"{Client.BaseAddress}encompass/v3/loanPipeline", query.ToString(), JsonStreamContent.Create(parameters), nameof(ViewPipelineV3Async), null, cancellationToken, FuncCache<List<LoanPipelineData>>.ReadAsFunc);
+        }
+
+        /// <inheritdoc/>
+        public Task<string> ViewPipelineV3RawAsync(string parameters, string queryString, CancellationToken cancellationToken = default)
+        {
+            Preconditions.NotNullOrEmpty(parameters, nameof(parameters));
+            Preconditions.NotNullOrEmpty(queryString, nameof(queryString));
+            return SendFullUriAsync(HttpMethod.Post, $"{Client.BaseAddress}encompass/v3/loanPipeline", queryString, new JsonStringContent(parameters), nameof(ViewPipelineV3RawAsync), null, cancellationToken, ReadAsStringFunc);
         }
     }
 }

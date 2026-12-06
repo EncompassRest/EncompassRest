@@ -345,7 +345,17 @@ namespace EncompassRest.Webhook
         }
 
         /// <inheritdoc/>
-        public Task<List<WebhookEvent>> GetEventsAsync(WebhookEventOptions? options = null, CancellationToken cancellationToken = default) => GetAsync<List<WebhookEvent>>("events", options?.ToQueryParameters().ToString(), nameof(GetEventsAsync), null, cancellationToken);
+        public async Task<List<WebhookEvent>> GetEventsAsync(WebhookEventOptions? options = null, CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await GetAsync<List<WebhookEvent>>("events", options?.ToQueryParameters().ToString(), nameof(GetEventsAsync), null, cancellationToken).ConfigureAwait(false);
+            }
+            catch (EncompassRestException ex) when (ex.StatusCode == System.Net.HttpStatusCode.NotFound && ex.ResponseContent != null && ex.ResponseContent.IndexOf("No Events found", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                return new List<WebhookEvent>();
+            }
+        }
 
         /// <inheritdoc/>
         public Task<string> GetEventsRawAsync(string? queryString = null, CancellationToken cancellationToken = default) => GetRawAsync("events", queryString, nameof(GetEventsRawAsync), null, cancellationToken);

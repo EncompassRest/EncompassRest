@@ -1,3 +1,6 @@
+using EncompassRest.Utilities;
+using Newtonsoft.Json;
+
 namespace EncompassRest.Loans
 {
     /// <summary>
@@ -9,13 +12,15 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _leFields;
 
         /// <summary>
-        /// ElliUCDDetail cdFields
+        /// ElliUCDDetail cdFields. Encompass may return either a string or an object.
         /// </summary>
+        [JsonConverter(typeof(JsonValueOrStringConverter))]
         public string? cdFields { get => _cdFields; set => SetField(ref _cdFields, value); }
 
         /// <summary>
-        /// ElliUCDDetail leFields
+        /// ElliUCDDetail leFields. Encompass may return either a string or an object.
         /// </summary>
+        [JsonConverter(typeof(JsonValueOrStringConverter))]
         public string? leFields { get => _leFields; set => SetField(ref _leFields, value); }
     }
 }
