@@ -9,7 +9,7 @@ namespace EncompassRest.DependencyInjection
     public interface IEncompassRestClientFactory
     {
         /// <summary>
-        /// Creates a client using the configured options, named HTTP clients, and a fresh access token.
+        /// Returns the shared client, creating it on first use and retrieving an access token before the task completes.
         /// </summary>
         /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
         /// <returns></returns>
@@ -22,7 +22,7 @@ namespace EncompassRest.DependencyInjection
     public interface IEncompassRestClientProvider
     {
         /// <summary>
-        /// Returns the shared client. The first call retrieves an access token.
+        /// Returns the shared client. The first call retrieves an access token. Resolving <see cref="IEncompassRestClient"/> does not block and does not call Encompass.
         /// </summary>
         /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
         /// <returns></returns>

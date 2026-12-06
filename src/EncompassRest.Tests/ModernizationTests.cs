@@ -196,7 +196,7 @@ namespace EncompassRest.Tests
         [TestMethod]
         public void CustomStringField_IgnoresEchoedDateValue()
         {
-            var loan = new Loan();
+            var loan = new Loan(new EncompassRestClient(new ClientParameters("id", "secret")));
             var descriptor = new NonStandardFieldDescriptor("CUST01FV", LoanFieldDescriptors.CreateModelPath("Loan.CustomFields"), "Loan.CustomFields", "Custom", LoanFieldFormat.STRING, null, false);
             var field = new CustomLoanField(descriptor, loan);
             var custom = new CustomField
@@ -210,11 +210,114 @@ namespace EncompassRest.Tests
             loan.CustomFields.Add(custom);
 
             Assert.AreEqual("2020-01-01", field.Value);
+            BusinessContactCategory? category = new BusinessContact("Ada", "ada@example.com") { CategoryId = BusinessContactCategory.Appraiser }.CategoryId;
+            Assert.AreEqual(BusinessContactCategory.Appraiser, category);
 
             field.Value = "2024-05-06";
             Assert.AreEqual("2024-05-06", custom.StringValue);
             Assert.IsTrue(custom._stringValue.Dirty);
             Assert.IsFalse(custom._dateValue.Dirty);
+        }
+
+        [TestMethod]
+        public async Task LoansV3_CreateLoan_RequiresLoanFolder()
+        {
+            var client = new EncompassRestClient(new ClientParameters("id", "secret"));
+            var exception = await Assert.ThrowsExactlyAsync<ArgumentException>(() => client.LoansV3.CreateLoanAsync(new Loan(client)));
+            StringAssert.Contains(exception.Message, "LoanFolder");
+        }
+
+        [TestMethod]
+        public async Task LoansV3_ViewPipeline_SendsLoanIds()
+        {
+            string body = null;
+            Uri requestUri = null;
+            var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test" });
+            client.AccessToken.Token = "token";
+            client.SetPrimaryHandler(new RecordingHandler(message =>
+            {
+                requestUri = message.RequestUri;
+                body = message.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent("[{\"loanId\":\"abc\",\"fields\":{}}]")
+                };
+            }));
+
+            var page = await client.Pipeline.ViewPipelineV3Async(new PipelineParameters(new[] { "11111111-1111-1111-1111-111111111111" }, includeArchivedLoans: true), 0, 25, calculateTotalCount: "NoCount");
+
+            Assert.AreEqual(1, page.Count);
+            Assert.AreEqual("abc", page[0].LoanGuid);
+            StringAssert.Contains(body, "\"loanIds\"");
+            Assert.IsFalse(body.Contains("loanGuids"));
+            StringAssert.Contains(body, "\"includeArchivedLoans\":true");
+            Assert.AreEqual("https://example.test/encompass/v3/loanPipeline?start=0&limit=25&calculateTotalCount=NoCount", requestUri.AbsoluteUri);
+        }
+
+        [TestMethod]
+        public async Task LoansV3_ViewPipeline_UsesV3Route()
+        {
+            HttpRequestMessage request = null;
+            var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test" });
+            client.AccessToken.Token = "token";
+            client.SetPrimaryHandler(new RecordingHandler(message =>
+            {
+                request = message;
+                return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("[]") };
+            }));
+
+            await client.Pipeline.ViewPipelineV3Async(new PipelineParameters(new EncompassRest.Filters.StringFieldFilter("Loan.LoanFolder", EncompassRest.Filters.StringFieldMatchType.Exact, "My Pipeline"), new[] { "Loan.LoanNumber" }), 0, 10);
+
+            Assert.AreEqual(HttpMethod.Post, request.Method);
+            Assert.AreEqual("https://example.test/encompass/v3/loanPipeline", request.RequestUri.GetLeftPart(UriPartial.Path));
+            Assert.IsTrue(request.RequestUri.Query.Contains("start=0"));
+            Assert.IsTrue(request.RequestUri.Query.Contains("limit=10"));
+        }
+
+        [TestMethod]
+        public async Task LoansV3_UpdateFundingBalances_UsesFundingBalancesRoute()
+        {
+            HttpRequestMessage request = null;
+            var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test/" });
+            client.AccessToken.Token = "token";
+            client.SetPrimaryHandler(new RecordingHandler(message =>
+            {
+                request = message;
+                return new HttpResponseMessage(HttpStatusCode.NoContent);
+            }));
+
+            await client.LoansV3.GetLoanApis("loan-1").Funding.UpdateFundingBalancesRawAsync("{\"fundingFeeLineItems\":[]}", "lock-1");
+
+            Assert.AreEqual(new HttpMethod("PATCH"), request.Method);
+            Assert.AreEqual("https://example.test/encompass/v3/loans/loan-1/fundingBalances", request.RequestUri.GetLeftPart(UriPartial.Path));
+            Assert.IsTrue(request.RequestUri.Query.Contains("lockId=lock-1"));
+        }
+
+        [TestMethod]
+        public async Task Webhook_GetEvents_EmptyWhenNoEventsFound()
+        {
+            var client = new EncompassRestClient(new ClientParameters("id", "secret") { BaseAddress = "https://example.test/" });
+            client.AccessToken.Token = "token";
+            client.SetPrimaryHandler(new RecordingHandler(message => new HttpResponseMessage(HttpStatusCode.NotFound)
+            {
+                Content = new StringContent("{\"message\":\"No Events found with the search criteria!\"}")
+            }));
+
+            var events = await client.Webhook.GetEventsAsync();
+
+            Assert.AreEqual(0, events.Count);
+        }
+
+        [TestMethod]
+        public void LoanPipelineData_ReadsLoanIdOrLoanGuid()
+        {
+            var fromV3 = JsonHelper.FromJson<EncompassRest.LoanPipeline.LoanPipelineData>("{\"loanId\":\"abc\",\"fields\":{\"Loan.LoanNumber\":\"1\"}}");
+            Assert.AreEqual("abc", fromV3.LoanGuid);
+            Assert.AreEqual("1", fromV3.Fields["Loan.LoanNumber"]);
+
+            var fromV1 = JsonHelper.FromJson<EncompassRest.LoanPipeline.LoanPipelineData>("{\"loanGuid\":\"def\"}");
+            Assert.AreEqual("def", fromV1.LoanGuid);
+            Assert.ThrowsExactly<Newtonsoft.Json.JsonSerializationException>(() => JsonHelper.FromJson<EncompassRest.LoanPipeline.LoanPipelineData>("{\"fields\":{}}"));
         }
 
         private sealed class RecordingHandler : HttpMessageHandler

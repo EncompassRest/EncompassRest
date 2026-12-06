@@ -6,9 +6,10 @@
     <SignAssembly>true</SignAssembly>
     <DelaySign>false</DelaySign>
     <AssemblyOriginatorKeyFile>encompassrest.snk</AssemblyOriginatorKeyFile>
-    <OutputType>Exe</OutputType>
+    <OutputType Condition="Exists('$(EncompassObjectsPath)')">Exe</OutputType>
+    <OutputType Condition="!Exists('$(EncompassObjectsPath)')">Library</OutputType>
     <EncompassObjectsPath Condition="'$(EncompassObjectsPath)'==''">C:\SmartClientCache\Apps\Ellie Mae\Encompass\SDK\EncompassObjects.dll</EncompassObjectsPath>
-    <!-- The generator reads the proprietary Encompass desktop SDK. Without that DLL the project builds as an empty executable so the solution still compiles. -->
+    <!-- The generator reads the proprietary Encompass desktop SDK. Without that DLL the project is an empty library so the solution still compiles. -->
     <EnableDefaultCompileItems Condition="!Exists('$(EncompassObjectsPath)')">false</EnableDefaultCompileItems>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>

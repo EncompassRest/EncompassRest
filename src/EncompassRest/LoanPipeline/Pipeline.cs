@@ -3,7 +3,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using EncompassRest.Filters;
 using EncompassRest.Utilities;
+using Newtonsoft.Json;
 
 namespace EncompassRest.LoanPipeline
 {
@@ -81,10 +83,17 @@ namespace EncompassRest.LoanPipeline
         /// <returns></returns>
         Task<string> ViewPipelineRawAsync(string parameters, string? queryString = null, CancellationToken cancellationToken = default);
         /// <summary>
-        /// Views the pipeline with the V3 route. <paramref name="start"/> and <paramref name="limit"/> are required by <c>POST /encompass/v3/loanPipeline</c>.
+        /// Views the pipeline with the V3 route. <paramref name="start"/> and <paramref name="limit"/> are required by <c>POST /encompass/v3/loanPipeline</c>. <paramref name="limit"/> cannot exceed 1000.
         /// </summary>
+        /// <param name="parameters">Loans and fields to include. Loan guids are sent as <c>loanIds</c>.</param>
+        /// <param name="start">Zero-based starting index.</param>
+        /// <param name="limit">Maximum number of loans in the page. The server may return fewer.</param>
+        /// <param name="include">Additional data to include. <c>LockInfo</c> is the documented value.</param>
+        /// <param name="ignoreInvalidFields">When false, invalid fields in the request produce an error. The server default is true.</param>
+        /// <param name="calculateTotalCount"><c>NoWait</c>, <c>NoCount</c>, <c>CountOnly</c>, or <c>WaitForCount</c>. Omit for the server default.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
         /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/reference/view-pipeline-with-pagination-1">V3 Loan Pipeline</see>.</remarks>
-        Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, CancellationToken cancellationToken = default);
+        Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, string? calculateTotalCount = null, CancellationToken cancellationToken = default);
         /// <summary>
         /// Views the V3 pipeline as raw JSON. <paramref name="queryString"/> must include start and limit.
         /// </summary>
@@ -158,7 +167,7 @@ namespace EncompassRest.LoanPipeline
                     }
                     cursorId = cursorIds.First();
                 }
-                return new LoanPipelineCursor(Client, cursorId, count, parameters.Fields, parameters.IncludeArchivedLoans);
+                return new LoanPipelineCursor(Client, cursorId, count, parameters.Fields);
             });
         }
 
@@ -206,11 +215,12 @@ namespace EncompassRest.LoanPipeline
         }
 
         /// <inheritdoc/>
-        public Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, CancellationToken cancellationToken = default)
+        public Task<List<LoanPipelineData>> ViewPipelineV3Async(PipelineParameters parameters, int start, int limit, string? include = null, bool? ignoreInvalidFields = null, string? calculateTotalCount = null, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(parameters, nameof(parameters));
             Preconditions.GreaterThanOrEquals(start, nameof(start), 0);
             Preconditions.GreaterThan(limit, nameof(limit), 0);
+            Preconditions.LessThanOrEquals(limit, nameof(limit), 1000);
             var query = new QueryParameters();
             query.Add("start", start.ToString());
             query.Add("limit", limit.ToString());
@@ -222,7 +232,11 @@ namespace EncompassRest.LoanPipeline
             {
                 query.Add("ignoreInvalidFields", ignoreInvalidFields.Value ? "true" : "false");
             }
-            return SendFullUriAsync(HttpMethod.Post, $"{Client.BaseAddress}encompass/v3/loanPipeline", query.ToString(), JsonStreamContent.Create(parameters), nameof(ViewPipelineV3Async), null, cancellationToken, FuncCache<List<LoanPipelineData>>.ReadAsFunc);
+            if (!string.IsNullOrEmpty(calculateTotalCount))
+            {
+                query.Add("calculateTotalCount", calculateTotalCount);
+            }
+            return SendFullUriAsync(HttpMethod.Post, $"{Client.BaseAddress}encompass/v3/loanPipeline", query.ToString(), JsonStreamContent.Create(new V3LoanPipelineQuery(parameters)), nameof(ViewPipelineV3Async), null, cancellationToken, FuncCache<List<LoanPipelineData>>.ReadAsFunc);
         }
 
         /// <inheritdoc/>
@@ -231,6 +245,33 @@ namespace EncompassRest.LoanPipeline
             Preconditions.NotNullOrEmpty(parameters, nameof(parameters));
             Preconditions.NotNullOrEmpty(queryString, nameof(queryString));
             return SendFullUriAsync(HttpMethod.Post, $"{Client.BaseAddress}encompass/v3/loanPipeline", queryString, new JsonStringContent(parameters), nameof(ViewPipelineV3RawAsync), null, cancellationToken, ReadAsStringFunc);
+        }
+
+        private sealed class V3LoanPipelineQuery
+        {
+            public V3LoanPipelineQuery(PipelineParameters parameters)
+            {
+                LoanIds = parameters.LoanGuids;
+                Fields = parameters.Fields;
+                SortOrder = parameters.SortOrder;
+                Filter = parameters.Filter;
+                IncludeArchivedLoans = parameters.IncludeArchivedLoans;
+            }
+
+            [JsonProperty("loanIds", NullValueHandling = NullValueHandling.Ignore)]
+            public IEnumerable<string>? LoanIds { get; }
+
+            [JsonProperty("fields", NullValueHandling = NullValueHandling.Ignore)]
+            public IEnumerable<string>? Fields { get; }
+
+            [JsonProperty("sortOrder", NullValueHandling = NullValueHandling.Ignore)]
+            public IEnumerable<FieldSort>? SortOrder { get; }
+
+            [JsonProperty("filter", NullValueHandling = NullValueHandling.Ignore)]
+            public Filter? Filter { get; }
+
+            [JsonProperty("includeArchivedLoans", NullValueHandling = NullValueHandling.Ignore)]
+            public bool? IncludeArchivedLoans { get; }
         }
     }
 }

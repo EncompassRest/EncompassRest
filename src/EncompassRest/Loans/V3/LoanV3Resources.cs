@@ -131,7 +131,7 @@ namespace EncompassRest.Loans.V3
     public interface ILoanAttachmentsV3 : ILoanApiObject
     {
         /// <summary>
-        /// Lists attachments. <paramref name="view"/> is Summary, Detail, or Full.
+        /// Lists attachments. Put <c>view</c> in <paramref name="queryString"/> when a Summary, Detail, or Full view is needed.
         /// </summary>
         Task<string> GetAttachmentsRawAsync(string? queryString = null, CancellationToken cancellationToken = default);
 
@@ -520,9 +520,10 @@ namespace EncompassRest.Loans.V3
         Task<string> GetFundingBalancesRawAsync(string? queryString = null, CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Updates funding fee balances. <paramref name="fees"/> is the raw JSON array.
+        /// Selects funding fee line items. <paramref name="fundingBalances"/> is the raw JSON body for <c>PATCH /encompass/v3/loans/{loanId}/fundingBalances</c>.
         /// </summary>
-        Task<string> UpdateFundingBalancesRawAsync(string fees, string? lockId = null, string? view = null, CancellationToken cancellationToken = default);
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/reference/v3-patch-funding-balances">V3 Update Funding Balances</see>.</remarks>
+        Task<string> UpdateFundingBalancesRawAsync(string fundingBalances, string? lockId = null, string? view = null, CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -545,9 +546,9 @@ namespace EncompassRest.Loans.V3
         public Task<string> GetFundingBalancesRawAsync(string? queryString = null, CancellationToken cancellationToken = default) => GetRawAsync("fundingBalances", queryString, nameof(GetFundingBalancesRawAsync), null, cancellationToken);
 
         /// <inheritdoc/>
-        public Task<string> UpdateFundingBalancesRawAsync(string fees, string? lockId = null, string? view = null, CancellationToken cancellationToken = default)
+        public Task<string> UpdateFundingBalancesRawAsync(string fundingBalances, string? lockId = null, string? view = null, CancellationToken cancellationToken = default)
         {
-            Preconditions.NotNullOrEmpty(fees, nameof(fees));
+            Preconditions.NotNullOrEmpty(fundingBalances, nameof(fundingBalances));
             var query = new QueryParameters();
             if (!string.IsNullOrEmpty(lockId))
             {
@@ -557,7 +558,7 @@ namespace EncompassRest.Loans.V3
             {
                 query.Add("view", view);
             }
-            return PatchRawAsync("fundingFees", query.ToString(), new JsonStringContent(fees), nameof(UpdateFundingBalancesRawAsync), null, cancellationToken);
+            return PatchRawAsync("fundingBalances", query.ToString(), new JsonStringContent(fundingBalances), nameof(UpdateFundingBalancesRawAsync), null, cancellationToken);
         }
     }
 }

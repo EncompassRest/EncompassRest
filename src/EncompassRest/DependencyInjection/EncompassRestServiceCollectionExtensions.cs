@@ -1,8 +1,11 @@
 using System;
+using System.Linq;
 using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Options;
 
 namespace EncompassRest.DependencyInjection
@@ -39,7 +42,7 @@ namespace EncompassRest.DependencyInjection
         /// </summary>
         /// <param name="services">The service collection.</param>
         /// <param name="configuration">The configuration section that contains the options.</param>
-        /// <returns></returns>
+        /// <returns>The API client builder so callers can add handlers or policies.</returns>
         public static IHttpClientBuilder AddEncompassRest(this IServiceCollection services, IConfiguration configuration)
         {
             if (services == null)
@@ -61,7 +64,7 @@ namespace EncompassRest.DependencyInjection
         /// <param name="services">The service collection.</param>
         /// <param name="configuration">Application configuration.</param>
         /// <param name="sectionName">Configuration section name.</param>
-        /// <returns></returns>
+        /// <returns>The API client builder so callers can add handlers or policies.</returns>
         public static IHttpClientBuilder AddEncompassRest(this IServiceCollection services, IConfiguration configuration, string sectionName)
         {
             if (services == null)
@@ -83,13 +86,19 @@ namespace EncompassRest.DependencyInjection
 
         private static IHttpClientBuilder AddEncompassRestCore(this IServiceCollection services)
         {
+            if (services.Any(static descriptor => descriptor.ServiceType == typeof(EncompassRestSession)))
+            {
+                throw new InvalidOperationException("AddEncompassRest has already been called for this service collection.");
+            }
+
+            services.TryAddEnumerable(ServiceDescriptor.Singleton<IValidateOptions<EncompassRestOptions>, EncompassRestOptionsValidator>());
             services.AddSingleton<EncompassRestSession>();
             services.AddTransient<EncompassRestDelegatingHandler>();
             services.AddSingleton<EncompassRestClientFactory>();
             services.AddSingleton<IEncompassRestClientFactory>(static serviceProvider => serviceProvider.GetRequiredService<EncompassRestClientFactory>());
             services.AddSingleton<EncompassRestClientProvider>();
             services.AddSingleton<IEncompassRestClientProvider>(static serviceProvider => serviceProvider.GetRequiredService<EncompassRestClientProvider>());
-            services.AddSingleton<IEncompassRestClient>(static serviceProvider => serviceProvider.GetRequiredService<EncompassRestClientProvider>());
+            services.AddSingleton<IEncompassRestClient>(static serviceProvider => serviceProvider.GetRequiredService<EncompassRestClientFactory>().CreateClient());
 
             services.AddHttpClient(EncompassRestOptions.TokenHttpClientName, ConfigureTokenClient)
                 .ConfigurePrimaryHttpMessageHandler(CreatePrimaryHandler);
@@ -109,22 +118,17 @@ namespace EncompassRest.DependencyInjection
         {
             var options = serviceProvider.GetRequiredService<IOptions<EncompassRestOptions>>().Value;
             ApplyCommon(client, options);
-            if (!string.IsNullOrEmpty(options.ApiClientId))
+            if (!string.IsNullOrEmpty(options.ApiClientId) && !string.IsNullOrEmpty(options.ApiClientSecret))
             {
                 var credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{options.ApiClientId}:{options.ApiClientSecret.Replace("%", "%25")}"));
-                client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", credentials);
+                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
             }
         }
 
         private static void ApplyCommon(HttpClient client, EncompassRestOptions options)
         {
-            var baseAddress = string.IsNullOrWhiteSpace(options.BaseAddress) ? "https://api.elliemae.com/" : options.BaseAddress;
-            if (!baseAddress.EndsWith("/", StringComparison.Ordinal))
-            {
-                baseAddress += "/";
-            }
-            client.BaseAddress = new Uri(baseAddress);
-            client.Timeout = options.Timeout > TimeSpan.Zero ? options.Timeout : TimeSpan.FromSeconds(100);
+            client.BaseAddress = new Uri(EncompassRestClient.NormalizeBaseAddress(options.BaseAddress));
+            client.Timeout = options.Timeout;
         }
 
         private static HttpMessageHandler CreatePrimaryHandler()

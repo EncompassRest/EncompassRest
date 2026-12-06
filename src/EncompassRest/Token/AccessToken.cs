@@ -52,6 +52,7 @@ namespace EncompassRest.Token
     public sealed class AccessToken : ApiObject, IAccessToken
     {
         private HttpClient? _tokenClient;
+        private bool _disposeTokenClient = true;
         private readonly string _apiClientId;
         private readonly string _apiClientSecret;
 
@@ -102,7 +103,13 @@ namespace EncompassRest.Token
         /// <returns></returns>
         public override string ToString() => $"{Type} {Token}";
 
-        internal void Dispose() => _tokenClient?.Dispose();
+        internal void Dispose()
+        {
+            if (_disposeTokenClient)
+            {
+                _tokenClient?.Dispose();
+            }
+        }
 
         internal Task<string> GetTokenFromUserCredentialsAsync(string instanceId, string userId, string password, string methodName, CancellationToken cancellationToken) => GetTokenAsync(new[]
             {
@@ -127,7 +134,11 @@ namespace EncompassRest.Token
                 KeyValuePair.Create("instance_id", instanceId)
             }, methodName, cancellationToken);
 
-        internal void UseHttpClient(HttpClient httpClient) => _tokenClient = httpClient;
+        internal void UseHttpClient(HttpClient httpClient)
+        {
+            _tokenClient = httpClient;
+            _disposeTokenClient = false;
+        }
 
         private async Task<string> GetTokenAsync(IEnumerable<KeyValuePair<string, string>> nameValueCollection, string methodName, CancellationToken cancellationToken)
         {

@@ -1,5 +1,4 @@
-﻿#pragma warning disable CS1591
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using EncompassRest.Utilities;
@@ -17,6 +16,7 @@ namespace EncompassRest.ResourceLocks
         {
         }
 
+        /// <inheritdoc/>
         public Task<ResourceLock> GetResourceLockAsync(ResourceLock resourceLock, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(resourceLock, nameof(resourceLock));
@@ -25,8 +25,10 @@ namespace EncompassRest.ResourceLocks
             return GetResourceLockAsync(resourceLock.Id!, resourceLock.Resource!.EntityId!, resourceLock.Resource.EntityType!, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<ResourceLock> GetResourceLockAsync(string lockId, string resourceId, EntityType resourceType, CancellationToken cancellationToken = default) => GetResourceLockAsync(lockId, resourceId, resourceType.Validate(nameof(resourceType)).GetName()!, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<ResourceLock> GetResourceLockAsync(string lockId, string resourceId, string resourceType, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(lockId, nameof(lockId));
@@ -40,6 +42,7 @@ namespace EncompassRest.ResourceLocks
             return GetAsync<ResourceLock>(lockId, queryParameters.ToString(), nameof(GetResourceLockAsync), lockId, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<string> GetResourceLockRawAsync(string lockId, string queryString, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(lockId, nameof(lockId));
@@ -48,8 +51,10 @@ namespace EncompassRest.ResourceLocks
             return GetRawAsync(lockId, queryString, nameof(GetResourceLockRawAsync), lockId, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<List<ResourceLock>> GetResourceLocksAsync(string resourceId, EntityType resourceType, CancellationToken cancellationToken = default) => GetResourceLocksAsync(resourceId, resourceType.Validate(nameof(resourceType)).GetName()!, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<List<ResourceLock>> GetResourceLocksAsync(string resourceId, string resourceType, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(resourceId, nameof(resourceId));
@@ -62,17 +67,21 @@ namespace EncompassRest.ResourceLocks
             return GetAsync<List<ResourceLock>>(null, queryParameters.ToString(), nameof(GetResourceLocksAsync), null, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<string> GetResourceLocksRawAsync(string queryString, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(queryString, nameof(queryString));
 
-            return GetRawAsync(null, queryString, nameof(GetResourceLockRawAsync), null, cancellationToken);
+            return GetRawAsync(null, queryString, nameof(GetResourceLocksRawAsync), null, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<string> LockResourceAsync(ResourceLock resourceLock, CancellationToken cancellationToken = default) => LockResourceAsync(resourceLock, false, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<string> LockResourceAsync(ResourceLock resourceLock, bool force, CancellationToken cancellationToken = default) => LockResourceAsync(resourceLock, force, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<string> LockResourceAsync(ResourceLock resourceLock, bool force, bool populate, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(resourceLock, nameof(resourceLock));
@@ -90,9 +99,11 @@ namespace EncompassRest.ResourceLocks
             return PostPopulateDirtyAsync(null, queryParameters.ToString(), nameof(LockResourceAsync), resourceLock, populate, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<string> LockResourceAsync(ResourceLockType lockType, string resourceId, EntityType resourceType, bool force, CancellationToken cancellationToken = default) =>
             LockResourceAsync(lockType.Validate(nameof(lockType)).GetValue()!, resourceId, resourceType.Validate(nameof(resourceType)).GetName()!, force, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<string> LockResourceAsync(string lockType, string resourceId, string resourceType, bool force, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(lockType, nameof(lockType));
@@ -108,6 +119,7 @@ namespace EncompassRest.ResourceLocks
             return LockResourceAsync(resourceLock, force, false, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<string> LockResourceRawAsync(string resourceLock, string? queryString = null, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(resourceLock, nameof(resourceLock));
@@ -115,15 +127,19 @@ namespace EncompassRest.ResourceLocks
             return PostAsync(null, queryString, new JsonStringContent(resourceLock), nameof(LockResourceRawAsync), null, cancellationToken, ReadAsStringElseLocationFunc);
         }
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(string lockId, string resourceId, EntityType resourceType, CancellationToken cancellationToken = default) =>
             TryUnlockResourceAsync(lockId, resourceId, resourceType, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(string lockId, string resourceId, EntityType resourceType, bool force, CancellationToken cancellationToken = default) =>
             TryUnlockResourceAsync(lockId, resourceId, resourceType.Validate(nameof(resourceType)).GetName()!, force, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(string lockId, string resourceId, string resourceType, CancellationToken cancellationToken = default) =>
             TryUnlockResourceAsync(lockId, resourceId, resourceType, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(string lockId, string resourceId, string resourceType, bool force, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(lockId, nameof(lockId));
@@ -141,8 +157,10 @@ namespace EncompassRest.ResourceLocks
             return TryDeleteAsync(lockId, queryParameters.ToString(), cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(ResourceLock resourceLock, CancellationToken cancellationToken = default) => TryUnlockResourceAsync(resourceLock, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task<bool> TryUnlockResourceAsync(ResourceLock resourceLock, bool force, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(resourceLock, nameof(resourceLock));
@@ -151,15 +169,19 @@ namespace EncompassRest.ResourceLocks
             return TryUnlockResourceAsync(resourceLock.Id!, resourceLock.Resource!.EntityId!, resourceLock.Resource.EntityType!, force, cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(string lockId, string resourceId, EntityType resourceType, CancellationToken cancellationToken = default) =>
             UnlockResourceAsync(lockId, resourceId, resourceType, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(string lockId, string resourceId, EntityType resourceType, bool force, CancellationToken cancellationToken = default) =>
             UnlockResourceAsync(lockId, resourceId, resourceType.Validate(nameof(resourceType)).GetName()!, force, cancellationToken);
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(string lockId, string resourceId, string resourceType, CancellationToken cancellationToken = default) =>
             UnlockResourceAsync(lockId, resourceId, resourceType, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(string lockId, string resourceId, string resourceType, bool force, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(lockId, nameof(lockId));
@@ -177,8 +199,10 @@ namespace EncompassRest.ResourceLocks
             return DeleteAsync(lockId, queryParameters.ToString(), cancellationToken);
         }
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(ResourceLock resourceLock, CancellationToken cancellationToken = default) => UnlockResourceAsync(resourceLock, false, cancellationToken);
 
+        /// <inheritdoc/>
         public Task UnlockResourceAsync(ResourceLock resourceLock, bool force, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(resourceLock, nameof(resourceLock));

@@ -48,8 +48,29 @@ namespace EncompassRest.LoanPipeline
         /// <param name="filter">Pipeline filter.</param>
         /// <param name="fields">Canonical field names to include.</param>
         /// <param name="sortOrder">Specifies how the results should be ordered.</param>
+        public PipelineParameters(Filter filter, IEnumerable<string>? fields = null, IEnumerable<FieldSort>? sortOrder = null)
+            : this(filter, fields, sortOrder, null)
+        {
+        }
+
+        /// <summary>
+        /// Pipeline parameters constructor.
+        /// </summary>
+        /// <param name="filter">Pipeline filter.</param>
         /// <param name="includeArchivedLoans">Include archived loans. Omit to keep the API default, which excludes them.</param>
-        public PipelineParameters(Filter filter, IEnumerable<string>? fields = null, IEnumerable<FieldSort>? sortOrder = null, bool? includeArchivedLoans = null)
+        public PipelineParameters(Filter filter, bool? includeArchivedLoans)
+            : this(filter, null, null, includeArchivedLoans)
+        {
+        }
+
+        /// <summary>
+        /// Pipeline parameters constructor.
+        /// </summary>
+        /// <param name="filter">Pipeline filter.</param>
+        /// <param name="fields">Canonical field names to include.</param>
+        /// <param name="sortOrder">Specifies how the results should be ordered.</param>
+        /// <param name="includeArchivedLoans">Include archived loans. Omit to keep the API default, which excludes them.</param>
+        public PipelineParameters(Filter filter, IEnumerable<string>? fields, IEnumerable<FieldSort>? sortOrder, bool? includeArchivedLoans)
         {
             Preconditions.NotNull(filter, nameof(filter));
 
@@ -65,8 +86,29 @@ namespace EncompassRest.LoanPipeline
         /// <param name="loanGuids">Guids of loans to include.</param>
         /// <param name="fields">Canonical field names to include.</param>
         /// <param name="sortOrder">Specifies how the results should be ordered.</param>
+        public PipelineParameters(IEnumerable<string> loanGuids, IEnumerable<string>? fields = null, IEnumerable<FieldSort>? sortOrder = null)
+            : this(loanGuids, fields, sortOrder, null)
+        {
+        }
+
+        /// <summary>
+        /// Pipeline parameters constructor.
+        /// </summary>
+        /// <param name="loanGuids">Guids of loans to include.</param>
         /// <param name="includeArchivedLoans">Include archived loans. Omit to keep the API default, which excludes them.</param>
-        public PipelineParameters(IEnumerable<string> loanGuids, IEnumerable<string>? fields = null, IEnumerable<FieldSort>? sortOrder = null, bool? includeArchivedLoans = null)
+        public PipelineParameters(IEnumerable<string> loanGuids, bool? includeArchivedLoans)
+            : this(loanGuids, null, null, includeArchivedLoans)
+        {
+        }
+
+        /// <summary>
+        /// Pipeline parameters constructor.
+        /// </summary>
+        /// <param name="loanGuids">Guids of loans to include.</param>
+        /// <param name="fields">Canonical field names to include.</param>
+        /// <param name="sortOrder">Specifies how the results should be ordered.</param>
+        /// <param name="includeArchivedLoans">Include archived loans. Omit to keep the API default, which excludes them.</param>
+        public PipelineParameters(IEnumerable<string> loanGuids, IEnumerable<string>? fields, IEnumerable<FieldSort>? sortOrder, bool? includeArchivedLoans)
         {
             Preconditions.NotNullOrEmpty(loanGuids, nameof(loanGuids));
 

@@ -32,8 +32,14 @@ namespace EncompassRest.Utilities
                 var trimmed = text.TrimStart();
                 if (trimmed.StartsWith("{", StringComparison.Ordinal) || trimmed.StartsWith("[", StringComparison.Ordinal))
                 {
-                    writer.WriteRawValue(text);
-                    return;
+                    try
+                    {
+                        JToken.Parse(text).WriteTo(writer);
+                        return;
+                    }
+                    catch (JsonReaderException)
+                    {
+                    }
                 }
             }
             writer.WriteValue(text);

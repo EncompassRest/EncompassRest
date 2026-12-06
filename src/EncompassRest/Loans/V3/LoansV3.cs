@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net.Http;
@@ -119,6 +120,10 @@ namespace EncompassRest.Loans.V3
         public async Task<string> CreateLoanAsync(Loan loan, V3LoanCreateOptions? options = null, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(loan, nameof(loan));
+            if (string.IsNullOrWhiteSpace(options?.LoanFolder))
+            {
+                throw new ArgumentException($"{nameof(V3LoanCreateOptions.LoanFolder)} is required by V3 Create Loan.", nameof(options));
+            }
             var loanId = await PostPopulateDirtyAsync("loans", options?.ToQueryString(), nameof(CreateLoanAsync), loan, options?.Populate == true, cancellationToken).ConfigureAwait(false);
             loan.Initialize(Client, loanId);
             return loanId;

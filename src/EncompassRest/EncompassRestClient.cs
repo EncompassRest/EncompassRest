@@ -269,6 +269,8 @@ namespace EncompassRest
         private EFolder.EFolder? _eFolder;
         private Loans.V3.LoansV3? _loansV3;
         private bool _usesExternalHttpPipeline;
+        private int _disposed;
+        private string _baseAddress = "https://api.elliemae.com/";
 
         #region Properties
         /// <summary>
@@ -578,7 +580,20 @@ namespace EncompassRest
         IBaseApiClient IEncompassRestClient.BaseApiClient => BaseApiClient;
 
         /// <inheritdoc/>
-        public string BaseAddress { get; set; }
+        public string BaseAddress
+        {
+            get => _baseAddress;
+            set => _baseAddress = NormalizeBaseAddress(value);
+        }
+
+        internal static string NormalizeBaseAddress(string? baseAddress)
+        {
+            if (string.IsNullOrWhiteSpace(baseAddress))
+            {
+                return "https://api.elliemae.com/";
+            }
+            return baseAddress!.EndsWith("/", StringComparison.Ordinal) ? baseAddress! : baseAddress + "/";
+        }
         #endregion
 
         /// <summary>
@@ -632,7 +647,7 @@ namespace EncompassRest
             ApiResponse = parameters.ApiResponse;
             CommonCache = (parameters.CommonCache ??= new CommonCache());
             UndefinedCustomFieldHandling = parameters.UndefinedCustomFieldHandling;
-            BaseAddress = (parameters.BaseAddress?.Length ?? 0) == 0 ? "https://api.elliemae.com/" : parameters.BaseAddress!;
+            BaseAddress = NormalizeBaseAddress(parameters.BaseAddress);
         }
 
         /// <summary>
@@ -663,19 +678,29 @@ namespace EncompassRest
         /// <returns></returns>
         public async ValueTask DisposeAsync()
         {
-            await AccessToken.RevokeAsync().ConfigureAwait(false);
+            if (!_usesExternalHttpPipeline)
+            {
+                await AccessToken.RevokeAsync().ConfigureAwait(false);
+            }
             Dispose();
         }
 #endif
 
         /// <summary>
-        /// Disposes of the client object.
+        /// Disposes of the client object. A client created by <c>AddEncompassRest</c> does not dispose the factory-owned HTTP clients.
         /// </summary>
         public void Dispose()
         {
-            AccessToken.Dispose();
-            _httpClient?.Dispose();
+            if (Interlocked.Exchange(ref _disposed, 1) == 1)
+            {
+                return;
+            }
             _eFolder?.Dispose();
+            if (!_usesExternalHttpPipeline)
+            {
+                AccessToken.Dispose();
+                _httpClient?.Dispose();
+            }
         }
 
         internal sealed class RetryHandler : DelegatingHandler

@@ -4,7 +4,18 @@
 [![Build status](https://img.shields.io/azure-devops/build/tydude4christ/Public/1.svg?style=popout-square&logoColor=lightgray&logo=azuredevops)](https://dev.azure.com/tydude4christ/Public/_build?definitionId=1)
 
 # EncompassRest
-Encompass API Client Library for .NET Standard 2.0+ and .NET 8+.
+Encompass API Client Library for .NET.
+
+## Supported frameworks
+
+| Target | Supported runtimes |
+| --- | --- |
+| `net10.0` | .NET 10 |
+| `net8.0` | .NET 8 |
+| `netstandard2.1` | .NET Core 3.0+, .NET 5+ |
+| `netstandard2.0` | .NET Framework 4.6.1+ and .NET Core 2.0+ |
+
+`net45`, `net46`, and `netstandard1.1` are not supported. .NET Framework applications on 4.6.1 or later use the `netstandard2.0` build.
 
 ## Why does this exist?
 You may wonder why this library exists when Ellie Mae has provided their own [Encompass API .NET Language Bindings](https://github.com/EllieMae/developerconnect-dotnet-bindings).
@@ -112,7 +123,9 @@ using (var client = await EncompassRestClient.CreateFromAccessTokenAsync(
 Use the various properties on `EncompassRestClient` such as `Loans`, `LoansV3`, `Schema`, `Webhook`, `Pipeline`, and `BatchUpdate` to make Encompass API calls. New integrations should prefer `LoansV3` and the other V3 routes. V1 routes that ICE has deprecated stay available and are marked obsolete.
 
 ### Dependency injection
-Register the client with `Microsoft.Extensions.DependencyInjection`. The extension configures options, a named `IHttpClientFactory` client (`EncompassRest`), a separate token client, and `ILogger` through the HTTP pipeline. Inject `IEncompassRestClient` or `IEncompassRestClientProvider` when the first call should stay asynchronous.
+Register the client with `Microsoft.Extensions.DependencyInjection`. The extension configures options, a named `IHttpClientFactory` client (`EncompassRest`), a separate token client (`EncompassRest.Token`), and `ILogger` through the HTTP pipeline. Resolving `IEncompassRestClient` does not block and does not call Encompass. `GetClientAsync`, or the first API call, retrieves the access token. Do not use `Task.Result` or `Task.Wait`.
+
+The handler refreshes a 401 once, and concurrent 401s share that refresh. Gateway timeouts are retried only for idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE). POST and PATCH are not retried after a timeout. Logs include the method, path, and status code, and omit the query string, token, and body. The registered client is a singleton; application code should not dispose it.
 
 ```c#
 services.AddEncompassRest(configuration.GetSection("EncompassRest"));

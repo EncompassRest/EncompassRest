@@ -1,5 +1,6 @@
 using System;
 using EncompassRest.Loans;
+using Microsoft.Extensions.Options;
 
 namespace EncompassRest.DependencyInjection
 {
@@ -130,16 +131,54 @@ namespace EncompassRest.DependencyInjection
             {
                 throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(InstanceId)} is required.");
             }
-            if (ResolveAuthenticationFlow() == EncompassAuthenticationFlow.ResourceOwnerPassword)
+            if (AuthenticationFlow.HasValue && !Enum.IsDefined(typeof(EncompassAuthenticationFlow), AuthenticationFlow.Value))
+            {
+                throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(AuthenticationFlow)} is not a defined {nameof(EncompassAuthenticationFlow)}.");
+            }
+            var flow = ResolveAuthenticationFlow();
+            if (flow == EncompassAuthenticationFlow.ResourceOwnerPassword)
             {
                 if (string.IsNullOrWhiteSpace(UserId) || string.IsNullOrWhiteSpace(Password))
                 {
                     throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(UserId)} and {nameof(Password)} are required for the resource-owner password grant.");
                 }
             }
+            else if (string.IsNullOrWhiteSpace(ClientCredentialsScope))
+            {
+                throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(ClientCredentialsScope)} is required for the client-credentials grant.");
+            }
+            if (Timeout <= TimeSpan.Zero)
+            {
+                throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(Timeout)} must be greater than zero.");
+            }
             if (TimeoutRetryCount < 0 || TimeoutRetryCount > 3)
             {
                 throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(TimeoutRetryCount)} must be between 0 and 3.");
+            }
+            if (!Enum.IsDefined(typeof(UndefinedCustomFieldHandling), UndefinedCustomFieldHandling))
+            {
+                throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(UndefinedCustomFieldHandling)} is not a defined value.");
+            }
+            if (!Uri.TryCreate(EncompassRestClient.NormalizeBaseAddress(BaseAddress), UriKind.Absolute, out var baseAddress) ||
+                (baseAddress.Scheme != Uri.UriSchemeHttps && baseAddress.Scheme != Uri.UriSchemeHttp))
+            {
+                throw new InvalidOperationException($"{nameof(EncompassRestOptions)}.{nameof(BaseAddress)} must be an absolute http or https URI.");
+            }
+        }
+    }
+
+    internal sealed class EncompassRestOptionsValidator : IValidateOptions<EncompassRestOptions>
+    {
+        public ValidateOptionsResult Validate(string? name, EncompassRestOptions options)
+        {
+            try
+            {
+                options.Validate();
+                return ValidateOptionsResult.Success;
+            }
+            catch (InvalidOperationException ex)
+            {
+                return ValidateOptionsResult.Fail(ex.Message);
             }
         }
     }
