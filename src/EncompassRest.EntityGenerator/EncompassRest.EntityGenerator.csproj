@@ -1,25 +1,20 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
     <LangVersion>latest</LangVersion>
     <Configurations>Debug;Release;CI</Configurations>
     <SignAssembly>true</SignAssembly>
     <DelaySign>false</DelaySign>
     <AssemblyOriginatorKeyFile>encompassrest.snk</AssemblyOriginatorKeyFile>
-    <OutputType Condition="Exists('$(EncompassObjectsPath)')">Exe</OutputType>
-    <OutputType Condition="!Exists('$(EncompassObjectsPath)')">Library</OutputType>
-    <EncompassObjectsPath Condition="'$(EncompassObjectsPath)'==''">C:\SmartClientCache\Apps\Ellie Mae\Encompass\SDK\EncompassObjects.dll</EncompassObjectsPath>
-    <!-- The generator reads the proprietary Encompass desktop SDK. Without that DLL the project is an empty library so the solution still compiles. -->
-    <EnableDefaultCompileItems Condition="!Exists('$(EncompassObjectsPath)')">false</EnableDefaultCompileItems>
+    <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
-  <ItemGroup Condition="Exists('$(EncompassObjectsPath)')">
-    <PackageReference Include="Elli.Api.Loans" Version="1.4.1" />
+  <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-    <Reference Include="EncompassObjects">
-      <HintPath>$(EncompassObjectsPath)</HintPath>
-    </Reference>
-    <ProjectReference Include="..\EncompassRest.Tests\EncompassRest.Tests.csproj" />
     <ProjectReference Include="..\EncompassRest\EncompassRest.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Snapshot\**" />
   </ItemGroup>
 </Project>
