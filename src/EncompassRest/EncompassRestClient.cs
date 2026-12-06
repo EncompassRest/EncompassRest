@@ -251,7 +251,9 @@ namespace EncompassRest
         private int _timeoutRetryCount;
 
         private HttpClient? _httpClient;
+        private HttpClient? _uploadHttpClient;
         private HttpMessageHandler? _primaryHandler;
+        private HttpMessageHandler? _uploadHandler;
         private Loans.Loans? _loans;
         private Schema.Schema? _schema;
         private Webhook.Webhook? _webhook;
@@ -654,10 +656,11 @@ namespace EncompassRest
         /// Creates a client that sends requests through HTTP clients supplied by the caller, typically <see cref="System.Net.Http.IHttpClientFactory"/>.
         /// The API client is expected to apply the bearer token and retry policy itself.
         /// </summary>
-        internal EncompassRestClient(ClientParameters parameters, HttpClient httpClient, HttpClient tokenHttpClient)
+        internal EncompassRestClient(ClientParameters parameters, HttpClient httpClient, HttpClient tokenHttpClient, HttpClient uploadHttpClient)
             : this(parameters, null)
         {
             _httpClient = httpClient;
+            _uploadHttpClient = uploadHttpClient;
             _usesExternalHttpPipeline = true;
             AccessToken.UseHttpClient(tokenHttpClient);
         }
@@ -669,6 +672,40 @@ namespace EncompassRest
                 throw new InvalidOperationException("The HTTP client has already been created.");
             }
             _primaryHandler = handler;
+        }
+
+        internal void SetUploadHandler(HttpMessageHandler handler)
+        {
+            if (_uploadHttpClient != null)
+            {
+                throw new InvalidOperationException("The upload HTTP client has already been created.");
+            }
+            _uploadHandler = handler;
+        }
+
+        internal HttpClient UploadHttpClient
+        {
+            get
+            {
+                var uploadClient = _uploadHttpClient;
+                if (uploadClient != null)
+                {
+                    return uploadClient;
+                }
+
+                var ownsHandler = _uploadHandler == null;
+                var created = new HttpClient(_uploadHandler ?? new HttpClientHandler(), ownsHandler)
+                {
+                    Timeout = Timeout
+                };
+                var existing = Interlocked.CompareExchange(ref _uploadHttpClient, created, null);
+                if (existing != null)
+                {
+                    created.Dispose();
+                    return existing;
+                }
+                return created;
+            }
         }
 
 #if IASYNC_DISPOSABLE
@@ -700,6 +737,7 @@ namespace EncompassRest
             {
                 AccessToken.Dispose();
                 _httpClient?.Dispose();
+                _uploadHttpClient?.Dispose();
             }
         }
 

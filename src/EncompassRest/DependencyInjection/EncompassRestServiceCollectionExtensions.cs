@@ -102,6 +102,8 @@ namespace EncompassRest.DependencyInjection
 
             services.AddHttpClient(EncompassRestOptions.TokenHttpClientName, ConfigureTokenClient)
                 .ConfigurePrimaryHttpMessageHandler(CreatePrimaryHandler);
+            services.AddHttpClient(EncompassRestOptions.UploadHttpClientName, ConfigureUploadClient)
+                .ConfigurePrimaryHttpMessageHandler(CreatePrimaryHandler);
 
             return services.AddHttpClient(EncompassRestOptions.HttpClientName, ConfigureApiClient)
                 .ConfigurePrimaryHttpMessageHandler(CreatePrimaryHandler)
@@ -123,6 +125,12 @@ namespace EncompassRest.DependencyInjection
                 var credentials = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{options.ApiClientId}:{options.ApiClientSecret.Replace("%", "%25")}"));
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credentials);
             }
+        }
+
+        private static void ConfigureUploadClient(IServiceProvider serviceProvider, HttpClient client)
+        {
+            var options = serviceProvider.GetRequiredService<IOptions<EncompassRestOptions>>().Value;
+            client.Timeout = options.Timeout;
         }
 
         private static void ApplyCommon(HttpClient client, EncompassRestOptions options)

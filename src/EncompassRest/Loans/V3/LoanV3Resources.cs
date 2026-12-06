@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using EncompassRest.Loans.FieldReader;
@@ -141,9 +143,42 @@ namespace EncompassRest.Loans.V3
         Task<string> GetAttachmentRawAsync(string attachmentId, string? queryString = null, CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Creates an upload URL. Files larger than 60 MB use the multi-chunk URLs in the response.
+        /// Creates an upload URL. Files larger than <see cref="AttachmentUploadLimits.MultiChunkThresholdBytes"/> are uploaded in chunks.
         /// </summary>
         Task<AttachmentUploadResponse> CreateUploadUrlAsync(AttachmentUploadRequest request, string? lockId = null, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Uploads an attachment. The server chooses a single PUT or a multi-chunk upload from the file size.
+        /// </summary>
+        /// <param name="request">Attachment metadata. <see cref="AttachmentFile.Size"/> is required when <paramref name="content"/> cannot seek.</param>
+        /// <param name="content">Attachment bytes. The stream is read once, in order.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
+        Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Uploads an attachment and reports how many bytes have been accepted.
+        /// </summary>
+        Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, IProgress<long>? progress, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Uploads an attachment with an existing loan lock id.
+        /// </summary>
+        /// <param name="request">Attachment metadata.</param>
+        /// <param name="content">Attachment bytes.</param>
+        /// <param name="lockId">Lock id already acquired for the loan.</param>
+        /// <param name="progress">Receives the number of bytes accepted so far. May be <c>null</c>.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests.</param>
+        Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, string? lockId, IProgress<long>? progress, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Uploads an attachment from a byte array.
+        /// </summary>
+        Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, byte[] content, CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Uploads an attachment from a byte array and reports how many bytes have been accepted.
+        /// </summary>
+        Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, byte[] content, IProgress<long>? progress, CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Creates an upload URL from raw JSON.
@@ -191,7 +226,36 @@ namespace EncompassRest.Loans.V3
                 query = new QueryParameters();
                 query.Add("lockId", lockId);
             }
-            return PostAsync<AttachmentUploadResponse>("attachmentUploadUrl", query?.ToString(), JsonStreamContent.Create(request), nameof(CreateUploadUrlAsync), null, cancellationToken);
+            return PostAsync("attachmentUploadUrl", query?.ToString(), JsonStreamContent.Create(request), nameof(CreateUploadUrlAsync), null, cancellationToken, AttachmentUploadResponseParser.ReadAsync);
+        }
+
+        /// <inheritdoc/>
+        public Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, CancellationToken cancellationToken = default) => UploadAttachmentAsync(request, content, null, null, cancellationToken);
+
+        /// <inheritdoc/>
+        public Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, IProgress<long>? progress, CancellationToken cancellationToken = default) => UploadAttachmentAsync(request, content, null, progress, cancellationToken);
+
+        /// <inheritdoc/>
+        public Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, Stream content, string? lockId, IProgress<long>? progress, CancellationToken cancellationToken = default) => AttachmentUploader.UploadAsync(this, request, content, lockId, progress, cancellationToken);
+
+        /// <inheritdoc/>
+        public async Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, byte[] content, CancellationToken cancellationToken = default)
+        {
+            Preconditions.NotNull(content, nameof(content));
+            using (var stream = new MemoryStream(content, writable: false))
+            {
+                return await UploadAttachmentAsync(request, stream, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        /// <inheritdoc/>
+        public async Task<string> UploadAttachmentAsync(AttachmentUploadRequest request, byte[] content, IProgress<long>? progress, CancellationToken cancellationToken = default)
+        {
+            Preconditions.NotNull(content, nameof(content));
+            using (var stream = new MemoryStream(content, writable: false))
+            {
+                return await UploadAttachmentAsync(request, stream, progress, cancellationToken).ConfigureAwait(false);
+            }
         }
 
         /// <inheritdoc/>
@@ -294,13 +358,67 @@ namespace EncompassRest.Loans.V3
 
         /// <summary>
         /// When true, upload the file in chunks and then call the commit URL.
+        /// Files larger than <see cref="AttachmentUploadLimits.MultiChunkThresholdBytes"/> require chunking when cloud storage is enabled.
         /// </summary>
         public bool? MultiChunkRequired { get; set; }
+
+        /// <summary>
+        /// Chunk URLs and the commit URL. Present when <see cref="MultiChunkRequired"/> is true.
+        /// </summary>
+        public AttachmentMultiChunk? MultiChunk { get; set; }
 
         /// <summary>
         /// Upload URL used when multi-chunk is not required.
         /// </summary>
         public string? UploadUrl { get; set; }
+    }
+
+    /// <summary>
+    /// Chunk list and commit URL for a multi-chunk attachment upload.
+    /// </summary>
+    public sealed class AttachmentMultiChunk : ExtensibleObject
+    {
+        /// <summary>
+        /// Chunks in file order. Each <see cref="AttachmentChunk.Size"/> is the number of bytes to PUT to <see cref="AttachmentChunk.UploadUrl"/>.
+        /// </summary>
+        public List<AttachmentChunk>? ChunkList { get; set; }
+
+        /// <summary>
+        /// URL to POST after every chunk has been accepted.
+        /// </summary>
+        public string? CommitUrl { get; set; }
+    }
+
+    /// <summary>
+    /// One chunk of a multi-chunk attachment upload.
+    /// </summary>
+    public sealed class AttachmentChunk : ExtensibleObject
+    {
+        /// <summary>
+        /// Number of bytes to send to <see cref="UploadUrl"/>.
+        /// </summary>
+        public long? Size { get; set; }
+
+        /// <summary>
+        /// Pre-signed URL for this chunk.
+        /// </summary>
+        public string? UploadUrl { get; set; }
+    }
+
+    /// <summary>
+    /// Documented attachment upload sizes from V3 Create Attachment URL.
+    /// </summary>
+    public static class AttachmentUploadLimits
+    {
+        /// <summary>
+        /// Files larger than 60 MB are uploaded in chunks when cloud storage is enabled.
+        /// </summary>
+        public const long MultiChunkThresholdBytes = 60L * 1024L * 1024L;
+
+        /// <summary>
+        /// Each chunk URL accepts at most 20 MB.
+        /// </summary>
+        public const int ChunkSizeBytes = 20 * 1024 * 1024;
     }
 
     /// <summary>

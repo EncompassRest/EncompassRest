@@ -125,7 +125,7 @@ Use the various properties on `EncompassRestClient` such as `Loans`, `LoansV3`, 
 ### Dependency injection
 Register the client with `Microsoft.Extensions.DependencyInjection`. The extension configures options, a named `IHttpClientFactory` client (`EncompassRest`), a separate token client (`EncompassRest.Token`), and `ILogger` through the HTTP pipeline. Resolving `IEncompassRestClient` does not block and does not call Encompass. `GetClientAsync`, or the first API call, retrieves the access token. Do not use `Task.Result` or `Task.Wait`.
 
-The handler refreshes a 401 once, and concurrent 401s share that refresh. Gateway timeouts are retried only for idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE). POST and PATCH are not retried after a timeout. Logs include the method, path, and status code, and omit the query string, token, and body. The registered client is a singleton; application code should not dispose it.
+The handler refreshes a 401 once, and concurrent 401s share that refresh. Gateway timeouts are retried only for idempotent methods (GET, HEAD, OPTIONS, PUT, DELETE). POST and PATCH are not retried after a timeout. Logs include the method, path, and status code, and omit the query string, token, and body. The registered client is a singleton; application code should not dispose it. Attachment bytes are sent with a separate named client, `EncompassRest.Upload`, which does not add the Encompass bearer token.
 
 ```c#
 services.AddEncompassRest(configuration.GetSection("EncompassRest"));

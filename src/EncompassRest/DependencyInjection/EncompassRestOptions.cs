@@ -40,6 +40,12 @@ namespace EncompassRest.DependencyInjection
         public const string TokenHttpClientName = "EncompassRest.Token";
 
         /// <summary>
+        /// Named <see cref="System.Net.Http.IHttpClientFactory"/> client used for attachment bytes.
+        /// This client does not send the Encompass bearer token. Cloud storage URLs use the authorization header returned with the upload URL.
+        /// </summary>
+        public const string UploadHttpClientName = "EncompassRest.Upload";
+
+        /// <summary>
         /// The API client id.
         /// </summary>
         public string ApiClientId { get; set; } = string.Empty;

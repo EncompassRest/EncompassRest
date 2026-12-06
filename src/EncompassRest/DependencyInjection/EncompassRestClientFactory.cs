@@ -45,7 +45,8 @@ namespace EncompassRest.DependencyInjection
             var parameters = CreateParameters(options);
             var httpClient = _httpClientFactory.CreateClient(EncompassRestOptions.HttpClientName);
             var tokenClient = _httpClientFactory.CreateClient(EncompassRestOptions.TokenHttpClientName);
-            var client = new EncompassRestClient(parameters, httpClient, tokenClient);
+            var uploadClient = _httpClientFactory.CreateClient(EncompassRestOptions.UploadHttpClientName);
+            var client = new EncompassRestClient(parameters, httpClient, tokenClient, uploadClient);
             lock (_createGate)
             {
                 if (_client != null)
