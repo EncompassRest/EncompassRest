@@ -110,6 +110,17 @@ using (var client = await EncompassRestClient.CreateFromAuthorizationCodeAsync(
 }
 ```
 
+#### From ISV client credentials
+Partner integrations use the client-credentials grant. The token request is `POST https://api.elliemae.com/oauth2/v1/token` with HTTP Basic authentication and form fields `grant_type=client_credentials`, `instance_id`, and `scope=lp`. There is no refresh token. A 401 acquires a new token with the same grant. ICE documents the access token as active for 30 minutes, up to 24 hours, and it must be used at least once within 15 minutes. See [Authorization](https://developer.icemortgagetechnology.com/developer-connect/docs/authentication). Lenders continue to use the password grant.
+
+```c#
+using (var client = await EncompassRestClient.CreateFromClientCredentialsAsync(
+    new ClientParameters("apiClientId", "apiClientSecret"), "BE1111234"))
+{
+    // use client
+}
+```
+
 #### From access token
 ```c#
 using (var client = await EncompassRestClient.CreateFromAccessTokenAsync(
@@ -141,7 +152,9 @@ services.AddEncompassRest(options =>
     options.InstanceId = "BE11111111";
     options.UserId = "user";
     options.Password = "password";
+    // ISV partner, no user password:
     // options.AuthenticationFlow = EncompassAuthenticationFlow.ClientCredentials;
+    // options.ClientCredentialsScope = "lp";
 });
 
 public class LoanController

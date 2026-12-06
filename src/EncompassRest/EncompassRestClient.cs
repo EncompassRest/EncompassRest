@@ -228,23 +228,35 @@ namespace EncompassRest
         }
 
         /// <summary>
-        /// This method is for partner API integration only. You probably want <see cref="CreateFromUserCredentialsAsync(ClientParameters, string, string, string, CancellationToken)"/> instead.
+        /// Creates a client for an ISV partner API user. The token request is <c>POST /oauth2/v1/token</c> with <c>grant_type=client_credentials</c>, <c>instance_id</c>, and <c>scope=lp</c>.
+        /// There is no refresh token. A 401 acquires a new token with the same grant.
         /// </summary>
         /// <param name="parameters">The parameters to initialize the client object with.</param>
-        /// <param name="instanceId">The encompass instance id.</param>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
         /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
         /// <returns></returns>
-        [Obsolete("This method is for partner API integration only. You probably want CreateFromUserCredentialsAsync instead.")]
-        public static async Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, CancellationToken cancellationToken = default)
+        /// <remarks>
+        /// See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>.
+        /// Lenders use <see cref="CreateFromUserCredentialsAsync(ClientParameters, string, string, string, CancellationToken)"/>. This grant is for ISV partners.
+        /// </remarks>
+        public static Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, CancellationToken cancellationToken = default) => CreateFromClientCredentialsAsync(parameters, instanceId, "lp", cancellationToken);
+
+        /// <summary>
+        /// Creates a client for an ISV partner API user using the supplied token scope.
+        /// </summary>
+        /// <param name="parameters">The parameters to initialize the client object with.</param>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
+        /// <param name="scope">The token scope. Encompass requires <c>lp</c> for the Lending Platform.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+        /// <returns></returns>
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>.</remarks>
+        public static Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, string scope, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(parameters, nameof(parameters));
             Preconditions.NotNullOrEmpty(instanceId, nameof(instanceId));
+            Preconditions.NotNullOrEmpty(scope, nameof(scope));
 
-            var client = new EncompassRestClient(parameters);
-            var accessToken = await client.AccessToken.GetTokenFromClientCredentialsAsync(instanceId, nameof(CreateFromClientCredentialsAsync), cancellationToken).ConfigureAwait(false);
-            client.AccessToken.Token = accessToken;
-            await parameters.TryInitializeAsync(client, client.CommonCache, cancellationToken).ConfigureAwait(false);
-            return client;
+            return CreateAsync(parameters, creator => creator.FromClientCredentialsAsync(instanceId, scope), cancellationToken);
         }
 
         private readonly Func<TokenCreator, Task<string>>? _tokenInitializer;

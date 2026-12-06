@@ -14,8 +14,9 @@ namespace EncompassRest.DependencyInjection
         /// </summary>
         ResourceOwnerPassword,
         /// <summary>
-        /// Client-credentials grant for an API user or partner integration.
+        /// Client-credentials grant for an ISV partner API user. The token request sends <c>grant_type=client_credentials</c>, <c>instance_id</c>, and <c>scope</c>. There is no refresh token.
         /// </summary>
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>. Lenders use <see cref="ResourceOwnerPassword"/>.</remarks>
         ClientCredentials
     }
 
@@ -71,12 +72,13 @@ namespace EncompassRest.DependencyInjection
         public string? Password { get; set; }
 
         /// <summary>
-        /// OAuth scope sent with the client-credentials grant. Defaults to <c>lp</c>.
+        /// OAuth <c>scope</c> sent with <see cref="EncompassAuthenticationFlow.ClientCredentials"/>. Encompass requires <c>lp</c> for the Lending Platform.
         /// </summary>
         public string ClientCredentialsScope { get; set; } = "lp";
 
         /// <summary>
-        /// When null, password grant is used when <see cref="UserId"/> and <see cref="Password"/> are set; otherwise client credentials.
+        /// Selects the token grant. When null, the password grant is used when <see cref="UserId"/> and <see cref="Password"/> are set; otherwise client credentials.
+        /// Existing configurations that omit this value keep that behavior.
         /// </summary>
         public EncompassAuthenticationFlow? AuthenticationFlow { get; set; }
 
