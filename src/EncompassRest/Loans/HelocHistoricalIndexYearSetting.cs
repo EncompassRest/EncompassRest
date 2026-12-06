@@ -26,7 +26,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// HELOC Index Table Index [HHINN02]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5, ReadOnly = true)]
         public decimal? IndexRate { get => _indexRate; set => SetField(ref _indexRate, value); }
 
         /// <summary>

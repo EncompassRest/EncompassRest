@@ -21,6 +21,10 @@ namespace EncompassRest.Loans.Enums
         /// Refi Possible
         /// </summary>
         [EnumMember(Value = "Refi Possible")]
-        RefiPossible = 2
+        RefiPossible = 2,
+        /// <summary>
+        /// HeritageOne
+        /// </summary>
+        HeritageOne = 3
     }
 }

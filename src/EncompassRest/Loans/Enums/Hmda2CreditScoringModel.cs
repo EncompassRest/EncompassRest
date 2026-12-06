@@ -72,6 +72,30 @@ namespace EncompassRest.Loans.Enums
         /// 1111. Exempt
         /// </summary>
         [Description("1111. Exempt")]
-        Exempt = 10
+        Exempt = 10,
+        /// <summary>
+        /// 12. FICO Score 8
+        /// </summary>
+        [Description("12. FICO Score 8")]
+        [EnumMember(Value = "FICO Score 8")]
+        FICOScore8 = 11,
+        /// <summary>
+        /// 13. FICO Score 10
+        /// </summary>
+        [Description("13. FICO Score 10")]
+        [EnumMember(Value = "FICO Score 10")]
+        FICOScore10 = 12,
+        /// <summary>
+        /// 14. FICO Score 10T
+        /// </summary>
+        [Description("14. FICO Score 10T")]
+        [EnumMember(Value = "FICO Score 10T")]
+        FICOScore10T = 13,
+        /// <summary>
+        /// 15. VantageScore 4.0
+        /// </summary>
+        [Description("15. VantageScore 4.0")]
+        [EnumMember(Value = "VantageScore 4.0")]
+        VantageScore40 = 14
     }
 }

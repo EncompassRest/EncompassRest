@@ -22,6 +22,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<GsePropertyType>>? _gsePropertyType;
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _includeInAusExport;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<bool?>? _isEmpty;
         private DirtyValue<bool?>? _liabilityDoesNotApply;
         private DirtyValue<decimal?>? _lienInstallmentAmount;
@@ -34,18 +35,23 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _participationPercentage;
         private DirtyValue<DateTime?>? _pendingSaleDate;
         private DirtyValue<decimal?>? _percentageofRental;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<string?>? _postalCode;
+        private DirtyValue<decimal?>? _presentTaxInsuranceExpenseAmount;
         private DirtyValue<bool?>? _printAttachIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
         private DirtyValue<StringEnumValue<ReoPropertyUsageType>>? _propertyUsageType;
         private DirtyValue<decimal?>? _purchasePrice;
+        private DirtyValue<string?>? _referenceId;
         private DirtyValue<decimal?>? _rentalIncomeGrossAmount;
         private DirtyValue<decimal?>? _rentalIncomeNetAmount;
         private DirtyValue<string?>? _reoComments;
         private DirtyValue<string?>? _reoId;
         private DirtyValue<int?>? _reoPropertyIndex;
         private DirtyValue<DateTime?>? _requestDate;
+        private DirtyValue<StringEnumValue<ServiceProvider>>? _serviceProvider;
+        private DirtyValue<string?>? _sourceOfIncomeData;
         private DirtyValue<StringEnumValue<State>>? _state;
         private DirtyValue<string?>? _streetAddress;
         private DirtyValue<bool?>? _subjectIndicator;
@@ -100,6 +106,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Description If Future Use of Property Is Other [FMNN56]
         /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Chattel\":\"Chattel\",\"Commercial\":\"Commercial\",\"Farm\":\"Farm\",\"Land\":\"Land\",\"Multifamily\":\"Multifamily\",\"Timeshare\":\"Timeshare\"}")]
         public string? FutureUsageTypeOtherDesc { get => _futureUsageTypeOtherDesc; set => SetField(ref _futureUsageTypeOtherDesc, value); }
 
         /// <summary>
@@ -117,6 +124,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Include In AUS/Export\"}")]
         public bool? IncludeInAusExport { get => _includeInAusExport; set => SetField(ref _includeInAusExport, value); }
+
+        /// <summary>
+        /// Mortgage Property Import Source (Internal) [FMNN10]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
 
         /// <summary>
         /// ReoProperty IsEmpty
@@ -180,10 +192,21 @@ namespace EncompassRest.Loans
         public decimal? PercentageofRental { get => _percentageofRental; set => SetField(ref _percentageofRental, value); }
 
         /// <summary>
+        /// Populated Contact Indicator [FMNN61]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
+
+        /// <summary>
         /// Mortgage Property Zipcode [FMNN08]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.ZIPCODE)]
         public string? PostalCode { get => _postalCode; set => SetField(ref _postalCode, value); }
+
+        /// <summary>
+        /// Mortgage Property Present Taxes, Ins, Expenses [FMNN11]
+        /// </summary>
+        public decimal? PresentTaxInsuranceExpenseAmount { get => _presentTaxInsuranceExpenseAmount; set => SetField(ref _presentTaxInsuranceExpenseAmount, value); }
 
         /// <summary>
         /// Mortgage Property Print - See Attached Authorization [FMNN36]
@@ -212,6 +235,11 @@ namespace EncompassRest.Loans
         /// Mortgage Property Purchase Price [FMNN23]
         /// </summary>
         public decimal? PurchasePrice { get => _purchasePrice; set => SetField(ref _purchasePrice, value); }
+
+        /// <summary>
+        /// VOM Reference ID [FMNN63]
+        /// </summary>
+        public string? ReferenceId { get => _referenceId; set => SetField(ref _referenceId, value); }
 
         /// <summary>
         /// Mortgage Property Monthly Gross Rental Income [FMNN20]
@@ -243,6 +271,17 @@ namespace EncompassRest.Loans
         /// Mortgage Property Request Date [FMNN98]
         /// </summary>
         public DateTime? RequestDate { get => _requestDate; set => SetField(ref _requestDate, value); }
+
+        /// <summary>
+        /// VOM Service Provider [FMNN62]
+        /// </summary>
+        public StringEnumValue<ServiceProvider> ServiceProvider { get => _serviceProvider; set => SetField(ref _serviceProvider, value); }
+
+        /// <summary>
+        /// Mortgage Property Source Of Income Data [FMNN60]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SourceOfIncomeData { get => _sourceOfIncomeData; set => SetField(ref _sourceOfIncomeData, value); }
 
         /// <summary>
         /// Mortgage Property State [FMNN07]

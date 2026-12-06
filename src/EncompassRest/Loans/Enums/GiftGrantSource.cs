@@ -90,6 +90,11 @@ namespace EncompassRest.Loans.Enums
         /// Property Seller (FNMA/FRE)
         /// </summary>
         [Description("Property Seller (FNMA/FRE)")]
-        PropertySeller = 16
+        PropertySeller = 16,
+        /// <summary>
+        /// Non-Originating Lender (FRE)
+        /// </summary>
+        [Description("Non-Originating Lender (FRE)")]
+        NonOriginatingLender = 17
     }
 }

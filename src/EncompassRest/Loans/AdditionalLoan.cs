@@ -41,7 +41,9 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _monthlyPINoteRate;
         private DirtyValue<int?>? _monthlyPITerm;
         private DirtyValue<decimal?>? _monthlyPrincipalAndInterest;
+        private DirtyValue<decimal?>? _monthlyQualifyingPayment;
         private DirtyValue<bool?>? _paymentDeferredFirstFiveYears;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
@@ -180,6 +182,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Additional Loans : MaximumPINoteRate [URLARALNN29]
         /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? MaximumPINoteRate { get => _maximumPINoteRate; set => SetField(ref _maximumPINoteRate, value); }
 
         /// <summary>
@@ -200,6 +203,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Additional Loans calculator : MonthlyPINoteRate [URLARALNN26]
         /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? MonthlyPINoteRate { get => _monthlyPINoteRate; set => SetField(ref _monthlyPINoteRate, value); }
 
         /// <summary>
@@ -213,10 +217,21 @@ namespace EncompassRest.Loans
         public decimal? MonthlyPrincipalAndInterest { get => _monthlyPrincipalAndInterest; set => SetField(ref _monthlyPrincipalAndInterest, value); }
 
         /// <summary>
+        /// Additional Loan Monthly Qualifying Payment [URLARALNN34]
+        /// </summary>
+        public decimal? MonthlyQualifyingPayment { get => _monthlyQualifyingPayment; set => SetField(ref _monthlyQualifyingPayment, value); }
+
+        /// <summary>
         /// Additional Loans Payment Deferred First Five Years [URLARALNN23]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Payment Deferred for First Five Years\"}")]
         public bool? PaymentDeferredFirstFiveYears { get => _paymentDeferredFirstFiveYears; set => SetField(ref _paymentDeferredFirstFiveYears, value); }
+
+        /// <summary>
+        /// Populated Contact Indicator [URLARALNN35]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
 
         /// <summary>
         /// Depository Print - See Attached Authorization [URLARALNN15]

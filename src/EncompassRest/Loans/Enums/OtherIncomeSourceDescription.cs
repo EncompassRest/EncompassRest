@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Runtime.Serialization;
 
 namespace EncompassRest.Loans.Enums
 {
@@ -139,6 +140,16 @@ namespace EncompassRest.Loans.Enums
         /// Tip Income
         /// </summary>
         [Description("Tip Income")]
-        TipIncome = 27
+        TipIncome = 27,
+        /// <summary>
+        /// Equalization Payment
+        /// </summary>
+        [EnumMember(Value = "Equalization Payment")]
+        EqualizationPayment = 28,
+        /// <summary>
+        /// Restricted Stock
+        /// </summary>
+        [Description("Restricted Stock")]
+        RestrictedStock = 29
     }
 }

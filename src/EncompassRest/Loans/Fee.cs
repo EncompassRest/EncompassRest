@@ -41,6 +41,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<PTB>>? _pTB;
         private DirtyValue<decimal?>? _releasesAmount;
         private DirtyValue<decimal?>? _sellerPaidAmount;
+        private DirtyValue<StringEnumValue<TaxStampIndicator>>? _taxStampIndicator;
         private DirtyValue<decimal?>? _truncatedAmountPerDay;
         private DirtyValue<bool?>? _use4Decimals;
 
@@ -200,6 +201,11 @@ namespace EncompassRest.Loans
         /// Fee SellerPaidAmount
         /// </summary>
         public decimal? SellerPaidAmount { get => _sellerPaidAmount; set => SetField(ref _sellerPaidAmount, value); }
+
+        /// <summary>
+        /// Fee TaxStampIndicator [4855], [4856]
+        /// </summary>
+        public StringEnumValue<TaxStampIndicator> TaxStampIndicator { get => _taxStampIndicator; set => SetField(ref _taxStampIndicator, value); }
 
         /// <summary>
         /// Unrounded and Truncated Fees Interest Per Day [335]

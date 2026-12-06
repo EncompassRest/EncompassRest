@@ -33,6 +33,11 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// Other
         /// </summary>
-        Other = 5
+        Other = 5,
+        /// <summary>
+        /// Space Force
+        /// </summary>
+        [Description("Space Force")]
+        SpaceForce = 6
     }
 }

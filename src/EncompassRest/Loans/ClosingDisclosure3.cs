@@ -86,7 +86,17 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _liabilityAmount13;
         private DirtyValue<decimal?>? _liabilityAmount14;
         private DirtyValue<decimal?>? _liabilityAmount15;
+        private DirtyValue<decimal?>? _liabilityAmount16;
+        private DirtyValue<decimal?>? _liabilityAmount17;
+        private DirtyValue<decimal?>? _liabilityAmount18;
+        private DirtyValue<decimal?>? _liabilityAmount19;
         private DirtyValue<decimal?>? _liabilityAmount2;
+        private DirtyValue<decimal?>? _liabilityAmount20;
+        private DirtyValue<decimal?>? _liabilityAmount21;
+        private DirtyValue<decimal?>? _liabilityAmount22;
+        private DirtyValue<decimal?>? _liabilityAmount23;
+        private DirtyValue<decimal?>? _liabilityAmount24;
+        private DirtyValue<decimal?>? _liabilityAmount25;
         private DirtyValue<decimal?>? _liabilityAmount3;
         private DirtyValue<decimal?>? _liabilityAmount4;
         private DirtyValue<decimal?>? _liabilityAmount5;
@@ -101,7 +111,17 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _liabilityTo13;
         private DirtyValue<string?>? _liabilityTo14;
         private DirtyValue<string?>? _liabilityTo15;
+        private DirtyValue<string?>? _liabilityTo16;
+        private DirtyValue<string?>? _liabilityTo17;
+        private DirtyValue<string?>? _liabilityTo18;
+        private DirtyValue<string?>? _liabilityTo19;
         private DirtyValue<string?>? _liabilityTo2;
+        private DirtyValue<string?>? _liabilityTo20;
+        private DirtyValue<string?>? _liabilityTo21;
+        private DirtyValue<string?>? _liabilityTo22;
+        private DirtyValue<string?>? _liabilityTo23;
+        private DirtyValue<string?>? _liabilityTo24;
+        private DirtyValue<string?>? _liabilityTo25;
         private DirtyValue<string?>? _liabilityTo3;
         private DirtyValue<string?>? _liabilityTo4;
         private DirtyValue<string?>? _liabilityTo5;
@@ -564,9 +584,59 @@ namespace EncompassRest.Loans
         public decimal? LiabilityAmount15 { get => _liabilityAmount15; set => SetField(ref _liabilityAmount15, value); }
 
         /// <summary>
+        /// Liability Amount 16 [CD3.X1554]
+        /// </summary>
+        public decimal? LiabilityAmount16 { get => _liabilityAmount16; set => SetField(ref _liabilityAmount16, value); }
+
+        /// <summary>
+        /// Liability Amount 17 [CD3.X1555]
+        /// </summary>
+        public decimal? LiabilityAmount17 { get => _liabilityAmount17; set => SetField(ref _liabilityAmount17, value); }
+
+        /// <summary>
+        /// Liability Amount 18 [CD3.X1556]
+        /// </summary>
+        public decimal? LiabilityAmount18 { get => _liabilityAmount18; set => SetField(ref _liabilityAmount18, value); }
+
+        /// <summary>
+        /// Liability Amount 19 [CD3.X1557]
+        /// </summary>
+        public decimal? LiabilityAmount19 { get => _liabilityAmount19; set => SetField(ref _liabilityAmount19, value); }
+
+        /// <summary>
         /// Liability Amount 3 [CD3.X66]
         /// </summary>
         public decimal? LiabilityAmount2 { get => _liabilityAmount2; set => SetField(ref _liabilityAmount2, value); }
+
+        /// <summary>
+        /// Liability Amount 20 [CD3.X1558]
+        /// </summary>
+        public decimal? LiabilityAmount20 { get => _liabilityAmount20; set => SetField(ref _liabilityAmount20, value); }
+
+        /// <summary>
+        /// Liability Amount 21 [CD3.X1559]
+        /// </summary>
+        public decimal? LiabilityAmount21 { get => _liabilityAmount21; set => SetField(ref _liabilityAmount21, value); }
+
+        /// <summary>
+        /// Liability Amount 22 [CD3.X1560]
+        /// </summary>
+        public decimal? LiabilityAmount22 { get => _liabilityAmount22; set => SetField(ref _liabilityAmount22, value); }
+
+        /// <summary>
+        /// Liability Amount 23 [CD3.X1561]
+        /// </summary>
+        public decimal? LiabilityAmount23 { get => _liabilityAmount23; set => SetField(ref _liabilityAmount23, value); }
+
+        /// <summary>
+        /// Liability Amount 24 [CD3.X1562]
+        /// </summary>
+        public decimal? LiabilityAmount24 { get => _liabilityAmount24; set => SetField(ref _liabilityAmount24, value); }
+
+        /// <summary>
+        /// Liability Amount 25 [CD3.X1563]
+        /// </summary>
+        public decimal? LiabilityAmount25 { get => _liabilityAmount25; set => SetField(ref _liabilityAmount25, value); }
 
         /// <summary>
         /// Liability Amount 3 [CD3.X67]
@@ -639,9 +709,59 @@ namespace EncompassRest.Loans
         public string? LiabilityTo15 { get => _liabilityTo15; set => SetField(ref _liabilityTo15, value); }
 
         /// <summary>
+        /// Liability To 16 [CD3.X1544]
+        /// </summary>
+        public string? LiabilityTo16 { get => _liabilityTo16; set => SetField(ref _liabilityTo16, value); }
+
+        /// <summary>
+        /// Liability To 17 [CD3.X1545]
+        /// </summary>
+        public string? LiabilityTo17 { get => _liabilityTo17; set => SetField(ref _liabilityTo17, value); }
+
+        /// <summary>
+        /// Liability To 18 [CD3.X1546]
+        /// </summary>
+        public string? LiabilityTo18 { get => _liabilityTo18; set => SetField(ref _liabilityTo18, value); }
+
+        /// <summary>
+        /// Liability To 19 [CD3.X1547]
+        /// </summary>
+        public string? LiabilityTo19 { get => _liabilityTo19; set => SetField(ref _liabilityTo19, value); }
+
+        /// <summary>
         /// Liability To 3 [CD3.X51]
         /// </summary>
         public string? LiabilityTo2 { get => _liabilityTo2; set => SetField(ref _liabilityTo2, value); }
+
+        /// <summary>
+        /// Liability To 20 [CD3.X1548]
+        /// </summary>
+        public string? LiabilityTo20 { get => _liabilityTo20; set => SetField(ref _liabilityTo20, value); }
+
+        /// <summary>
+        /// Liability To 21 [CD3.X1549]
+        /// </summary>
+        public string? LiabilityTo21 { get => _liabilityTo21; set => SetField(ref _liabilityTo21, value); }
+
+        /// <summary>
+        /// Liability To 22 [CD3.X1550]
+        /// </summary>
+        public string? LiabilityTo22 { get => _liabilityTo22; set => SetField(ref _liabilityTo22, value); }
+
+        /// <summary>
+        /// Liability To 23 [CD3.X1551]
+        /// </summary>
+        public string? LiabilityTo23 { get => _liabilityTo23; set => SetField(ref _liabilityTo23, value); }
+
+        /// <summary>
+        /// Liability To 24 [CD3.X1552]
+        /// </summary>
+        public string? LiabilityTo24 { get => _liabilityTo24; set => SetField(ref _liabilityTo24, value); }
+
+        /// <summary>
+        /// Liability To 25 [CD3.X1553]
+        /// </summary>
+        public string? LiabilityTo25 { get => _liabilityTo25; set => SetField(ref _liabilityTo25, value); }
 
         /// <summary>
         /// Liability To 3 [CD3.X52]

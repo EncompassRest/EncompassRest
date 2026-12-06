@@ -44,6 +44,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _landlordStreet;
         private DirtyValue<bool?>? _mailingAddressIndicator;
         private DirtyValue<bool?>? _noLinkToDocTrackIndicator;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
@@ -106,6 +107,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Residence ApplicantType [BRNN13], [CRNN13]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public StringEnumValue<BorrowerOrCoBorrower> ApplicantType { get => _applicantType; set => SetField(ref _applicantType, value); }
 
         /// <summary>
@@ -231,6 +233,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
         public bool? NoLinkToDocTrackIndicator { get => _noLinkToDocTrackIndicator; set => SetField(ref _noLinkToDocTrackIndicator, value); }
+
+        /// <summary>
+        /// Residence PopulatedContactIndicator [BRNN41], [CRNN41]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
 
         /// <summary>
         /// Residence PrintAttachmentIndicator [BRNN36], [CRNN36]

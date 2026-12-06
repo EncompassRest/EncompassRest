@@ -13,9 +13,8 @@ namespace EncompassRest.Loans.Enums
         [Description("Automated Valuation Model")]
         AutomatedValuationModel = 0,
         /// <summary>
-        /// Desktop Appraisal
+        /// DesktopAppraisal
         /// </summary>
-        [Description("Desktop Appraisal")]
         DesktopAppraisal = 1,
         /// <summary>
         /// Drive By
@@ -26,6 +25,10 @@ namespace EncompassRest.Loans.Enums
         /// Estimation
         /// </summary>
         Estimation = 3,
+        /// <summary>
+        /// ExteriorAppraisal
+        /// </summary>
+        ExteriorAppraisal = 4,
         /// <summary>
         /// Full Appraisal
         /// </summary>
@@ -43,6 +46,14 @@ namespace EncompassRest.Loans.Enums
         /// Prior Appraisal Used
         /// </summary>
         [Description("Prior Appraisal Used")]
-        PriorAppraisalUsed = 8
+        PriorAppraisalUsed = 8,
+        /// <summary>
+        /// HybridAppraisal
+        /// </summary>
+        HybridAppraisal = 9,
+        /// <summary>
+        /// TraditionalAppraisal
+        /// </summary>
+        TraditionalAppraisal = 10
     }
 }

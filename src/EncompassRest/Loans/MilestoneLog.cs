@@ -12,6 +12,7 @@ namespace EncompassRest.Loans
         private DirtyList<LogAlert>? _alerts;
         private DirtyList<LogComment>? _commentList;
         private DirtyValue<string?>? _comments;
+        private DirtyValue<string?>? _consumerStatus;
         private DirtyValue<DateTime?>? _dateUtc;
         private DirtyValue<int?>? _days;
         private DirtyValue<bool?>? _doneIndicator;
@@ -46,6 +47,11 @@ namespace EncompassRest.Loans
         /// MilestoneLog Comments
         /// </summary>
         public string? Comments { get => _comments; set => SetField(ref _comments, value); }
+
+        /// <summary>
+        /// MilestoneLog ConsumerStatus
+        /// </summary>
+        public string? ConsumerStatus { get => _consumerStatus; set => SetField(ref _consumerStatus, value); }
 
         /// <summary>
         /// MilestoneLog DateUtc

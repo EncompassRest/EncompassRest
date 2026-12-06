@@ -28,6 +28,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _id;
         private DirtyValue<DateTime?>? _otherAssetDate;
         private DirtyValue<StringEnumValue<OtherDescription>>? _otherDescription;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
@@ -128,6 +129,12 @@ namespace EncompassRest.Loans
         /// Other Assets Other Description [URLAROANN04]
         /// </summary>
         public StringEnumValue<OtherDescription> OtherDescription { get => _otherDescription; set => SetField(ref _otherDescription, value); }
+
+        /// <summary>
+        /// Populated Contact Indicator [URLAROANN21]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
 
         /// <summary>
         /// Other Assets Print - See Attached Authorization [URLAROANN18]

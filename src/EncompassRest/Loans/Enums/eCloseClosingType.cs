@@ -22,9 +22,24 @@ namespace EncompassRest.Loans.Enums
         [Description("Hybrid With eNote")]
         HybridWithENote = 2,
         /// <summary>
-        /// eSign Only
+        /// eSign Only - Retired
         /// </summary>
-        [Description("eSign Only")]
-        ESignOnly = 3
+        [Description("eSign Only - Retired")]
+        ESignOnly = 3,
+        /// <summary>
+        /// Remote Online Notary (RON)
+        /// </summary>
+        [Description("Remote Online Notary (RON)")]
+        RON = 4,
+        /// <summary>
+        /// Electronic Notary (IPEN) with Paper Note
+        /// </summary>
+        [Description("Electronic Notary (IPEN) with Paper Note")]
+        IPEN = 5,
+        /// <summary>
+        /// Electronic Notary (IPEN) with eNote
+        /// </summary>
+        [Description("Electronic Notary (IPEN) with eNote")]
+        IPENWithENote = 6
     }
 }

@@ -11,6 +11,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _additionalStatement;
         private DirtyValue<bool?>? _bankruptcy;
         private DirtyValue<bool?>? _collateralNotSufficient;
+        private DirtyValue<bool?>? _collectionActionOrJudgment;
         private DirtyValue<bool?>? _creditApplicationIncomplete;
         private DirtyValue<bool?>? _creditReportObtainedFromConsumerReportingAgency;
         private DirtyValue<bool?>? _delinquentCreditObligations;
@@ -40,7 +41,10 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _ecoaPostalCode;
         private DirtyValue<StringEnumValue<State>>? _ecoaState;
         private DirtyValue<bool?>? _excessiveObligations;
+        private DirtyValue<bool?>? _excessiveObligationsToIncome;
+        private DirtyValue<bool?>? _foreclosureOrRepossession;
         private DirtyValue<bool?>? _garnishment;
+        private DirtyValue<bool?>? _garnishmentOrAttachment;
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _inadequateCollateral;
         private DirtyValue<bool?>? _informationFromAConsumerReportingAgency;
@@ -96,6 +100,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Value or Type of Collateral is Not Sufficient\"}")]
         public bool? CollateralNotSufficient { get => _collateralNotSufficient; set => SetField(ref _collateralNotSufficient, value); }
+
+        /// <summary>
+        /// Denial Credit - Collection Action or Judgment [DENIAL.X103]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Collection Action or Judgment\"}")]
+        public bool? CollectionActionOrJudgment { get => _collectionActionOrJudgment; set => SetField(ref _collectionActionOrJudgment, value); }
 
         /// <summary>
         /// Denial Other - Credit Appl Incomplete [DENIAL.X57]
@@ -255,10 +265,28 @@ namespace EncompassRest.Loans
         public bool? ExcessiveObligations { get => _excessiveObligations; set => SetField(ref _excessiveObligations, value); }
 
         /// <summary>
+        /// Denial Income - Excessive Obligations in Relation to Income [DENIAL.X104]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Excessive Obligations in Relation to Income\"}")]
+        public bool? ExcessiveObligationsToIncome { get => _excessiveObligationsToIncome; set => SetField(ref _excessiveObligationsToIncome, value); }
+
+        /// <summary>
+        /// Denial Credit - Foreclosure or Repossession [DENIAL.X102]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Foreclosure or Repossession\"}")]
+        public bool? ForeclosureOrRepossession { get => _foreclosureOrRepossession; set => SetField(ref _foreclosureOrRepossession, value); }
+
+        /// <summary>
         /// Denial Credit - Garnish, Attach, Foreclsr, Repo, Suit [DENIAL.X34]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Garnishment, Attachment, Foreclosure,\"}")]
         public bool? Garnishment { get => _garnishment; set => SetField(ref _garnishment, value); }
+
+        /// <summary>
+        /// Denial Credit - Garnishment or Attachment [DENIAL.X101]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Garnishment or Attachment\"}")]
+        public bool? GarnishmentOrAttachment { get => _garnishmentOrAttachment; set => SetField(ref _garnishmentOrAttachment, value); }
 
         /// <summary>
         /// StatementCreditDenial Id

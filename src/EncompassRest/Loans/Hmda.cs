@@ -1,3 +1,4 @@
+using System;
 using EncompassRest.Loans.Enums;
 using EncompassRest.Schema;
 
@@ -106,6 +107,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _reportingYear;
         private DirtyValue<bool?>? _reportPurposeOfLoanIndicator;
         private DirtyValue<string?>? _repurchasedActionDate;
+        private DirtyValue<DateTime?>? _repurchasedActionDate2;
         private DirtyValue<StringEnumValue<ActionTaken>>? _repurchasedActionTaken;
         private DirtyValue<decimal?>? _repurchasedLoanAmount;
         private DirtyValue<int?>? _repurchasedReportingYear;
@@ -632,9 +634,15 @@ namespace EncompassRest.Loans
         public bool? ReportPurposeOfLoanIndicator { get => _reportPurposeOfLoanIndicator; set => SetField(ref _reportPurposeOfLoanIndicator, value); }
 
         /// <summary>
-        /// Repurchased Action Date [HMDA.X96]
+        /// Repurchased Action Date (String Format) [HMDA.X96]
         /// </summary>
         public string? RepurchasedActionDate { get => _repurchasedActionDate; set => SetField(ref _repurchasedActionDate, value); }
+
+        /// <summary>
+        /// Repurchased Action Date (Date Format) [HMDA.X122]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public DateTime? RepurchasedActionDate2 { get => _repurchasedActionDate2; set => SetField(ref _repurchasedActionDate2, value); }
 
         /// <summary>
         /// HMDA Repurchased Trans Details Current Loan Status [HMDA.X95]

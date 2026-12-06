@@ -16,6 +16,11 @@ namespace EncompassRest.Loans.Enums
         /// Field Review
         /// </summary>
         [EnumMember(Value = "Field Review")]
-        FieldReview = 1
+        FieldReview = 1,
+        /// <summary>
+        /// Hybrid Appraisal
+        /// </summary>
+        [EnumMember(Value = "Hybrid Appraisal")]
+        HybridAppraisal = 2
     }
 }

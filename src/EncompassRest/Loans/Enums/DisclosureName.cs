@@ -2600,6 +2600,14 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// StatutoryElectionInMaryland
         /// </summary>
-        StatutoryElectionInMaryland = 637
+        StatutoryElectionInMaryland = 637,
+        /// <summary>
+        /// FloodInsuranceAgentName
+        /// </summary>
+        FloodInsuranceAgentName = 638,
+        /// <summary>
+        /// FloodInsuranceAgentProvidedBy
+        /// </summary>
+        FloodInsuranceAgentProvidedBy = 639
     }
 }

@@ -16,17 +16,24 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _branchAEName;
         private DirtyValue<string?>? _branchAEUserName;
         private DirtyValue<string?>? _branchCity;
+        private DirtyValue<string?>? _branchCurrentStatus;
         private DirtyValue<string?>? _branchDBAName;
         private DirtyValue<string?>? _branchFax;
+        private DirtyValue<string?>? _branchFhaId;
+        private DirtyValue<string?>? _branchFhaStatus;
         private DirtyValue<string?>? _branchID;
         private DirtyValue<string?>? _branchLegalName;
         private DirtyValue<string?>? _branchManagerEmail;
         private DirtyValue<string?>? _branchManagerName;
         private DirtyValue<string?>? _branchName;
+        private DirtyValue<string?>? _branchNmlsId;
         private DirtyValue<string?>? _branchOrganizationID;
         private DirtyValue<string?>? _branchPhone;
         private DirtyValue<string?>? _branchRating;
         private DirtyValue<StringEnumValue<State>>? _branchState;
+        private DirtyValue<string?>? _branchTaxId;
+        private DirtyValue<string?>? _branchVaId;
+        private DirtyValue<string?>? _branchVaStatus;
         private DirtyValue<string?>? _branchZip;
         private DirtyValue<string?>? _cFCAddress;
         private DirtyValue<string?>? _cFCBusinessFax;
@@ -46,17 +53,24 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _companyAEName;
         private DirtyValue<string?>? _companyAEUserName;
         private DirtyValue<string?>? _companyCity;
+        private DirtyValue<string?>? _companyCurrentStatus;
         private DirtyValue<string?>? _companyDBAName;
         private DirtyValue<string?>? _companyFax;
+        private DirtyValue<string?>? _companyFhaId;
+        private DirtyValue<string?>? _companyFhaStatus;
         private DirtyValue<string?>? _companyID;
         private DirtyValue<string?>? _companyLegalName;
         private DirtyValue<string?>? _companyManagerEmail;
         private DirtyValue<string?>? _companyManagerName;
         private DirtyValue<string?>? _companyName;
+        private DirtyValue<string?>? _companyNmlsId;
         private DirtyValue<string?>? _companyOrganizationID;
         private DirtyValue<string?>? _companyPhone;
         private DirtyValue<string?>? _companyRating;
         private DirtyValue<StringEnumValue<State>>? _companyState;
+        private DirtyValue<string?>? _companyTaxId;
+        private DirtyValue<string?>? _companyVaId;
+        private DirtyValue<string?>? _companyVaStatus;
         private DirtyValue<string?>? _companyZip;
         private DirtyValue<DateTime?>? _completeLoanPackageSubmissionDate;
         private DirtyValue<DateTime?>? _documentsReadyDate;
@@ -105,6 +119,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _purchaseStipsReviewed;
         private DirtyValue<DateTime?>? _readytoDiscloseDateUtc;
         private DirtyValue<DateTime?>? _registerDate;
+        private DirtyValue<DateTime?>? _savedLoanDate;
         private DirtyValue<string?>? _sITEID;
         private DirtyValue<DateTime?>? _submitDate;
         private DirtyValue<bool?>? _testAccountField;
@@ -153,6 +168,11 @@ namespace EncompassRest.Loans
         public string? BranchCity { get => _branchCity; set => SetField(ref _branchCity, value); }
 
         /// <summary>
+        /// TPO Branch Current Status [TPO.X129]
+        /// </summary>
+        public string? BranchCurrentStatus { get => _branchCurrentStatus; set => SetField(ref _branchCurrentStatus, value); }
+
+        /// <summary>
         /// TPO Branch DBA Name [TPO.X48]
         /// </summary>
         public string? BranchDBAName { get => _branchDBAName; set => SetField(ref _branchDBAName, value); }
@@ -161,6 +181,16 @@ namespace EncompassRest.Loans
         /// TPO Branch Fax [TPO.X47]
         /// </summary>
         public string? BranchFax { get => _branchFax; set => SetField(ref _branchFax, value); }
+
+        /// <summary>
+        /// TPO Branch FHA ID [TPO.X132]
+        /// </summary>
+        public string? BranchFhaId { get => _branchFhaId; set => SetField(ref _branchFhaId, value); }
+
+        /// <summary>
+        /// TPO Branch FHA Status [TPO.X133]
+        /// </summary>
+        public string? BranchFhaStatus { get => _branchFhaStatus; set => SetField(ref _branchFhaStatus, value); }
 
         /// <summary>
         /// TPO Branch ID [TPO.X39]
@@ -188,6 +218,11 @@ namespace EncompassRest.Loans
         public string? BranchName { get => _branchName; set => SetField(ref _branchName, value); }
 
         /// <summary>
+        /// TPO Branch NMLS ID [TPO.X130]
+        /// </summary>
+        public string? BranchNmlsId { get => _branchNmlsId; set => SetField(ref _branchNmlsId, value); }
+
+        /// <summary>
         /// TPO Branch Organization ID [TPO.X40]
         /// </summary>
         public string? BranchOrganizationID { get => _branchOrganizationID; set => SetField(ref _branchOrganizationID, value); }
@@ -206,6 +241,21 @@ namespace EncompassRest.Loans
         /// TPO Branch Address State [TPO.X44]
         /// </summary>
         public StringEnumValue<State> BranchState { get => _branchState; set => SetField(ref _branchState, value); }
+
+        /// <summary>
+        /// TPO Branch Tax ID [TPO.X131]
+        /// </summary>
+        public string? BranchTaxId { get => _branchTaxId; set => SetField(ref _branchTaxId, value); }
+
+        /// <summary>
+        /// TPO Branch VA ID [TPO.X134]
+        /// </summary>
+        public string? BranchVaId { get => _branchVaId; set => SetField(ref _branchVaId, value); }
+
+        /// <summary>
+        /// TPO Branch VA Status [TPO.X135]
+        /// </summary>
+        public string? BranchVaStatus { get => _branchVaStatus; set => SetField(ref _branchVaStatus, value); }
 
         /// <summary>
         /// TPO Branch Address Zipcode [TPO.X45]
@@ -305,6 +355,11 @@ namespace EncompassRest.Loans
         public string? CompanyCity { get => _companyCity; set => SetField(ref _companyCity, value); }
 
         /// <summary>
+        /// TPO Company Current Status [TPO.X122]
+        /// </summary>
+        public string? CompanyCurrentStatus { get => _companyCurrentStatus; set => SetField(ref _companyCurrentStatus, value); }
+
+        /// <summary>
         /// TPO Company DBA Name [TPO.X24]
         /// </summary>
         public string? CompanyDBAName { get => _companyDBAName; set => SetField(ref _companyDBAName, value); }
@@ -313,6 +368,16 @@ namespace EncompassRest.Loans
         /// TPO Company Fax [TPO.X23]
         /// </summary>
         public string? CompanyFax { get => _companyFax; set => SetField(ref _companyFax, value); }
+
+        /// <summary>
+        /// TPO Company FHA ID [TPO.X125]
+        /// </summary>
+        public string? CompanyFhaId { get => _companyFhaId; set => SetField(ref _companyFhaId, value); }
+
+        /// <summary>
+        /// TPO Company FHA Status [TPO.X126]
+        /// </summary>
+        public string? CompanyFhaStatus { get => _companyFhaStatus; set => SetField(ref _companyFhaStatus, value); }
 
         /// <summary>
         /// TPO Company ID [TPO.X15]
@@ -340,6 +405,11 @@ namespace EncompassRest.Loans
         public string? CompanyName { get => _companyName; set => SetField(ref _companyName, value); }
 
         /// <summary>
+        /// TPO Company NMLS ID [TPO.X123]
+        /// </summary>
+        public string? CompanyNmlsId { get => _companyNmlsId; set => SetField(ref _companyNmlsId, value); }
+
+        /// <summary>
         /// TPO Company Organization ID [TPO.X16]
         /// </summary>
         public string? CompanyOrganizationID { get => _companyOrganizationID; set => SetField(ref _companyOrganizationID, value); }
@@ -358,6 +428,21 @@ namespace EncompassRest.Loans
         /// TPO Company Address State [TPO.X20]
         /// </summary>
         public StringEnumValue<State> CompanyState { get => _companyState; set => SetField(ref _companyState, value); }
+
+        /// <summary>
+        /// TPO Company Tax ID [TPO.X124]
+        /// </summary>
+        public string? CompanyTaxId { get => _companyTaxId; set => SetField(ref _companyTaxId, value); }
+
+        /// <summary>
+        /// TPO Company VA ID [TPO.X127]
+        /// </summary>
+        public string? CompanyVaId { get => _companyVaId; set => SetField(ref _companyVaId, value); }
+
+        /// <summary>
+        /// TPO Company VA Status [TPO.X128]
+        /// </summary>
+        public string? CompanyVaStatus { get => _companyVaStatus; set => SetField(ref _companyVaStatus, value); }
 
         /// <summary>
         /// TPO Company Address Zipcode [TPO.X21]
@@ -605,6 +690,11 @@ namespace EncompassRest.Loans
         /// TPO Registration Date [TPO.X3]
         /// </summary>
         public DateTime? RegisterDate { get => _registerDate; set => SetField(ref _registerDate, value); }
+
+        /// <summary>
+        /// Saved Loan Date [TPO.X121]
+        /// </summary>
+        public DateTime? SavedLoanDate { get => _savedLoanDate; set => SetField(ref _savedLoanDate, value); }
 
         /// <summary>
         /// TPO Site ID [TPO.X1]

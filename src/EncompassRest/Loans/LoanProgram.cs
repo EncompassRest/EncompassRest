@@ -405,7 +405,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// LoanProgram IndexCurrentValuePercent [LPNN32]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5, ReadOnly = true)]
         public decimal? IndexCurrentValuePercent { get => _indexCurrentValuePercent; set => SetField(ref _indexCurrentValuePercent, value); }
 
         /// <summary>

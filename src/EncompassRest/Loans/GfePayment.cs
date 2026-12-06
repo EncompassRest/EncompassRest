@@ -49,7 +49,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// MLDS Pymt S5 Index Rate [RE88395.X313]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? IndexRate { get => _indexRate; set => SetField(ref _indexRate, value); }
 
         /// <summary>

@@ -81,6 +81,11 @@ namespace EncompassRest.Loans.Enums
         /// Other Interested Party (FNMA)
         /// </summary>
         [Description("Other Interested Party (FNMA)")]
-        OtherInterestedParty = 14
+        OtherInterestedParty = 14,
+        /// <summary>
+        /// Closing Agent (FRE)
+        /// </summary>
+        [Description("Closing Agent (FRE)")]
+        ClosingAgent = 15
     }
 }

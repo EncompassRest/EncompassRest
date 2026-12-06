@@ -25,6 +25,7 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _lockDate;
         private DirtyValue<DateTime?>? _lockDateTimestampUtc;
         private DirtyValue<DateTime?>? _lockExpiresDate;
+        private DirtyValue<int?>? _lockInExtensionNumberOfDays;
         private DirtyValue<bool?>? _mmmPmiIndicator;
         private DirtyValue<int?>? _numberOfDays;
         private DirtyValue<string?>? _otherDescription;
@@ -118,6 +119,11 @@ namespace EncompassRest.Loans
         /// Trans Details Rate Lock Expires [762]
         /// </summary>
         public DateTime? LockExpiresDate { get => _lockExpiresDate; set => SetField(ref _lockExpiresDate, value); }
+
+        /// <summary>
+        /// Lock-In Extension Number of Days [5002]
+        /// </summary>
+        public int? LockInExtensionNumberOfDays { get => _lockInExtensionNumberOfDays; set => SetField(ref _lockInExtensionNumberOfDays, value); }
 
         /// <summary>
         /// Loan Info ARM Impounds MMI/PMI [LOANSUB.X12]

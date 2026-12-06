@@ -15,9 +15,9 @@ namespace EncompassRest.Loans.Enums
         [EnumMember(Value = "04")]
         n04 = 4,
         /// <summary>
-        /// 06 HFA Preferred Risk Sharing
+        /// 06 HFA Preferred Risk Sharing (Retired)
         /// </summary>
-        [Description("06 HFA Preferred Risk Sharing")]
+        [Description("06 HFA Preferred Risk Sharing (Retired)")]
         [EnumMember(Value = "06")]
         n06 = 6,
         /// <summary>

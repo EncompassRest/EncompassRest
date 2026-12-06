@@ -21,6 +21,8 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _ageAtApplicationYearsCount;
         private DirtyValue<string?>? _aliasName;
         private DirtyValue<bool?>? _alimonyChildSupportObligationIndicator;
+        private DirtyValue<bool?>? _alimonyIncomeAvailable;
+        private DirtyValue<string?>? _alimonyIncomeComments;
         private DirtyValue<string?>? _altId;
         private DirtyValue<decimal?>? _annualIncome;
         private DirtyValue<string?>? _applicantType;
@@ -30,6 +32,9 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _assetRepAndWarrantyReliefAvailable;
         private DirtyValue<bool?>? _authorizedCreditReportIndicator;
         private DirtyValue<bool?>? _authorizedToSignIndicator;
+        private DirtyValue<bool?>? _authorizedVoaIndicator;
+        private DirtyValue<bool?>? _authorizedVoeIndicator;
+        private DirtyValue<bool?>? _authorizedVoiIndicator;
         private DirtyValue<string?>? _bankAccountNumber;
         private DirtyValue<StringEnumValue<BankAccountType>>? _bankAccountType;
         private DirtyValue<string?>? _bankContactAddress;
@@ -56,6 +61,9 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _bottomRatioPercent;
         private DirtyValue<string?>? _caivrsIdentifier;
         private DirtyValue<string?>? _cdDeliveryMethod;
+        private DirtyValue<bool?>? _cellPhonePreferred;
+        private DirtyValue<bool?>? _childSupportIncomeAvailable;
+        private DirtyValue<string?>? _childSupportIncomeComments;
         private DirtyValue<string?>? _citizenshipResidencyType;
         private DirtyValue<bool?>? _coBorrAttendedSameCounselingIndicator;
         private DirtyValue<bool?>? _coMakerEndorserOfNoteIndicator;
@@ -71,12 +79,26 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _confirmedOther;
         private DirtyValue<string?>? _confirmedOtherDescription;
         private DirtyValue<EntityReference?>? _contact;
+        private DirtyValue<StringEnumValue<ContactAnyDay>>? _contactAnyDay;
+        private DirtyValue<StringEnumValue<ContactFridays>>? _contactFridays;
+        private DirtyValue<StringEnumValue<ContactMondays>>? _contactMondays;
+        private DirtyValue<StringEnumValue<ContactSaturdays>>? _contactSaturdays;
+        private DirtyValue<StringEnumValue<ContactSundays>>? _contactSundays;
+        private DirtyValue<StringEnumValue<ContactThursdays>>? _contactThursdays;
+        private DirtyValue<StringEnumValue<ContactTimeZone>>? _contactTimeZone;
+        private DirtyValue<StringEnumValue<ContactTuesdays>>? _contactTuesdays;
+        private DirtyValue<StringEnumValue<ContactWednesdays>>? _contactWednesdays;
         private DirtyValue<string?>? _counselingConfirmationType;
         private DirtyValue<string?>? _counselingConfirmationTypeDescription;
+        private DirtyValue<StringEnumValue<CounselingFormat>>? _counselingFormat;
+        private DirtyValue<StringEnumValue<CounselingFormatOtherDescription>>? _counselingFormatOtherDescription;
         private DirtyValue<string?>? _counselingFormatTypeDescription;
+        private DirtyValue<StringEnumValue<CounselType>>? _counselType;
+        private DirtyValue<StringEnumValue<CounselTypeOtherDescription>>? _counselTypeOtherDescription;
         private DirtyValue<bool?>? _creditCounseling;
         private DirtyValue<DateTime?>? _creditReceivedDate;
         private DirtyValue<StringEnumValue<CreditReportAuthorizationMethod>>? _creditReportAuthorizationMethod;
+        private DirtyValue<DateTime?>? _creditReportFirstIssuedDate;
         private DirtyList<CreditReport>? _creditReports;
         private DirtyValue<bool?>? _creditScoreIndicator;
         private DirtyValue<bool?>? _currentEmploymentDoesNotApply;
@@ -115,6 +137,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _equifaxKeyFactor5;
         private DirtyValue<bool?>? _equifaxMaterialTermsCreditByScore;
         private DirtyValue<string?>? _equifaxScore;
+        private DirtyValue<bool?>? _excludeUnmarriedAddendum;
         private DirtyValue<int?>? _experian120Days;
         private DirtyValue<int?>? _experian150Days;
         private DirtyValue<int?>? _experian30Days;
@@ -141,6 +164,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _firstName;
         private DirtyValue<string?>? _firstNameWithMiddleName;
         private DirtyValue<bool?>? _firstTimeHomeBuyer;
+        private DirtyValue<bool?>? _firstTimeHomebuyerIndicator;
         private DirtyValue<DateTime?>? _foreclosureSatisfied;
         private DirtyValue<StringEnumValue<BankruptcyForeclosureStatus>>? _foreclosureStatus;
         private DirtyValue<StringEnumValue<FeddieBorrowerAlienStatus>>? _freddieAlienStatus;
@@ -149,6 +173,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _fullName;
         private DirtyValue<string?>? _fullNameWithSuffix;
         private DirtyValue<bool?>? _giftsAndGrantsIndicatorBor;
+        private DirtyValue<string?>? _governmentIdentificationNumber;
+        private DirtyValue<StringEnumValue<GovernmentIdentificationType>>? _governmentIdentificationType;
+        private DirtyValue<string?>? _governmentIdentificationTypeOtherDesc;
         private DirtyValue<decimal?>? _highestCreditLimit;
         private DirtyValue<string?>? _hmda2003OtherRaceNationalOriginDescription;
         private DirtyValue<StringEnumValue<Hmda2003RaceNationalOriginType>>? _hmda2003RaceNationalOriginType;
@@ -214,8 +241,10 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _hmdaWhiteIndicator;
         private DirtyValue<string?>? _homeCounselingAgencyName;
         private DirtyValue<DateTime?>? _homeCounselingCompletionDate;
+        private DirtyValue<bool?>? _homeEmailPreferred;
         private DirtyValue<bool?>? _homeownerPastThreeYearsIndicator;
         private DirtyValue<string?>? _homePhoneNumber;
+        private DirtyValue<bool?>? _homePhonePreferred;
         private DirtyValue<string?>? _id;
         private DirtyValue<string?>? _incomeRepAndWarrantyMessage;
         private DirtyValue<bool?>? _incomeRepAndWarrantyReliefAvailable;
@@ -239,6 +268,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<LanguagePreference>>? _languagePreference;
         private DirtyValue<string?>? _lastName;
         private DirtyValue<string?>? _lastNameWithSuffix;
+        private DirtyValue<bool?>? _ldpSamFlag;
         private DirtyValue<bool?>? _leaveAndEarningsStatement;
         private DirtyValue<string?>? _leDeliveryMethod;
         private DirtyValue<bool?>? _legalOtherThanSpouse;
@@ -269,6 +299,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _noCoApplicantEthnicityIndicator;
         private DirtyValue<bool?>? _noCoApplicantIndicator;
         private DirtyValue<bool?>? _noCoApplicantSexIndicator;
+        private DirtyValue<string?>? _notes;
         private DirtyValue<int?>? _numberofTradelines;
         private DirtyValue<bool?>? _obtainLoanFromRHSIndicator;
         private DirtyValue<StringEnumValue<OpenBankruptcy>>? _openBankruptcy2;
@@ -328,6 +359,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _relationshipWithRDEmployeeIndicator;
         private DirtyValue<bool?>? _reserveNationalGuardReserveActivated;
         private DirtyValue<bool?>? _retirementPensionIncomeAvailable;
+        private DirtyValue<string?>? _rhsBorrowerId;
         private DirtyValue<DateTime?>? _rwtFannieVoe1Date;
         private DirtyValue<string?>? _rwtFannieVoe1Description;
         private DirtyValue<DateTime?>? _rwtFannieVoe2Date;
@@ -452,6 +484,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _tax4506TotalYearlyVarianceJointIncome4;
         private DirtyValue<string?>? _taxIdentificationIdentifier;
         private DirtyValue<string?>? _taxReturnValidationMessage;
+        private DirtyValue<bool?>? _textMessagePreferred;
         private DirtyValue<decimal?>? _topRatioPercent;
         private DirtyValue<decimal?>? _totalAdditionalLiabilitiesAmount;
         private DirtyValue<decimal?>? _totalAdditionalOtherLiabilitiesAmount;
@@ -490,6 +523,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _transUnionKeyFactor5;
         private DirtyValue<bool?>? _transUnionMaterialTermsCreditByScore;
         private DirtyValue<string?>? _transUnionScore;
+        private DirtyValue<decimal?>? _ulddTotalGrossMonthlyIncome;
         private DirtyValue<decimal?>? _undisclosedBorrowedFundsAmount;
         private DirtyValue<bool?>? _undisclosedBorrowedFundsIndicator;
         private DirtyValue<bool?>? _undisclosedComakerOfNoteIndicator;
@@ -503,6 +537,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _validDaysForConsentCount;
         private DirtyValue<bool?>? _valueRepAndWarrantyAvailable;
         private DirtyValue<string?>? _valueRepAndWarrantyMessage;
+        private DirtyValue<int?>? _vaMedianCreditScore;
         private DirtyValue<decimal?>? _vaNetTakeHomePayAmount;
         private DirtyValue<decimal?>? _vaOtherAmount;
         private DirtyValue<decimal?>? _vaOtherNetIncomeAmount;
@@ -546,6 +581,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _vendor4;
         private DirtyValue<string?>? _vendor40;
         private DirtyValue<string?>? _vendor41;
+        private DirtyValue<string?>? _vendor42;
+        private DirtyValue<string?>? _vendor43;
+        private DirtyValue<string?>? _vendor44;
         private DirtyValue<string?>? _vendor5;
         private DirtyValue<string?>? _vendor6;
         private DirtyValue<string?>? _vendor7;
@@ -554,9 +592,14 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<VestingTrusteeOfType>>? _vestingTrusteeOfType;
         private DirtyValue<bool?>? _veteran;
         private DirtyValue<bool?>? _veteranIndicator;
+        private DirtyValue<DateTime?>? _voaAuthorizedDate;
+        private DirtyValue<DateTime?>? _voeAuthorizedDate;
+        private DirtyValue<DateTime?>? _voiAuthorizedDate;
         private DirtyValue<DateTime?>? _vvoeWorkNumberDate;
         private DirtyValue<string?>? _workEmailAddress;
+        private DirtyValue<bool?>? _workEmailPreferred;
         private DirtyValue<string?>? _workPhoneNumber;
+        private DirtyValue<bool?>? _workPhonePreferred;
         private DirtyValue<int?>? _yearsofCreditOnFile;
 
         /// <summary>
@@ -612,6 +655,16 @@ namespace EncompassRest.Loans
         public bool? AlimonyChildSupportObligationIndicator { get => _alimonyChildSupportObligationIndicator; set => SetField(ref _alimonyChildSupportObligationIndicator, value); }
 
         /// <summary>
+        /// Borrower AlimonyIncomeAvailable [MORNET.X167], [MORNET.X169]
+        /// </summary>
+        public bool? AlimonyIncomeAvailable { get => _alimonyIncomeAvailable; set => SetField(ref _alimonyIncomeAvailable, value); }
+
+        /// <summary>
+        /// Borrower AlimonyIncomeComments [MORNET.X168], [MORNET.X170]
+        /// </summary>
+        public string? AlimonyIncomeComments { get => _alimonyIncomeComments; set => SetField(ref _alimonyIncomeComments, value); }
+
+        /// <summary>
         /// Borrower AltId
         /// </summary>
         public string? AltId { get => _altId; set => SetField(ref _altId, value); }
@@ -657,6 +710,21 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Authorized to Sign\"}")]
         public bool? AuthorizedToSignIndicator { get => _authorizedToSignIndicator; set => SetField(ref _authorizedToSignIndicator, value); }
+
+        /// <summary>
+        /// Borrower AuthorizedVoaIndicator [4903], [4904]
+        /// </summary>
+        public bool? AuthorizedVoaIndicator { get => _authorizedVoaIndicator; set => SetField(ref _authorizedVoaIndicator, value); }
+
+        /// <summary>
+        /// Borrower AuthorizedVoeIndicator [4894], [4895]
+        /// </summary>
+        public bool? AuthorizedVoeIndicator { get => _authorizedVoeIndicator; set => SetField(ref _authorizedVoeIndicator, value); }
+
+        /// <summary>
+        /// Borrower AuthorizedVoiIndicator [4899], [4900]
+        /// </summary>
+        public bool? AuthorizedVoiIndicator { get => _authorizedVoiIndicator; set => SetField(ref _authorizedVoiIndicator, value); }
 
         /// <summary>
         /// Borrower BankAccountNumber [CAPIAP.X122], [CAPIAP.X129]
@@ -791,6 +859,21 @@ namespace EncompassRest.Loans
         public string? CdDeliveryMethod { get => _cdDeliveryMethod; set => SetField(ref _cdDeliveryMethod, value); }
 
         /// <summary>
+        /// Borrower CellPhonePreferred [4919], [4934]
+        /// </summary>
+        public bool? CellPhonePreferred { get => _cellPhonePreferred; set => SetField(ref _cellPhonePreferred, value); }
+
+        /// <summary>
+        /// Borrower ChildSupportIncomeAvailable [MORNET.X163], [MORNET.X165]
+        /// </summary>
+        public bool? ChildSupportIncomeAvailable { get => _childSupportIncomeAvailable; set => SetField(ref _childSupportIncomeAvailable, value); }
+
+        /// <summary>
+        /// Borrower ChildSupportIncomeComments [MORNET.X164], [MORNET.X166]
+        /// </summary>
+        public string? ChildSupportIncomeComments { get => _childSupportIncomeComments; set => SetField(ref _childSupportIncomeComments, value); }
+
+        /// <summary>
         /// Borrower CitizenshipResidencyType [BORCIT], [COBORCIT]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
@@ -867,6 +950,51 @@ namespace EncompassRest.Loans
         public EntityReference? Contact { get => _contact; set => SetField(ref _contact, value); }
 
         /// <summary>
+        /// Borrower ContactAnyDay [4924], [4939]
+        /// </summary>
+        public StringEnumValue<ContactAnyDay> ContactAnyDay { get => _contactAnyDay; set => SetField(ref _contactAnyDay, value); }
+
+        /// <summary>
+        /// Borrower ContactFridays [4929], [4944]
+        /// </summary>
+        public StringEnumValue<ContactFridays> ContactFridays { get => _contactFridays; set => SetField(ref _contactFridays, value); }
+
+        /// <summary>
+        /// Borrower ContactMondays [4925], [4940]
+        /// </summary>
+        public StringEnumValue<ContactMondays> ContactMondays { get => _contactMondays; set => SetField(ref _contactMondays, value); }
+
+        /// <summary>
+        /// Borrower ContactSaturdays [4930], [4945]
+        /// </summary>
+        public StringEnumValue<ContactSaturdays> ContactSaturdays { get => _contactSaturdays; set => SetField(ref _contactSaturdays, value); }
+
+        /// <summary>
+        /// Borrower ContactSundays [4931], [4946]
+        /// </summary>
+        public StringEnumValue<ContactSundays> ContactSundays { get => _contactSundays; set => SetField(ref _contactSundays, value); }
+
+        /// <summary>
+        /// Borrower ContactThursdays [4928], [4943]
+        /// </summary>
+        public StringEnumValue<ContactThursdays> ContactThursdays { get => _contactThursdays; set => SetField(ref _contactThursdays, value); }
+
+        /// <summary>
+        /// Borrower ContactTimeZone [4923], [4938]
+        /// </summary>
+        public StringEnumValue<ContactTimeZone> ContactTimeZone { get => _contactTimeZone; set => SetField(ref _contactTimeZone, value); }
+
+        /// <summary>
+        /// Borrower ContactTuesdays [4926], [4941]
+        /// </summary>
+        public StringEnumValue<ContactTuesdays> ContactTuesdays { get => _contactTuesdays; set => SetField(ref _contactTuesdays, value); }
+
+        /// <summary>
+        /// Borrower ContactWednesdays [4927], [4942]
+        /// </summary>
+        public StringEnumValue<ContactWednesdays> ContactWednesdays { get => _contactWednesdays; set => SetField(ref _contactWednesdays, value); }
+
+        /// <summary>
         /// Borrower CounselingConfirmationType [CORRESPONDENT.X440], [CORRESPONDENT.X441]
         /// </summary>
         public string? CounselingConfirmationType { get => _counselingConfirmationType; set => SetField(ref _counselingConfirmationType, value); }
@@ -877,9 +1005,29 @@ namespace EncompassRest.Loans
         public string? CounselingConfirmationTypeDescription { get => _counselingConfirmationTypeDescription; set => SetField(ref _counselingConfirmationTypeDescription, value); }
 
         /// <summary>
+        /// Borrower CounselingFormat [ULDD.X207], [ULDD.X208]
+        /// </summary>
+        public StringEnumValue<CounselingFormat> CounselingFormat { get => _counselingFormat; set => SetField(ref _counselingFormat, value); }
+
+        /// <summary>
+        /// Borrower CounselingFormatOtherDescription [ULDD.X209], [ULDD.X210]
+        /// </summary>
+        public StringEnumValue<CounselingFormatOtherDescription> CounselingFormatOtherDescription { get => _counselingFormatOtherDescription; set => SetField(ref _counselingFormatOtherDescription, value); }
+
+        /// <summary>
         /// Borrower CounselingFormatTypeDescription [CORRESPONDENT.X444], [CORRESPONDENT.X452]
         /// </summary>
         public string? CounselingFormatTypeDescription { get => _counselingFormatTypeDescription; set => SetField(ref _counselingFormatTypeDescription, value); }
+
+        /// <summary>
+        /// Borrower CounselType [ULDD.X211], [ULDD.X212]
+        /// </summary>
+        public StringEnumValue<CounselType> CounselType { get => _counselType; set => SetField(ref _counselType, value); }
+
+        /// <summary>
+        /// Borrower CounselTypeOtherDescription [ULDD.X213], [ULDD.X214]
+        /// </summary>
+        public StringEnumValue<CounselTypeOtherDescription> CounselTypeOtherDescription { get => _counselTypeOtherDescription; set => SetField(ref _counselTypeOtherDescription, value); }
 
         /// <summary>
         /// Underwriting Credit Counseling [2566]
@@ -895,6 +1043,11 @@ namespace EncompassRest.Loans
         /// Borrower CreditReportAuthorizationMethod [4075], [4078]
         /// </summary>
         public StringEnumValue<CreditReportAuthorizationMethod> CreditReportAuthorizationMethod { get => _creditReportAuthorizationMethod; set => SetField(ref _creditReportAuthorizationMethod, value); }
+
+        /// <summary>
+        /// Credit Report First Issued Date [5040]
+        /// </summary>
+        public DateTime? CreditReportFirstIssuedDate { get => _creditReportFirstIssuedDate; set => SetField(ref _creditReportFirstIssuedDate, value); }
 
         /// <summary>
         /// Borrower CreditReports
@@ -1089,6 +1242,11 @@ namespace EncompassRest.Loans
         public string? EquifaxScore { get => _equifaxScore; set => SetField(ref _equifaxScore, value); }
 
         /// <summary>
+        /// Borrower ExcludeUnmarriedAddendum [5036], [5037]
+        /// </summary>
+        public bool? ExcludeUnmarriedAddendum { get => _excludeUnmarriedAddendum; set => SetField(ref _excludeUnmarriedAddendum, value); }
+
+        /// <summary>
         /// Underwriting Experian 120 Days [2327]
         /// </summary>
         public int? Experian120Days { get => _experian120Days; set => SetField(ref _experian120Days, value); }
@@ -1219,6 +1377,11 @@ namespace EncompassRest.Loans
         public bool? FirstTimeHomeBuyer { get => _firstTimeHomeBuyer; set => SetField(ref _firstTimeHomeBuyer, value); }
 
         /// <summary>
+        /// Borrower FirstTimeHomebuyerIndicator [4973], [4974]
+        /// </summary>
+        public bool? FirstTimeHomebuyerIndicator { get => _firstTimeHomebuyerIndicator; set => SetField(ref _firstTimeHomebuyerIndicator, value); }
+
+        /// <summary>
         /// Underwriting Foreclosure Satisfied [2571]
         /// </summary>
         public DateTime? ForeclosureSatisfied { get => _foreclosureSatisfied; set => SetField(ref _foreclosureSatisfied, value); }
@@ -1258,6 +1421,21 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Does not apply\"}")]
         public bool? GiftsAndGrantsIndicatorBor { get => _giftsAndGrantsIndicatorBor; set => SetField(ref _giftsAndGrantsIndicatorBor, value); }
+
+        /// <summary>
+        /// Borrower GovernmentIdentificationNumber [5053], [5054]
+        /// </summary>
+        public string? GovernmentIdentificationNumber { get => _governmentIdentificationNumber; set => SetField(ref _governmentIdentificationNumber, value); }
+
+        /// <summary>
+        /// Borrower GovernmentIdentificationType [5055], [5056]
+        /// </summary>
+        public StringEnumValue<GovernmentIdentificationType> GovernmentIdentificationType { get => _governmentIdentificationType; set => SetField(ref _governmentIdentificationType, value); }
+
+        /// <summary>
+        /// Borrower GovernmentIdentificationTypeOtherDesc [5057], [5058]
+        /// </summary>
+        public string? GovernmentIdentificationTypeOtherDesc { get => _governmentIdentificationTypeOtherDesc; set => SetField(ref _governmentIdentificationTypeOtherDesc, value); }
 
         /// <summary>
         /// Underwriting Highest Credit Limit [2567]
@@ -1609,6 +1787,11 @@ namespace EncompassRest.Loans
         public DateTime? HomeCounselingCompletionDate { get => _homeCounselingCompletionDate; set => SetField(ref _homeCounselingCompletionDate, value); }
 
         /// <summary>
+        /// Borrower HomeEmailPreferred [4921], [4936]
+        /// </summary>
+        public bool? HomeEmailPreferred { get => _homeEmailPreferred; set => SetField(ref _homeEmailPreferred, value); }
+
+        /// <summary>
         /// Borrower HomeownerPastThreeYearsIndicator [403], [1108]
         /// </summary>
         public bool? HomeownerPastThreeYearsIndicator { get => _homeownerPastThreeYearsIndicator; set => SetField(ref _homeownerPastThreeYearsIndicator, value); }
@@ -1618,6 +1801,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
         public string? HomePhoneNumber { get => _homePhoneNumber; set => SetField(ref _homePhoneNumber, value); }
+
+        /// <summary>
+        /// Borrower HomePhonePreferred [4917], [4932]
+        /// </summary>
+        public bool? HomePhonePreferred { get => _homePhonePreferred; set => SetField(ref _homePhonePreferred, value); }
 
         /// <summary>
         /// Borrower Id
@@ -1733,6 +1921,11 @@ namespace EncompassRest.Loans
         /// Borrower LastNameWithSuffix [37], [69]
         /// </summary>
         public string? LastNameWithSuffix { get => _lastNameWithSuffix; set => SetField(ref _lastNameWithSuffix, value); }
+
+        /// <summary>
+        /// Borrower LdpSamFlag [5042], [5043]
+        /// </summary>
+        public bool? LdpSamFlag { get => _ldpSamFlag; set => SetField(ref _ldpSamFlag, value); }
 
         /// <summary>
         /// Borrower LeaveAndEarningsStatement [CORRESPONDENT.X457], [CORRESPONDENT.X458]
@@ -1891,6 +2084,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"No co-applicant\"}")]
         public bool? NoCoApplicantSexIndicator { get => _noCoApplicantSexIndicator; set => SetField(ref _noCoApplicantSexIndicator, value); }
+
+        /// <summary>
+        /// Borrower Notes [5013], [5014]
+        /// </summary>
+        public string? Notes { get => _notes; set => SetField(ref _notes, value); }
 
         /// <summary>
         /// Underwriting Number of Tradelines [2564]
@@ -2196,6 +2394,11 @@ namespace EncompassRest.Loans
         /// Borrower RetirementPensionIncomeAvailable [MORNET.X127], [MORNET.X139]
         /// </summary>
         public bool? RetirementPensionIncomeAvailable { get => _retirementPensionIncomeAvailable; set => SetField(ref _retirementPensionIncomeAvailable, value); }
+
+        /// <summary>
+        /// Borrower RhsBorrowerId [USDA.X220], [USDA.X221]
+        /// </summary>
+        public string? RhsBorrowerId { get => _rhsBorrowerId; set => SetField(ref _rhsBorrowerId, value); }
 
         /// <summary>
         /// Borrower RwtFannieVoe1Date [TQL.X147], [TQL.X197]
@@ -2840,6 +3043,11 @@ namespace EncompassRest.Loans
         public string? TaxReturnValidationMessage { get => _taxReturnValidationMessage; set => SetField(ref _taxReturnValidationMessage, value); }
 
         /// <summary>
+        /// Borrower TextMessagePreferred [4920], [4935]
+        /// </summary>
+        public bool? TextMessagePreferred { get => _textMessagePreferred; set => SetField(ref _textMessagePreferred, value); }
+
+        /// <summary>
         /// Fannie Mae Top Ratio [MORNET.X158]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
@@ -3035,6 +3243,12 @@ namespace EncompassRest.Loans
         public string? TransUnionScore { get => _transUnionScore; set => SetField(ref _transUnionScore, value); }
 
         /// <summary>
+        /// Borrower UlddTotalGrossMonthlyIncome [ULDD.X232], [ULDD.X233]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddTotalGrossMonthlyIncome { get => _ulddTotalGrossMonthlyIncome; set => SetField(ref _ulddTotalGrossMonthlyIncome, value); }
+
+        /// <summary>
         /// Borrower UndisclosedBorrowedFundsAmount [URLA.X88], [URLA.X89]
         /// </summary>
         public decimal? UndisclosedBorrowedFundsAmount { get => _undisclosedBorrowedFundsAmount; set => SetField(ref _undisclosedBorrowedFundsAmount, value); }
@@ -3098,6 +3312,11 @@ namespace EncompassRest.Loans
         /// Fannie Mae - Coborrower - Value Rep and Warranty Message [MORNET.X112]
         /// </summary>
         public string? ValueRepAndWarrantyMessage { get => _valueRepAndWarrantyMessage; set => SetField(ref _valueRepAndWarrantyMessage, value); }
+
+        /// <summary>
+        /// Borrower VaMedianCreditScore [VALA.X35], [VALA.X36]
+        /// </summary>
+        public int? VaMedianCreditScore { get => _vaMedianCreditScore; set => SetField(ref _vaMedianCreditScore, value); }
 
         /// <summary>
         /// Borrower VaNetTakeHomePayAmount [1313], [1314]
@@ -3208,7 +3427,7 @@ namespace EncompassRest.Loans
         public string? Vendor21 { get => _vendor21; set => SetField(ref _vendor21, value); }
 
         /// <summary>
-        /// GSE Vendor Provider Data - CoreLogic (VOE/VOI) (Bor,CoBor) [GSEVENDOR.X29]
+        /// GSE Vendor Provider Data - Cotality (VOE/VOI) (Bor,CoBor) [GSEVENDOR.X29]
         /// </summary>
         public string? Vendor22 { get => _vendor22; set => SetField(ref _vendor22, value); }
 
@@ -3313,9 +3532,24 @@ namespace EncompassRest.Loans
         public string? Vendor40 { get => _vendor40; set => SetField(ref _vendor40, value); }
 
         /// <summary>
-        /// GSE Vendor Provider Data - Day 1 Certainty provider Experian (Bor, CoBor) [GSEVENDOR.X59]
+        /// GSE Vendor Provider Data - Experian (Bor, CoBor) [GSEVENDOR.X59]
         /// </summary>
         public string? Vendor41 { get => _vendor41; set => SetField(ref _vendor41, value); }
+
+        /// <summary>
+        /// GSE Vendor Provider Data - Argyle (Bor, CoBor) [GSEVENDOR.X60]
+        /// </summary>
+        public string? Vendor42 { get => _vendor42; set => SetField(ref _vendor42, value); }
+
+        /// <summary>
+        /// GSE Vendor Provider Data - Freddie Mac AIM Check (Bor, CoBor) [GSEVENDOR.X61]
+        /// </summary>
+        public string? Vendor43 { get => _vendor43; set => SetField(ref _vendor43, value); }
+
+        /// <summary>
+        /// GSE Vendor Provider Data - Gateless (Bor,CoBor) [GSEVENDOR.X62]
+        /// </summary>
+        public string? Vendor44 { get => _vendor44; set => SetField(ref _vendor44, value); }
 
         /// <summary>
         /// Borrower Vendor5 [GSEVENDOR.X10], [GSEVENDOR.X11]
@@ -3359,6 +3593,21 @@ namespace EncompassRest.Loans
         public bool? VeteranIndicator { get => _veteranIndicator; set => SetField(ref _veteranIndicator, value); }
 
         /// <summary>
+        /// Borrower VoaAuthorizedDate [4905], [4906]
+        /// </summary>
+        public DateTime? VoaAuthorizedDate { get => _voaAuthorizedDate; set => SetField(ref _voaAuthorizedDate, value); }
+
+        /// <summary>
+        /// Borrower VoeAuthorizedDate [4896], [4897]
+        /// </summary>
+        public DateTime? VoeAuthorizedDate { get => _voeAuthorizedDate; set => SetField(ref _voeAuthorizedDate, value); }
+
+        /// <summary>
+        /// Borrower VoiAuthorizedDate [4901], [4902]
+        /// </summary>
+        public DateTime? VoiAuthorizedDate { get => _voiAuthorizedDate; set => SetField(ref _voiAuthorizedDate, value); }
+
+        /// <summary>
         /// Borrower VvoeWorkNumberDate [CORRESPONDENT.X459], [CORRESPONDENT.X460]
         /// </summary>
         public DateTime? VvoeWorkNumberDate { get => _vvoeWorkNumberDate; set => SetField(ref _vvoeWorkNumberDate, value); }
@@ -3369,10 +3618,20 @@ namespace EncompassRest.Loans
         public string? WorkEmailAddress { get => _workEmailAddress; set => SetField(ref _workEmailAddress, value); }
 
         /// <summary>
+        /// Borrower WorkEmailPreferred [4922], [4937]
+        /// </summary>
+        public bool? WorkEmailPreferred { get => _workEmailPreferred; set => SetField(ref _workEmailPreferred, value); }
+
+        /// <summary>
         /// Borrower WorkPhoneNumber [4533], [4534]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
         public string? WorkPhoneNumber { get => _workPhoneNumber; set => SetField(ref _workPhoneNumber, value); }
+
+        /// <summary>
+        /// Borrower WorkPhonePreferred [4918], [4933]
+        /// </summary>
+        public bool? WorkPhonePreferred { get => _workPhonePreferred; set => SetField(ref _workPhonePreferred, value); }
 
         /// <summary>
         /// Underwriting Years of Credit on File [2565]

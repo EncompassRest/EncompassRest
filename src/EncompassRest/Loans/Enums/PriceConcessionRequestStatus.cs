@@ -1,3 +1,5 @@
+using System.Runtime.Serialization;
+
 namespace EncompassRest.Loans.Enums
 {
     /// <summary>
@@ -16,6 +18,20 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// Pending
         /// </summary>
-        Pending = 2
+        Pending = 2,
+        /// <summary>
+        /// Requested
+        /// </summary>
+        Requested = 3,
+        /// <summary>
+        /// Concession Applied
+        /// </summary>
+        [EnumMember(Value = "Concession Applied")]
+        ConcessionApplied = 4,
+        /// <summary>
+        /// Concession Failed
+        /// </summary>
+        [EnumMember(Value = "Concession Failed")]
+        ConcessionFailed = 5
     }
 }

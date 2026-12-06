@@ -19,6 +19,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _confirmedById;
         private DirtyValue<bool?>? _confirmedByIdIndicator;
         private DirtyValue<DateTime?>? _dateUtc;
+        private DirtyValue<bool?>? _enableZeroParPricingRetail;
+        private DirtyValue<bool?>? _enableZeroParPricingWholesale;
         private DirtyValue<bool?>? _fileAttachmentsMigrated;
         private DirtyValue<string?>? _guid;
         private DirtyValue<bool?>? _hideLog;
@@ -86,6 +88,16 @@ namespace EncompassRest.Loans
         /// LockConfirmLog DateUtc
         /// </summary>
         public DateTime? DateUtc { get => _dateUtc; set => SetField(ref _dateUtc, value); }
+
+        /// <summary>
+        /// LockConfirmLog EnableZeroParPricingRetail
+        /// </summary>
+        public bool? EnableZeroParPricingRetail { get => _enableZeroParPricingRetail; set => SetField(ref _enableZeroParPricingRetail, value); }
+
+        /// <summary>
+        /// LockConfirmLog EnableZeroParPricingWholesale
+        /// </summary>
+        public bool? EnableZeroParPricingWholesale { get => _enableZeroParPricingWholesale; set => SetField(ref _enableZeroParPricingWholesale, value); }
 
         /// <summary>
         /// LockConfirmLog FileAttachmentsMigrated

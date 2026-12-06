@@ -12,21 +12,32 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _addressLineText;
         private DirtyValue<StringEnumValue<UnitType>>? _addressUnitDesignatorType;
         private DirtyValue<string?>? _addressUnitIdentifier;
+        private DirtyValue<int?>? _aduCount;
+        private DirtyValue<decimal?>? _aduExpenses;
+        private DirtyValue<decimal?>? _aduGrossIncome;
+        private DirtyValue<bool?>? _aduIndicator;
+        private DirtyValue<decimal?>? _aduNetIncome;
+        private DirtyValue<decimal?>? _aduVacancyFactor;
         private DirtyValue<string?>? _assessorsParcelIdentifier;
         private DirtyValue<string?>? _blockIdentifier;
         private DirtyValue<bool?>? _borrowerHomesteadIndicator;
         private DirtyValue<StringEnumValue<BuildingStatusType>>? _buildingStatusType;
         private DirtyValue<string?>? _city;
+        private DirtyValue<DateTime?>? _coastalBarrierResourcesAreaDate;
+        private DirtyValue<bool?>? _coastalBarrierResourcesAreaIndicator;
         private DirtyValue<bool?>? _condotelIndicator;
         private DirtyValue<decimal?>? _constructionImprovementCostsAmount;
         private DirtyValue<string?>? _county;
         private DirtyValue<bool?>? _fHASecondaryResidenceIndicator;
         private DirtyValue<int?>? _financedNumberOfUnits;
         private DirtyValue<string?>? _floodCertificationIdentifier;
+        private DirtyValue<bool?>? _floodDeterminationLifeofLoanIndicator;
+        private DirtyValue<bool?>? _floodZoneOnParcelIndicator;
         private DirtyValue<decimal?>? _freCashOutAmount;
         private DirtyValue<StringEnumValue<RefinancePurpose>>? _gseRefinancePurposeType;
         private DirtyValue<StringEnumValue<GseTitleMannerHeldDescription>>? _gseTitleMannerHeldDescription;
         private DirtyValue<string?>? _id;
+        private DirtyValue<string?>? _instrumentNumber;
         private DirtyValue<bool?>? _isConstructionPhaseDisclosedSeparately;
         private DirtyValue<decimal?>? _landEstimatedValueAmount;
         private DirtyValue<string?>? _legalDescriptionText1;
@@ -39,6 +50,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<LienPosition>>? _linkedHELOCLienPosition;
         private DirtyValue<decimal?>? _linkedHelocNewFinancingNotLinkedCreditLimit;
         private DirtyValue<decimal?>? _linkedHelocNewFinancingNotLinkedDrawAmount;
+        private DirtyValue<decimal?>? _linkedHelocQualifyingPaymentAmount;
         private DirtyValue<decimal?>? _linkedInitialAdvanceAmount;
         private DirtyValue<bool?>? _linkedIsConstructionPhaseDisclosedSeparately;
         private DirtyValue<string?>? _linkedLenderName;
@@ -57,7 +69,10 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<LoanPurposeTypeURLA>>? _loanPurposeTypeURLA;
         private DirtyValue<decimal?>? _lotAcres;
         private DirtyValue<string?>? _lotIdentifier;
+        private DirtyValue<StringEnumValue<LotUnitType>>? _lotUnitType;
         private DirtyValue<string?>? _nameRecordingJurisdiction;
+        private DirtyValue<DateTime?>? _nfipCommunityParticipationStartDate;
+        private DirtyValue<StringEnumValue<NfipFloodDataRevisionType>>? _nfipFloodDataRevisionType;
         private DirtyValue<bool?>? _nonwarrantableProjectIndicator;
         private DirtyValue<decimal?>? _numberOfStories;
         private DirtyValue<string?>? _occupancyDisplayField;
@@ -91,6 +106,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _streetAddress;
         private DirtyValue<string?>? _streetAddress2;
         private DirtyValue<string?>? _structureBuiltYear;
+        private DirtyValue<bool?>? _subjectPropertyConvertedToRealPropertyIndicator;
+        private DirtyValue<string?>? _suffix;
+        private DirtyValue<string?>? _taxMapNumber;
         private DirtyValue<bool?>? _texasContinuousMoneyLoanIndicator;
         private DirtyValue<decimal?>? _totalConstructionValueAmount;
         private DirtyValue<bool?>? _twoTimeClose;
@@ -113,6 +131,36 @@ namespace EncompassRest.Loans
         public string? AddressUnitIdentifier { get => _addressUnitIdentifier; set => SetField(ref _addressUnitIdentifier, value); }
 
         /// <summary>
+        /// ADU Count [URLA.X310]
+        /// </summary>
+        public int? AduCount { get => _aduCount; set => SetField(ref _aduCount, value); }
+
+        /// <summary>
+        /// ADU Expenses [URLA.X312]
+        /// </summary>
+        public decimal? AduExpenses { get => _aduExpenses; set => SetField(ref _aduExpenses, value); }
+
+        /// <summary>
+        /// ADU Gross Income [URLA.X311]
+        /// </summary>
+        public decimal? AduGrossIncome { get => _aduGrossIncome; set => SetField(ref _aduGrossIncome, value); }
+
+        /// <summary>
+        /// ADU Indicator [URLA.X309]
+        /// </summary>
+        public bool? AduIndicator { get => _aduIndicator; set => SetField(ref _aduIndicator, value); }
+
+        /// <summary>
+        /// ADU Net Income [URLA.X314]
+        /// </summary>
+        public decimal? AduNetIncome { get => _aduNetIncome; set => SetField(ref _aduNetIncome, value); }
+
+        /// <summary>
+        /// ADU Vacancy Factor [URLA.X313]
+        /// </summary>
+        public decimal? AduVacancyFactor { get => _aduVacancyFactor; set => SetField(ref _aduVacancyFactor, value); }
+
+        /// <summary>
         /// Property Info Parcel # [1894]
         /// </summary>
         public string? AssessorsParcelIdentifier { get => _assessorsParcelIdentifier; set => SetField(ref _assessorsParcelIdentifier, value); }
@@ -128,7 +176,7 @@ namespace EncompassRest.Loans
         public bool? BorrowerHomesteadIndicator { get => _borrowerHomesteadIndicator; set => SetField(ref _borrowerHomesteadIndicator, value); }
 
         /// <summary>
-        /// Subject Property Building Status [601]
+        /// Subject Property Construction Status [601]
         /// </summary>
         public StringEnumValue<BuildingStatusType> BuildingStatusType { get => _buildingStatusType; set => SetField(ref _buildingStatusType, value); }
 
@@ -136,6 +184,16 @@ namespace EncompassRest.Loans
         /// Subject Property City [12]
         /// </summary>
         public string? City { get => _city; set => SetField(ref _city, value); }
+
+        /// <summary>
+        /// Coastal Barrier Resources Area Date [5114]
+        /// </summary>
+        public DateTime? CoastalBarrierResourcesAreaDate { get => _coastalBarrierResourcesAreaDate; set => SetField(ref _coastalBarrierResourcesAreaDate, value); }
+
+        /// <summary>
+        /// Coastal Barrier Resources Area [5113]
+        /// </summary>
+        public bool? CoastalBarrierResourcesAreaIndicator { get => _coastalBarrierResourcesAreaIndicator; set => SetField(ref _coastalBarrierResourcesAreaIndicator, value); }
 
         /// <summary>
         /// Property Info Is Condotel [3315]
@@ -169,6 +227,16 @@ namespace EncompassRest.Loans
         public string? FloodCertificationIdentifier { get => _floodCertificationIdentifier; set => SetField(ref _floodCertificationIdentifier, value); }
 
         /// <summary>
+        /// Flood Determination Life of Loan Indicator [5110]
+        /// </summary>
+        public bool? FloodDeterminationLifeofLoanIndicator { get => _floodDeterminationLifeofLoanIndicator; set => SetField(ref _floodDeterminationLifeofLoanIndicator, value); }
+
+        /// <summary>
+        /// Flood Zone On Parcel Indicator [5111]
+        /// </summary>
+        public bool? FloodZoneOnParcelIndicator { get => _floodZoneOnParcelIndicator; set => SetField(ref _floodZoneOnParcelIndicator, value); }
+
+        /// <summary>
         /// Freddie Mac Lender Cash Out Amt [CASASRN.X79]
         /// </summary>
         public decimal? FreCashOutAmount { get => _freCashOutAmount; set => SetField(ref _freCashOutAmount, value); }
@@ -187,6 +255,11 @@ namespace EncompassRest.Loans
         /// Property Id
         /// </summary>
         public string? Id { get => _id; set => SetField(ref _id, value); }
+
+        /// <summary>
+        /// Property Info Instrument Number [4915]
+        /// </summary>
+        public string? InstrumentNumber { get => _instrumentNumber; set => SetField(ref _instrumentNumber, value); }
 
         /// <summary>
         /// Trans Details Construction Phase Disclosed Separately [4084]
@@ -211,109 +284,133 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Linked Affordable Loan Indicator [LINK_URLA.X210]
         /// </summary>
-        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Affordable Loan\"}")]
+        [LoanFieldProperty(ReadOnly = true, OptionsJson = "{\"Y\":\"Affordable Loan\"}")]
         public bool? LinkedAffordableLoan { get => _linkedAffordableLoan; set => SetField(ref _linkedAffordableLoan, value); }
 
         /// <summary>
         /// HELOC Amount Apply To Down Payment - Copied from Linked Loan [LINK_4493]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedAmountApplyToDownPayment { get => _linkedAmountApplyToDownPayment; set => SetField(ref _linkedAmountApplyToDownPayment, value); }
 
         /// <summary>
         /// Linked Trans Details Total Loan Amt (w/ MIP/FF) [LINK_2]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedBaseLoanAmount { get => _linkedBaseLoanAmount; set => SetField(ref _linkedBaseLoanAmount, value); }
 
         /// <summary>
         /// Closed End Primary Mortgage Loan Amount Copied from Linked Loan [LINK_4487]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedClosedEndPrimaryMortgageLoanAmount { get => _linkedClosedEndPrimaryMortgageLoanAmount; set => SetField(ref _linkedClosedEndPrimaryMortgageLoanAmount, value); }
 
         /// <summary>
         /// Closed End Subordinate Mortgage Loan Amount - Copied from Linked Loan [LINK_4488]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedClosedEndSubordinateMortgageLoanAmount { get => _linkedClosedEndSubordinateMortgageLoanAmount; set => SetField(ref _linkedClosedEndSubordinateMortgageLoanAmount, value); }
 
         /// <summary>
         /// HELOC Lien Position - Copied from Linked Loan [LINK_4494]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public StringEnumValue<LienPosition> LinkedHELOCLienPosition { get => _linkedHELOCLienPosition; set => SetField(ref _linkedHELOCLienPosition, value); }
 
         /// <summary>
         /// Heloc New Financing Not Linked Credit Limit - Copied from Linked Loan [LINK_4490]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedHelocNewFinancingNotLinkedCreditLimit { get => _linkedHelocNewFinancingNotLinkedCreditLimit; set => SetField(ref _linkedHelocNewFinancingNotLinkedCreditLimit, value); }
 
         /// <summary>
         /// Heloc New Financing Not Linked Draw Amount - Copied from Linked Loan [LINK_4489]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedHelocNewFinancingNotLinkedDrawAmount { get => _linkedHelocNewFinancingNotLinkedDrawAmount; set => SetField(ref _linkedHelocNewFinancingNotLinkedDrawAmount, value); }
+
+        /// <summary>
+        /// HELOC Qualifying Payment Amount - Copied from Linked Loan [LINK_5025]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? LinkedHelocQualifyingPaymentAmount { get => _linkedHelocQualifyingPaymentAmount; set => SetField(ref _linkedHelocQualifyingPaymentAmount, value); }
 
         /// <summary>
         /// HELOC Initial Advance - Copied from Linked Loan [LINK_1888]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedInitialAdvanceAmount { get => _linkedInitialAdvanceAmount; set => SetField(ref _linkedInitialAdvanceAmount, value); }
 
         /// <summary>
         /// Trans Details Construction Phase Disclosed Separately - Copied from Linked Loan [LINK_4084]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public bool? LinkedIsConstructionPhaseDisclosedSeparately { get => _linkedIsConstructionPhaseDisclosedSeparately; set => SetField(ref _linkedIsConstructionPhaseDisclosedSeparately, value); }
 
         /// <summary>
         /// Linked File Contacts Lender Co Name [LINK_1264]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public string? LinkedLenderName { get => _linkedLenderName; set => SetField(ref _linkedLenderName, value); }
 
         /// <summary>
         /// Trans Details Lien Position - Copied from Linked Loan [LINK_420]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public StringEnumValue<LienType> LinkedLienPriorityType { get => _linkedLienPriorityType; set => SetField(ref _linkedLienPriorityType, value); }
 
         /// <summary>
         /// Trans Details Loan # - Copied from Linked Loan [LINK_364]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public string? LinkedLoanNumber { get => _linkedLoanNumber; set => SetField(ref _linkedLoanNumber, value); }
 
         /// <summary>
         /// Trans Details Loan Purpose - Copied from Linked Loan [LINK_19]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public string? LinkedLoanPurposeType { get => _linkedLoanPurposeType; set => SetField(ref _linkedLoanPurposeType, value); }
 
         /// <summary>
         /// Linked ATR QM - Qualification - Max Rate During First 5 Years - Max P &amp; I [LINK_QM.X337]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedMax5YrsPrincipleAndInterest { get => _linkedMax5YrsPrincipleAndInterest; set => SetField(ref _linkedMax5YrsPrincipleAndInterest, value); }
 
         /// <summary>
         /// Trans Details Loan Type - Copied from Linked Loan [LINK_1172]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public StringEnumValue<LoanType> LinkedMortgageType { get => _linkedMortgageType; set => SetField(ref _linkedMortgageType, value); }
 
         /// <summary>
         /// Linked Payment Deferred for First Five Years Indicator [LINK_URLA.X209]
         /// </summary>
-        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Payment Deferred for First Five Years\"}")]
+        [LoanFieldProperty(ReadOnly = true, OptionsJson = "{\"Y\":\"Payment Deferred for First Five Years\"}")]
         public bool? LinkedPaymentDeferredFirstFiveYears { get => _linkedPaymentDeferredFirstFiveYears; set => SetField(ref _linkedPaymentDeferredFirstFiveYears, value); }
 
         /// <summary>
         /// Linked Expenses Proposed Mtg Pymt [LINK_228]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedProposedFirstMortgageAmount { get => _linkedProposedFirstMortgageAmount; set => SetField(ref _linkedProposedFirstMortgageAmount, value); }
 
         /// <summary>
         /// Linked Expenses Proposed Other Housing [LINK_234]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedProposedOtherAmount { get => _linkedProposedOtherAmount; set => SetField(ref _linkedProposedOtherAmount, value); }
 
         /// <summary>
         /// Linked Expenses Proposed Other Pymt [LINK_229]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public decimal? LinkedProposedOtherMortgagesAmount { get => _linkedProposedOtherMortgagesAmount; set => SetField(ref _linkedProposedOtherMortgagesAmount, value); }
 
         /// <summary>
         /// Linked Trans Details Interest Rate [LINK_3]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
         public decimal? LinkedRequestedInterestRatePercent { get => _linkedRequestedInterestRatePercent; set => SetField(ref _linkedRequestedInterestRatePercent, value); }
 
         /// <summary>
@@ -332,7 +429,7 @@ namespace EncompassRest.Loans
         public StringEnumValue<LoanPurposeTypeURLA> LoanPurposeTypeURLA { get => _loanPurposeTypeURLA; set => SetField(ref _loanPurposeTypeURLA, value); }
 
         /// <summary>
-        /// Property Info # of Lot Acres [3543]
+        /// Property Info # of Lot Acres/Sq Ft [3543]
         /// </summary>
         public decimal? LotAcres { get => _lotAcres; set => SetField(ref _lotAcres, value); }
 
@@ -342,9 +439,24 @@ namespace EncompassRest.Loans
         public string? LotIdentifier { get => _lotIdentifier; set => SetField(ref _lotIdentifier, value); }
 
         /// <summary>
+        /// Property Info Lot Unit Type [5116]
+        /// </summary>
+        public StringEnumValue<LotUnitType> LotUnitType { get => _lotUnitType; set => SetField(ref _lotUnitType, value); }
+
+        /// <summary>
         /// Property Info Name of Recording Jurisdiction [3559]
         /// </summary>
         public string? NameRecordingJurisdiction { get => _nameRecordingJurisdiction; set => SetField(ref _nameRecordingJurisdiction, value); }
+
+        /// <summary>
+        /// NFIP Community Participation Start Date [5112]
+        /// </summary>
+        public DateTime? NfipCommunityParticipationStartDate { get => _nfipCommunityParticipationStartDate; set => SetField(ref _nfipCommunityParticipationStartDate, value); }
+
+        /// <summary>
+        /// NFIP Flood Data Revision Type [5109]
+        /// </summary>
+        public StringEnumValue<NfipFloodDataRevisionType> NfipFloodDataRevisionType { get => _nfipFloodDataRevisionType; set => SetField(ref _nfipFloodDataRevisionType, value); }
 
         /// <summary>
         /// Property Info Is Non-Warrantable Project [3316]
@@ -515,6 +627,21 @@ namespace EncompassRest.Loans
         /// Subject Property Yr Built [18]
         /// </summary>
         public string? StructureBuiltYear { get => _structureBuiltYear; set => SetField(ref _structureBuiltYear, value); }
+
+        /// <summary>
+        /// Subject Property was previously converted to Real Property [5039]
+        /// </summary>
+        public bool? SubjectPropertyConvertedToRealPropertyIndicator { get => _subjectPropertyConvertedToRealPropertyIndicator; set => SetField(ref _subjectPropertyConvertedToRealPropertyIndicator, value); }
+
+        /// <summary>
+        /// Property Info Suffix [4914]
+        /// </summary>
+        public string? Suffix { get => _suffix; set => SetField(ref _suffix, value); }
+
+        /// <summary>
+        /// Property Info Tax Map Number [4916]
+        /// </summary>
+        public string? TaxMapNumber { get => _taxMapNumber; set => SetField(ref _taxMapNumber, value); }
 
         /// <summary>
         /// Continuous Money Loan (Texas Only) [3199]

@@ -19,6 +19,10 @@ namespace EncompassRest.Loans.Enums
         /// Refer with Caution (Manual U/W)
         /// </summary>
         [EnumMember(Value = "Refer with Caution (Manual U/W)")]
-        ReferWithCautionManualUW = 2
+        ReferWithCautionManualUW = 2,
+        /// <summary>
+        /// Ineligible
+        /// </summary>
+        Ineligible = 3
     }
 }

@@ -9,6 +9,7 @@ namespace EncompassRest.Loans
     /// </summary>
     public sealed partial class UnderwriterSummary : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<DateTime?>? _applicationCompletedDate;
         private DirtyValue<string?>? _appraisal;
         private DirtyValue<DateTime?>? _appraisalCompletedDate;
         private DirtyValue<DateTime?>? _appraisalExpiredDate;
@@ -28,6 +29,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<CounterOfferStatus>>? _counterOfferStatus;
         private DirtyValue<string?>? _credit;
         private DirtyValue<DateTime?>? _creditApprovalDate;
+        private DirtyValue<DateTime?>? _decisionDueDate;
         private DirtyValue<string?>? _deniedBy;
         private DirtyValue<DateTime?>? _deniedDate;
         private DirtyValue<DateTime?>? _differentApprovalExpiredDate;
@@ -37,9 +39,13 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _exceptionSignOffBy;
         private DirtyValue<DateTime?>? _exceptionSignOffDate;
         private DirtyValue<string?>? _id;
+        private DirtyValue<DateTime?>? _incompleteFileClosedDate;
+        private DirtyValue<DateTime?>? _incompleteNoticeIssuedDate;
         private DirtyValue<bool?>? _isAgencyManually;
         private DirtyValue<bool?>? _isAgencyWaiver;
         private DirtyValue<bool?>? _isAgencyWithAgreement;
+        private DirtyValue<bool?>? _landOwnedInCommonIndicator;
+        private DirtyValue<DateTime?>? _loanDecisionDate;
         private DirtyValue<decimal?>? _maxRate;
         private DirtyValue<DateTime?>? _miOrderedDate;
         private DirtyValue<DateTime?>? _miReceivedDate;
@@ -50,6 +56,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _modifiedMonthlyPayment;
         private DirtyValue<string?>? _originalAppraiser;
         private DirtyValue<decimal?>? _originalAppraisersValue;
+        private DirtyValue<DateTime?>? _receivedRequestedInfoDate;
         private DirtyValue<DateTime?>? _resubmittedDate;
         private DirtyValue<string?>? _reviewAppraiser;
         private DirtyValue<DateTime?>? _reviewCompletedDate;
@@ -65,6 +72,14 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _suspendedBy;
         private DirtyValue<DateTime?>? _suspendedDate;
         private DirtyValue<string?>? _suspendedReasons;
+        private DirtyValue<StringEnumValue<UadConstructionMethodType>>? _uadConstructionMethodType;
+        private DirtyValue<StringEnumValue<UadProjectLegalStructureType>>? _uadProjectLegalStructureType;
+        private DirtyValue<StringEnumValue<ValuationAssignmentType>>? _valuationAssignmentType;
+
+        /// <summary>
+        /// Underwriting Application Completed Date [4948]
+        /// </summary>
+        public DateTime? ApplicationCompletedDate { get => _applicationCompletedDate; set => SetField(ref _applicationCompletedDate, value); }
 
         /// <summary>
         /// Underwriting Appraisal Comments [2322]
@@ -162,6 +177,11 @@ namespace EncompassRest.Loans
         public DateTime? CreditApprovalDate { get => _creditApprovalDate; set => SetField(ref _creditApprovalDate, value); }
 
         /// <summary>
+        /// Underwriting Decision Due Date [4984]
+        /// </summary>
+        public DateTime? DecisionDueDate { get => _decisionDueDate; set => SetField(ref _decisionDueDate, value); }
+
+        /// <summary>
         /// Underwriting Denied By [2986]
         /// </summary>
         public string? DeniedBy { get => _deniedBy; set => SetField(ref _deniedBy, value); }
@@ -207,6 +227,16 @@ namespace EncompassRest.Loans
         public string? Id { get => _id; set => SetField(ref _id, value); }
 
         /// <summary>
+        /// Underwriting File Closed for Incompleteness Date [4952]
+        /// </summary>
+        public DateTime? IncompleteFileClosedDate { get => _incompleteFileClosedDate; set => SetField(ref _incompleteFileClosedDate, value); }
+
+        /// <summary>
+        /// Underwriting Notice of Incompleteness Issued Date [4949]
+        /// </summary>
+        public DateTime? IncompleteNoticeIssuedDate { get => _incompleteNoticeIssuedDate; set => SetField(ref _incompleteNoticeIssuedDate, value); }
+
+        /// <summary>
         /// Manually Underwritten according to Agency/GSE Guidelines [3880]
         /// </summary>
         public bool? IsAgencyManually { get => _isAgencyManually; set => SetField(ref _isAgencyManually, value); }
@@ -220,6 +250,16 @@ namespace EncompassRest.Loans
         /// Underwritten According to Contractual Agreement with Agency/GSE [3878]
         /// </summary>
         public bool? IsAgencyWithAgreement { get => _isAgencyWithAgreement; set => SetField(ref _isAgencyWithAgreement, value); }
+
+        /// <summary>
+        /// Underwriting Appraisal Land Owned in Common Indicator [5070]
+        /// </summary>
+        public bool? LandOwnedInCommonIndicator { get => _landOwnedInCommonIndicator; set => SetField(ref _landOwnedInCommonIndicator, value); }
+
+        /// <summary>
+        /// Underwriting Loan Decision Date [4951]
+        /// </summary>
+        public DateTime? LoanDecisionDate { get => _loanDecisionDate; set => SetField(ref _loanDecisionDate, value); }
 
         /// <summary>
         /// Underwriting Max Rate [2310]
@@ -274,6 +314,11 @@ namespace EncompassRest.Loans
         /// Underwriting Original Appraisers Value [2355]
         /// </summary>
         public decimal? OriginalAppraisersValue { get => _originalAppraisersValue; set => SetField(ref _originalAppraisersValue, value); }
+
+        /// <summary>
+        /// Underwriting Received Requested Information Date [4950]
+        /// </summary>
+        public DateTime? ReceivedRequestedInfoDate { get => _receivedRequestedInfoDate; set => SetField(ref _receivedRequestedInfoDate, value); }
 
         /// <summary>
         /// Underwriting Resubmitted Date [2299]
@@ -349,5 +394,20 @@ namespace EncompassRest.Loans
         /// Underwriting Suspended Reasons [2311]
         /// </summary>
         public string? SuspendedReasons { get => _suspendedReasons; set => SetField(ref _suspendedReasons, value); }
+
+        /// <summary>
+        /// Underwriting Appraisal UAD Construction Method Type [5072]
+        /// </summary>
+        public StringEnumValue<UadConstructionMethodType> UadConstructionMethodType { get => _uadConstructionMethodType; set => SetField(ref _uadConstructionMethodType, value); }
+
+        /// <summary>
+        /// Underwriting Appraisal UAD Project Legal Structure Type [5073]
+        /// </summary>
+        public StringEnumValue<UadProjectLegalStructureType> UadProjectLegalStructureType { get => _uadProjectLegalStructureType; set => SetField(ref _uadProjectLegalStructureType, value); }
+
+        /// <summary>
+        /// Underwriting Appraisal Valuation Assignment Type [5071]
+        /// </summary>
+        public StringEnumValue<ValuationAssignmentType> ValuationAssignmentType { get => _valuationAssignmentType; set => SetField(ref _valuationAssignmentType, value); }
     }
 }

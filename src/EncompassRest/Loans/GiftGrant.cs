@@ -12,6 +12,8 @@ namespace EncompassRest.Loans
     {
         private DirtyValue<string?>? _altId;
         private DirtyValue<decimal?>? _amount;
+        private DirtyValue<decimal?>? _amtAppliedToClosingCosts;
+        private DirtyValue<decimal?>? _amtAppliedToDownPayment;
         private DirtyValue<StringEnumValue<GiftGrantAssetType>>? _assetType;
         private DirtyValue<string?>? _attention;
         private DirtyValue<string?>? _borrowerId;
@@ -20,6 +22,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _entityDeleted;
         private DirtyValue<int?>? _giftGrantIndex;
         private DirtyValue<DateTime?>? _giftorGrantDate;
+        private DirtyValue<string?>? _grantorDonorName;
         private DirtyValue<string?>? _holderAddressCity;
         private DirtyValue<string?>? _holderAddressPostalCode;
         private DirtyValue<StringEnumValue<State>>? _holderAddressState;
@@ -29,8 +32,11 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _holderName;
         private DirtyValue<string?>? _holderPhone;
         private DirtyValue<string?>? _id;
+        private DirtyValue<string?>? _importSource;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<string?>? _otherSourceDescription;
         private DirtyValue<StringEnumValue<Owner>>? _owner;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
@@ -49,6 +55,16 @@ namespace EncompassRest.Loans
         /// Amount [URLARGGNN21]
         /// </summary>
         public decimal? Amount { get => _amount; set => SetField(ref _amount, value); }
+
+        /// <summary>
+        /// Amt Applied to Closing Costs [URLARGGNN24]
+        /// </summary>
+        public decimal? AmtAppliedToClosingCosts { get => _amtAppliedToClosingCosts; set => SetField(ref _amtAppliedToClosingCosts, value); }
+
+        /// <summary>
+        /// Amt Applied to Down Payment  [URLARGGNN23]
+        /// </summary>
+        public decimal? AmtAppliedToDownPayment { get => _amtAppliedToDownPayment; set => SetField(ref _amtAppliedToDownPayment, value); }
 
         /// <summary>
         /// Gift or Grant Asset Type [URLARGGNN18]
@@ -90,6 +106,11 @@ namespace EncompassRest.Loans
         /// Gift or Grant Date [URLARGGNN03]
         /// </summary>
         public DateTime? GiftorGrantDate { get => _giftorGrantDate; set => SetField(ref _giftorGrantDate, value); }
+
+        /// <summary>
+        /// Grantor/Donor Name [URLARGGNN26]
+        /// </summary>
+        public string? GrantorDonorName { get => _grantorDonorName; set => SetField(ref _grantorDonorName, value); }
 
         /// <summary>
         /// Attention City [URLARGGNN08]
@@ -140,6 +161,17 @@ namespace EncompassRest.Loans
         public string? Id { get => _id; set => SetField(ref _id, value); }
 
         /// <summary>
+        /// VOGG Import Source [URLARGGNN28]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ImportSource { get => _importSource; set => SetField(ref _importSource, value); }
+
+        /// <summary>
+        /// VOGG Import Source Trigger [URLARGGNN27]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
+
+        /// <summary>
         /// Other Source Description [URLARGGNN22]
         /// </summary>
         public string? OtherSourceDescription { get => _otherSourceDescription; set => SetField(ref _otherSourceDescription, value); }
@@ -148,6 +180,12 @@ namespace EncompassRest.Loans
         /// Gift or Grant is For [URLARGGNN02]
         /// </summary>
         public StringEnumValue<Owner> Owner { get => _owner; set => SetField(ref _owner, value); }
+
+        /// <summary>
+        /// Populated Contact Indicator [URLARGGNN25]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
 
         /// <summary>
         /// Gift or Grant Print - See Attached Authorization [URLARGGNN04]

@@ -36,6 +36,7 @@ namespace EncompassRest.Loans
         private DirtyValue<EntityReference?>? _lastModifiedBy;
         private DirtyValue<DateTime?>? _lastModifiedDate;
         private DirtyValue<EntityReference?>? _owner;
+        private DirtyValue<string?>? _partner;
         private DirtyValue<string?>? _priorTo;
         private DirtyValue<DateTime?>? _publishedDate;
         private DirtyValue<string?>? _recipient;
@@ -185,6 +186,11 @@ namespace EncompassRest.Loans
         /// EnhancedConditionLog Owner
         /// </summary>
         public EntityReference? Owner { get => _owner; set => SetField(ref _owner, value); }
+
+        /// <summary>
+        /// EnhancedConditionLog Partner
+        /// </summary>
+        public string? Partner { get => _partner; set => SetField(ref _partner, value); }
 
         /// <summary>
         /// EnhancedConditionLog PriorTo

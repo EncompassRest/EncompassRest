@@ -190,7 +190,7 @@ namespace EncompassRest.Loans
         public decimal? AfterImprovedValue { get => _afterImprovedValue; set => SetField(ref _afterImprovedValue, value); }
 
         /// <summary>
-        /// FHA 203k - Step 2F × 20% (After-Improved Value × 20%) [MAX23K.X98]
+        /// FHA 203k - Step 2F x 20% (After-Improved Value x 20%) [MAX23K.X98]
         /// </summary>
         public decimal? AfterImprovedValueAfter20Percent { get => _afterImprovedValueAfter20Percent; set => SetField(ref _afterImprovedValueAfter20Percent, value); }
 
@@ -648,7 +648,7 @@ namespace EncompassRest.Loans
         public decimal? NationwideMortgageLimit { get => _nationwideMortgageLimit; set => SetField(ref _nationwideMortgageLimit, value); }
 
         /// <summary>
-        /// FHA 203k - Step 3D × 120% (Nationwide Mortgage Limit × 120%) [MAX23K.X100]
+        /// FHA 203k - Step 3D x 120% (Nationwide Mortgage Limit x 120%) [MAX23K.X100]
         /// </summary>
         public decimal? NationwideMortgageLimitAfter120Percent { get => _nationwideMortgageLimitAfter120Percent; set => SetField(ref _nationwideMortgageLimitAfter120Percent, value); }
 

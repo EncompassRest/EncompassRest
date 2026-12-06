@@ -89,6 +89,14 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _name;
         private DirtyValue<string?>? _nmlsLicense;
         private DirtyValue<bool?>? _notNaturalPersonFlag;
+        private DirtyValue<string?>? _officer1Cell;
+        private DirtyValue<string?>? _officer1Email;
+        private DirtyValue<string?>? _officer1Fax;
+        private DirtyValue<string?>? _officer1Phone;
+        private DirtyValue<string?>? _officer2Cell;
+        private DirtyValue<string?>? _officer2Email;
+        private DirtyValue<string?>? _officer2Fax;
+        private DirtyValue<string?>? _officer2Phone;
         private DirtyValue<string?>? _organizationState;
         private DirtyValue<string?>? _organizationType;
         private DirtyValue<DateTime?>? _personalLicenseAuthDate;
@@ -132,7 +140,7 @@ namespace EncompassRest.Loans
         public string? Address { get => _address; set => SetField(ref _address, value); }
 
         /// <summary>
-        /// File Contacts Broker Lender Address 2 [1954]
+        /// Contact Address2 [1954], [4875]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
         public string? Address2 { get => _address2; set => SetField(ref _address2, value); }
@@ -519,6 +527,52 @@ namespace EncompassRest.Loans
         /// Contact NotNaturalPersonFlag
         /// </summary>
         public bool? NotNaturalPersonFlag { get => _notNaturalPersonFlag; set => SetField(ref _notNaturalPersonFlag, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 1 Cell Phone [4888]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer1Cell { get => _officer1Cell; set => SetField(ref _officer1Cell, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 1 Email [4886]
+        /// </summary>
+        public string? Officer1Email { get => _officer1Email; set => SetField(ref _officer1Email, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 1 Fax [4887]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer1Fax { get => _officer1Fax; set => SetField(ref _officer1Fax, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 1 Phone [4885]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer1Phone { get => _officer1Phone; set => SetField(ref _officer1Phone, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 2 Cell Phone [4892]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer2Cell { get => _officer2Cell; set => SetField(ref _officer2Cell, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 2 Email [4890]
+        /// </summary>
+        public string? Officer2Email { get => _officer2Email; set => SetField(ref _officer2Email, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 2 Fax [4891]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer2Fax { get => _officer2Fax; set => SetField(ref _officer2Fax, value); }
+
+        /// <summary>
+        /// File Contacts Seller Corporation officer 2 Phone [4889]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? Officer2Phone { get => _officer2Phone; set => SetField(ref _officer2Phone, value); }
 
         /// <summary>
         /// Contact OrganizationState

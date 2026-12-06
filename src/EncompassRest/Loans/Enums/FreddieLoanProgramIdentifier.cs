@@ -8,8 +8,9 @@ namespace EncompassRest.Loans.Enums
     public enum FreddieLoanProgramIdentifier
     {
         /// <summary>
-        /// Alt97
+        /// Alt97 - Retired
         /// </summary>
+        [Description("Alt97 - Retired")]
         Alt97 = 0,
         /// <summary>
         /// AlternativeFullInformation
@@ -21,12 +22,14 @@ namespace EncompassRest.Loans.Enums
         [Description("AMinusMortgage - Retired")]
         AMinusMortgage = 2,
         /// <summary>
-        /// BuilderOrDeveloperAffiliated
+        /// BuilderOrDeveloperAffiliated - Retired
         /// </summary>
+        [Description("BuilderOrDeveloperAffiliated - Retired")]
         BuilderOrDeveloperAffiliated = 3,
         /// <summary>
-        /// ConstructionConversion
+        /// ConstructionConversion - Retired
         /// </summary>
+        [Description("ConstructionConversion - Retired")]
         ConstructionConversion = 4,
         /// <summary>
         /// CorrAdvantageLoan
@@ -37,8 +40,9 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         DecliningBalanceCoOwnershipInitiative = 6,
         /// <summary>
-        /// DisasterReliefProgram
+        /// DisasterReliefProgram - Retired
         /// </summary>
+        [Description("DisasterReliefProgram - Retired")]
         DisasterReliefProgram = 7,
         /// <summary>
         /// DreaMaker
@@ -49,56 +53,66 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         EnergyConservation = 9,
         /// <summary>
-        /// FREOwnedCondoProject
+        /// FREOwnedCondoProject - Retired
         /// </summary>
+        [Description("FREOwnedCondoProject - Retired")]
         FREOwnedCondoProject = 10,
         /// <summary>
         /// HomeOpportunity
         /// </summary>
         HomeOpportunity = 11,
         /// <summary>
-        /// HomePossible3PercentCash
+        /// HomePossible3PercentCash - Retired
         /// </summary>
+        [Description("HomePossible3PercentCash - Retired")]
         HomePossible3PercentCash = 12,
         /// <summary>
-        /// HomePossible97
+        /// HomePossible97 - Retired
         /// </summary>
+        [Description("HomePossible97 - Retired")]
         HomePossible97 = 13,
         /// <summary>
         /// HomePossibleMortgage
         /// </summary>
         HomePossibleMortgage = 14,
         /// <summary>
-        /// HomePossibleMCM3PercentCash
+        /// HomePossibleMCM3PercentCash - Retired
         /// </summary>
+        [Description("HomePossibleMCM3PercentCash - Retired")]
         HomePossibleMCM3PercentCash = 15,
         /// <summary>
-        /// HomePossibleMCM97
+        /// HomePossibleMCM97 - Retired
         /// </summary>
+        [Description("HomePossibleMCM97 - Retired")]
         HomePossibleMCM97 = 16,
         /// <summary>
         /// HomePossibleMCM
         /// </summary>
         HomePossibleMCM = 17,
         /// <summary>
-        /// HomePossibleNeighborhoodSolution3PercentCash
+        /// HomePossibleNeighborhoodSolution3PercentCash - Retired
         /// </summary>
+        [Description("HomePossibleNeighborhoodSolution3PercentCash - Retired")]
         HomePossibleNeighborhoodSolution3PercentCash = 18,
         /// <summary>
-        /// HomePossibleNeighborhoodSolution97
+        /// HomePossibleNeighborhoodSolution97 - Retired
         /// </summary>
+        [Description("HomePossibleNeighborhoodSolution97 - Retired")]
         HomePossibleNeighborhoodSolution97 = 19,
         /// <summary>
-        /// HomePossibleNeighborhoodSolutionMortgage
+        /// HomePossibleNeighborhoodSolutionMortgage - Retired
         /// </summary>
+        [Description("HomePossibleNeighborhoodSolutionMortgage - Retired")]
         HomePossibleNeighborhoodSolutionMortgage = 20,
         /// <summary>
-        /// HomePossibleNeighborhoodSolutionMCMCS3PercentCash
+        /// HomePossibleNeighborhoodSolutionMCMCS3PercentCash - Retired
         /// </summary>
+        [Description("HomePossibleNeighborhoodSolutionMCMCS3PercentCash - Retired")]
         HomePossibleNeighborhoodSolutionMCMCS3PercentCash = 21,
         /// <summary>
-        /// HomePossibleNeighborhoodSolutionMCMCS97
+        /// HomePossibleNeighborhoodSolutionMCMCS97 - Retired
         /// </summary>
+        [Description("HomePossibleNeighborhoodSolutionMCMCS97 - Retired")]
         HomePossibleNeighborhoodSolutionMCMCS97 = 22,
         /// <summary>
         /// HomePossibleMCMCS
@@ -125,48 +139,55 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         MurabahaMortgage = 28,
         /// <summary>
-        /// Negotiated97PercentLTVLoanProgram
+        /// Negotiated97PercentLTVLoanProgram - Retired
         /// </summary>
+        [Description("Negotiated97PercentLTVLoanProgram - Retired")]
         Negotiated97PercentLTVLoanProgram = 29,
         /// <summary>
-        /// NewlyBuiltHomeMortgage
+        /// NewlyBuiltHomeMortgage - Retired
         /// </summary>
+        [Description("NewlyBuiltHomeMortgage - Retired")]
         NewlyBuiltHomeMortgage = 30,
         /// <summary>
         /// NoFeeMortgagePlus
         /// </summary>
         NoFeeMortgagePlus = 31,
         /// <summary>
-        /// NeighborhoodChampions
+        /// NeighborhoodChampions - Retired
         /// </summary>
+        [Description("NeighborhoodChampions - Retired")]
         NeighborhoodChampions = 32,
         /// <summary>
         /// OptimumMortgageProgram
         /// </summary>
         OptimumMortgageProgram = 33,
         /// <summary>
-        /// RecourseGuaranteedByThirdParty
+        /// RecourseGuaranteedByThirdParty - Retired
         /// </summary>
+        [Description("RecourseGuaranteedByThirdParty - Retired")]
         RecourseGuaranteedByThirdParty = 34,
         /// <summary>
         /// Renovation
         /// </summary>
         Renovation = 35,
         /// <summary>
-        /// SolarInitiative
+        /// SolarInitiative - Retired
         /// </summary>
+        [Description("SolarInitiative - Retired")]
         SolarInitiative = 36,
         /// <summary>
-        /// ShortTermStandBy
+        /// ShortTermStandBy - Retired
         /// </summary>
+        [Description("ShortTermStandBy - Retired")]
         ShortTermStandBy = 37,
         /// <summary>
         /// HomePossibleHomeReady
         /// </summary>
         HomePossibleHomeReady = 38,
         /// <summary>
-        /// HomePossibleAdvantage
+        /// HomePossibleAdvantage - Retired
         /// </summary>
+        [Description("HomePossibleAdvantage - Retired")]
         HomePossibleAdvantage = 39,
         /// <summary>
         /// HomePossibleAdvantageHFA - Retired
@@ -190,8 +211,9 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         CHOICERenovation = 44,
         /// <summary>
-        /// CHOICERenovationMortgageWithRecourse
+        /// CHOICERenovationMortgageWithRecourse - Retired
         /// </summary>
+        [Description("CHOICERenovationMortgageWithRecourse - Retired")]
         CHOICERenovationMortgageWithRecourse = 45,
         /// <summary>
         /// CommunityLandTrust
@@ -220,6 +242,18 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// IncomeBasedDeedRestrictionsTerminate
         /// </summary>
-        IncomeBasedDeedRestrictionsTerminate = 52
+        IncomeBasedDeedRestrictionsTerminate = 52,
+        /// <summary>
+        /// BorrowSmart
+        /// </summary>
+        BorrowSmart = 53,
+        /// <summary>
+        /// CHOICERenovationInProgress
+        /// </summary>
+        CHOICERenovationInProgress = 54,
+        /// <summary>
+        /// HeritageOne
+        /// </summary>
+        HeritageOne = 55
     }
 }

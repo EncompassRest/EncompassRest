@@ -72,6 +72,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _eSignConsentBorrowerIPAddress4;
         private DirtyValue<string?>? _eSignConsentBorrowerIPAddress5;
         private DirtyValue<string?>? _eSignConsentBorrowerIPAddress6;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId1;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId2;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId3;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId4;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId5;
+        private DirtyValue<string?>? _eSignConsentBorrowerRecipientId6;
         private DirtyValue<string?>? _eSignConsentBorrowerSource1;
         private DirtyValue<string?>? _eSignConsentBorrowerSource2;
         private DirtyValue<string?>? _eSignConsentBorrowerSource3;
@@ -84,6 +90,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _eSignConsentBorrowerStatus4;
         private DirtyValue<string?>? _eSignConsentBorrowerStatus5;
         private DirtyValue<string?>? _eSignConsentBorrowerStatus6;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy1;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy2;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy3;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy4;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy5;
+        private DirtyValue<string?>? _eSignConsentBorrowerWithdrawnBy6;
         private DirtyValue<DateTime?>? _eSignConsentCoBorrowerDateAccepted1;
         private DirtyValue<DateTime?>? _eSignConsentCoBorrowerDateAccepted2;
         private DirtyValue<DateTime?>? _eSignConsentCoBorrowerDateAccepted3;
@@ -96,6 +108,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _eSignConsentCoBorrowerIPAddress4;
         private DirtyValue<string?>? _eSignConsentCoBorrowerIPAddress5;
         private DirtyValue<string?>? _eSignConsentCoBorrowerIPAddress6;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId1;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId2;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId3;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId4;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId5;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerRecipientId6;
         private DirtyValue<string?>? _eSignConsentCoBorrowerSource1;
         private DirtyValue<string?>? _eSignConsentCoBorrowerSource2;
         private DirtyValue<string?>? _eSignConsentCoBorrowerSource3;
@@ -108,6 +126,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _eSignConsentCoBorrowerStatus4;
         private DirtyValue<string?>? _eSignConsentCoBorrowerStatus5;
         private DirtyValue<string?>? _eSignConsentCoBorrowerStatus6;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy1;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy2;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy3;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy4;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy5;
+        private DirtyValue<string?>? _eSignConsentCoBorrowerWithdrawnBy6;
         private DirtyValue<DateTime?>? _eSignConsentDate;
         private DirtyValue<string?>? _externaleConsent;
         private DirtyValue<decimal?>? _extraPaymentForEarlyPayOff;
@@ -186,6 +210,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<LEReceivedMethod>>? _lEReceivedMethod;
         private DirtyValue<string?>? _lEReceivedMethodOther;
         private DirtyValue<DateTime?>? _lESentOnDate;
+        private DirtyValue<bool?>? _lotOwnedFreeAndClearIndicator;
         private DirtyValue<decimal?>? _marginPlusIndexPercent;
         private DirtyValue<decimal?>? _maximumLateCharge;
         private DirtyValue<decimal?>? _maximumPayment;
@@ -255,8 +280,10 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _totalLenderFees;
         private DirtyValue<decimal?>? _totalOfPayments;
         private DirtyValue<decimal?>? _totalOfPrincipalAndInterest;
+        private DirtyValue<bool?>? _useActualDays;
         private DirtyValue<bool?>? _useCustomLenderProfile;
         private DirtyValue<StringEnumValue<DaysInYear>>? _useDaysInYears;
+        private DirtyValue<bool?>? _useHighestBaseline;
         private DirtyValue<bool?>? _usePitiForRatioIndicator;
         private DirtyValue<bool?>? _variableRateFeatureIndicator;
         private DirtyValue<decimal?>? _yearlyTerm;
@@ -587,6 +614,42 @@ namespace EncompassRest.Loans
         public string? eSignConsentBorrowerIPAddress6 { get => _eSignConsentBorrowerIPAddress6; set => SetField(ref _eSignConsentBorrowerIPAddress6, value); }
 
         /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 1 [4956]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId1 { get => _eSignConsentBorrowerRecipientId1; set => SetField(ref _eSignConsentBorrowerRecipientId1, value); }
+
+        /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 2 [4958]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId2 { get => _eSignConsentBorrowerRecipientId2; set => SetField(ref _eSignConsentBorrowerRecipientId2, value); }
+
+        /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 3 [4960]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId3 { get => _eSignConsentBorrowerRecipientId3; set => SetField(ref _eSignConsentBorrowerRecipientId3, value); }
+
+        /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 4 [4962]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId4 { get => _eSignConsentBorrowerRecipientId4; set => SetField(ref _eSignConsentBorrowerRecipientId4, value); }
+
+        /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 5 [4964]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId5 { get => _eSignConsentBorrowerRecipientId5; set => SetField(ref _eSignConsentBorrowerRecipientId5, value); }
+
+        /// <summary>
+        /// Borrower eConsent Recipient ID - Pair 6 [4966]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentBorrowerRecipientId6 { get => _eSignConsentBorrowerRecipientId6; set => SetField(ref _eSignConsentBorrowerRecipientId6, value); }
+
+        /// <summary>
         /// eConsent Borrower Source Pair 1 [3987]
         /// </summary>
         public string? eSignConsentBorrowerSource1 { get => _eSignConsentBorrowerSource1; set => SetField(ref _eSignConsentBorrowerSource1, value); }
@@ -645,6 +708,36 @@ namespace EncompassRest.Loans
         /// Borrower 6 eConsent Status [4047]
         /// </summary>
         public string? eSignConsentBorrowerStatus6 { get => _eSignConsentBorrowerStatus6; set => SetField(ref _eSignConsentBorrowerStatus6, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 1 [4989]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy1 { get => _eSignConsentBorrowerWithdrawnBy1; set => SetField(ref _eSignConsentBorrowerWithdrawnBy1, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 2 [4991]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy2 { get => _eSignConsentBorrowerWithdrawnBy2; set => SetField(ref _eSignConsentBorrowerWithdrawnBy2, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 3 [4993]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy3 { get => _eSignConsentBorrowerWithdrawnBy3; set => SetField(ref _eSignConsentBorrowerWithdrawnBy3, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 4 [4995]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy4 { get => _eSignConsentBorrowerWithdrawnBy4; set => SetField(ref _eSignConsentBorrowerWithdrawnBy4, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 5 [4997]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy5 { get => _eSignConsentBorrowerWithdrawnBy5; set => SetField(ref _eSignConsentBorrowerWithdrawnBy5, value); }
+
+        /// <summary>
+        /// Borrower eConsent Withdrawn By User ID - Pair 6 [4999]
+        /// </summary>
+        public string? eSignConsentBorrowerWithdrawnBy6 { get => _eSignConsentBorrowerWithdrawnBy6; set => SetField(ref _eSignConsentBorrowerWithdrawnBy6, value); }
 
         /// <summary>
         /// eConsent Co-Borrower Date Accepted Pair 1 [3989]
@@ -707,6 +800,42 @@ namespace EncompassRest.Loans
         public string? eSignConsentCoBorrowerIPAddress6 { get => _eSignConsentCoBorrowerIPAddress6; set => SetField(ref _eSignConsentCoBorrowerIPAddress6, value); }
 
         /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 1 [4957]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId1 { get => _eSignConsentCoBorrowerRecipientId1; set => SetField(ref _eSignConsentCoBorrowerRecipientId1, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 2 [4959]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId2 { get => _eSignConsentCoBorrowerRecipientId2; set => SetField(ref _eSignConsentCoBorrowerRecipientId2, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 3 [4961]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId3 { get => _eSignConsentCoBorrowerRecipientId3; set => SetField(ref _eSignConsentCoBorrowerRecipientId3, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 4 [4963]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId4 { get => _eSignConsentCoBorrowerRecipientId4; set => SetField(ref _eSignConsentCoBorrowerRecipientId4, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 5 [4965]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId5 { get => _eSignConsentCoBorrowerRecipientId5; set => SetField(ref _eSignConsentCoBorrowerRecipientId5, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Recipient ID - Pair 6 [4967]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? eSignConsentCoBorrowerRecipientId6 { get => _eSignConsentCoBorrowerRecipientId6; set => SetField(ref _eSignConsentCoBorrowerRecipientId6, value); }
+
+        /// <summary>
         /// eConsent Co-Borrower Source Pair 1 [3991]
         /// </summary>
         public string? eSignConsentCoBorrowerSource1 { get => _eSignConsentCoBorrowerSource1; set => SetField(ref _eSignConsentCoBorrowerSource1, value); }
@@ -765,6 +894,36 @@ namespace EncompassRest.Loans
         /// Co-Borrower 6 eConsent Status [4051]
         /// </summary>
         public string? eSignConsentCoBorrowerStatus6 { get => _eSignConsentCoBorrowerStatus6; set => SetField(ref _eSignConsentCoBorrowerStatus6, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 1 [4990]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy1 { get => _eSignConsentCoBorrowerWithdrawnBy1; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy1, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 2 [4992]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy2 { get => _eSignConsentCoBorrowerWithdrawnBy2; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy2, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 3 [4994]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy3 { get => _eSignConsentCoBorrowerWithdrawnBy3; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy3, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 4 [4996]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy4 { get => _eSignConsentCoBorrowerWithdrawnBy4; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy4, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 5 [4998]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy5 { get => _eSignConsentCoBorrowerWithdrawnBy5; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy5, value); }
+
+        /// <summary>
+        /// Co-Borrower eConsent Withdrawn By User ID - Pair 6 [5000]
+        /// </summary>
+        public string? eSignConsentCoBorrowerWithdrawnBy6 { get => _eSignConsentCoBorrowerWithdrawnBy6; set => SetField(ref _eSignConsentCoBorrowerWithdrawnBy6, value); }
 
         /// <summary>
         /// eConsent Date [3983]
@@ -1181,6 +1340,11 @@ namespace EncompassRest.Loans
         public DateTime? LESentOnDate { get => _lESentOnDate; set => SetField(ref _lESentOnDate, value); }
 
         /// <summary>
+        /// Lot Owned Free and Clear [5015]
+        /// </summary>
+        public bool? LotOwnedFreeAndClearIndicator { get => _lotOwnedFreeAndClearIndicator; set => SetField(ref _lotOwnedFreeAndClearIndicator, value); }
+
+        /// <summary>
         /// Loan Info ARM Margin + Index [1827]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
@@ -1567,6 +1731,11 @@ namespace EncompassRest.Loans
         public decimal? TotalOfPrincipalAndInterest { get => _totalOfPrincipalAndInterest; set => SetField(ref _totalOfPrincipalAndInterest, value); }
 
         /// <summary>
+        /// Use Actual Days in APR Calculation [5062]
+        /// </summary>
+        public bool? UseActualDays { get => _useActualDays; set => SetField(ref _useActualDays, value); }
+
+        /// <summary>
         /// Use Custom Lender Profile [3626]
         /// </summary>
         public bool? UseCustomLenderProfile { get => _useCustomLenderProfile; set => SetField(ref _useCustomLenderProfile, value); }
@@ -1575,6 +1744,12 @@ namespace EncompassRest.Loans
         /// Trans Details Amort Type Biweekly Days/Yr [SYS.X2]
         /// </summary>
         public StringEnumValue<DaysInYear> UseDaysInYears { get => _useDaysInYears; set => SetField(ref _useDaysInYears, value); }
+
+        /// <summary>
+        /// Retain Highest Fee Variance Baseline [5066]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? UseHighestBaseline { get => _useHighestBaseline; set => SetField(ref _useHighestBaseline, value); }
 
         /// <summary>
         /// Trans Details Qualify Using P&amp;I [1853]

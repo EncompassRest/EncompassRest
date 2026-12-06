@@ -393,7 +393,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Sec 32 - Rate Set Index [S32DISC.X150]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? RateSetIndex { get => _rateSetIndex; set => SetField(ref _rateSetIndex, value); }
 
         /// <summary>

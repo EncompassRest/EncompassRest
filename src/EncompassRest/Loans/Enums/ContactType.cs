@@ -196,6 +196,16 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// APPOINTMENTOFDESIGNEE
         /// </summary>
-        APPOINTMENTOFDESIGNEE = 41
+        APPOINTMENTOFDESIGNEE = 41,
+        /// <summary>
+        /// SELLER_CORPORATION_OFFICER
+        /// </summary>
+        [EnumMember(Value = "SELLER_CORPORATION_OFFICER")]
+        SELLERCORPORATIONOFFICER = 42,
+        /// <summary>
+        /// LENDERS_CLOSING_ATTORNEY
+        /// </summary>
+        [EnumMember(Value = "LENDERS_CLOSING_ATTORNEY")]
+        LENDERSCLOSINGATTORNEY = 43
     }
 }

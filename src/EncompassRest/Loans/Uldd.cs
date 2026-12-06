@@ -59,6 +59,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<UlddBorrowerType>>? _coBorrowerType;
         private DirtyValue<StringEnumValue<CondominiumProjectStatusType>>? _condominiumProjectStatusType;
         private DirtyValue<StringEnumValue<ConstructionMethodType>>? _constructionMethodType;
+        private DirtyValue<StringEnumValue<ConstructionMethodTypeOther>>? _constructionMethodTypeOther;
         private DirtyValue<string?>? _constructionMethodTypeOtherDescription;
         private DirtyValue<StringEnumValue<ConstructionToPermanentClosingFeatureType>>? _constructionToPermanentClosingFeatureType;
         private DirtyValue<StringEnumValue<ConstructionToPermanentClosingType>>? _constructionToPermanentClosingType;
@@ -74,10 +75,21 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _documentCustodianID;
         private DirtyValue<StringEnumValue<TrueOrFalse>>? _documentRequiredIndicator;
         private DirtyValue<StringEnumValue<TrueOrFalse>>? _documentSubmissionIndicator;
+        private DirtyValue<decimal?>? _downPayment1Amount;
+        private DirtyValue<decimal?>? _downPayment2Amount;
+        private DirtyValue<StringEnumValue<DownPayment2FundsType>>? _downPayment2FundsType;
+        private DirtyValue<string?>? _downPayment2FundsTypeOtherDesc;
+        private DirtyValue<decimal?>? _downPayment3Amount;
+        private DirtyValue<StringEnumValue<DownPayment3FundsType>>? _downPayment3FundsType;
+        private DirtyValue<string?>? _downPayment3FundsTypeOtherDesc;
+        private DirtyValue<decimal?>? _downPayment4Amount;
+        private DirtyValue<StringEnumValue<DownPayment4FundsType>>? _downPayment4FundsType;
+        private DirtyValue<string?>? _downPayment4FundsTypeOtherDesc;
         private DirtyValue<StringEnumValue<DownPaymentFundsType>>? _downPaymentFundsType;
         private DirtyValue<StringEnumValue<FundsTypeDescription>>? _downPaymentOtherTypeDescription;
         private DirtyValue<StringEnumValue<DownPaymentSourceType>>? _downPaymentSourceType;
         private DirtyValue<StringEnumValue<SourceTypeDescription>>? _downPaymentSourceTypeOtherDescription;
+        private DirtyValue<string?>? _einNumber;
         private DirtyValue<bool?>? _eNoteIndicator;
         private DirtyValue<StringEnumValue<FannieARMIndexType>>? _fannieARMIndexType;
         private DirtyValue<StringEnumValue<FannieAutoUWDec>>? _fannieAutoUWDec;
@@ -88,17 +100,23 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _fannieCLTV;
         private DirtyValue<string?>? _fannieCoBorrowerFirstName;
         private DirtyValue<string?>? _fannieCoBorrowerMiddleName;
+        private DirtyValue<string?>? _fannieCpmCertificationId;
+        private DirtyValue<string?>? _fannieCpmPhaseId;
         private DirtyValue<string?>? _fannieCreditScoreProviderName;
+        private DirtyValue<int?>? _fannieDeedsRestrictionTermsMonthsCount;
         private DirtyValue<StringEnumValue<FannieFloodSpecialFeatureCode>>? _fannieFloodSpecialFeatureCode;
+        private DirtyValue<bool?>? _fannieGovernmentBondFinanceIndicator;
         private DirtyValue<int?>? _fannieHCLTV;
         private DirtyValue<int?>? _fannieInvestorOwnershipPercent;
         private DirtyValue<StringEnumValue<FannieLegalEntityType>>? _fannieLegalEntityType;
         private DirtyValue<StringEnumValue<FannieLegalEntityTypeOther>>? _fannieLegalEntityTypeOther;
         private DirtyValue<decimal?>? _fannieLenderPaidMIInterestRateAdjustmentPercent;
+        private DirtyValue<DateTime?>? _fannieLenderTargetFundingDate;
         private DirtyValue<StringEnumValue<FannieLoanProgramIdentifier>>? _fannieLoanProgramIdentifier;
         private DirtyValue<int?>? _fannieLTV;
         private DirtyValue<StringEnumValue<FannieMICompanyNameTypeOther>>? _fannieMICompanyNameTypeOther;
         private DirtyValue<int?>? _fannieMICoveragePercent;
+        private DirtyValue<decimal?>? _fannieMiInterestRateAdjustmentPercent;
         private DirtyValue<int?>? _fanniePoolOwnershipPercent;
         private DirtyValue<StringEnumValue<FannieProjectClassificationType>>? _fannieProjectClassificationType;
         private DirtyValue<StringEnumValue<FanniePropertyFormType>>? _fanniePropertyFormType;
@@ -111,6 +129,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FannieSectionOfAct>>? _fannieSectionOfAct;
         private DirtyValue<int?>? _fannieTLTV;
         private DirtyValue<string?>? _fannieTrustName;
+        private DirtyValue<string?>? _fannieWireInstructionReferenceId;
         private DirtyValue<StringEnumValue<FannnieMortgageType>>? _fannnieMortgageType;
         private DirtyValue<int?>? _financedUnitCount;
         private DirtyValue<DateTime?>? _firstRateChangePaymentEffectiveDate;
@@ -120,7 +139,10 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FreddieAVMModelNameTypeExpl>>? _freddieAVMModelNameTypeExpl;
         private DirtyValue<StringEnumValue<FeddieBorrowerAlienStatus>>? _freddieBorrowerAlienStatus;
         private DirtyValue<StringEnumValue<FeddieBorrowerAlienStatus>>? _freddieCoBorrowerAlienStatus;
+        private DirtyValue<string?>? _freddieCpaProjectAssesmentRequestId;
+        private DirtyValue<string?>? _freddieCpaProjectWaiverRequestId;
         private DirtyValue<string?>? _freddieCreditScoreProviderName;
+        private DirtyValue<string?>? _freddieDocumentCustodianId;
         private DirtyValue<StringEnumValue<FreddieDownPaymentType>>? _freddieDownPaymentType;
         private DirtyValue<StringEnumValue<DownPaymentSourceType>>? _freddieDownPmt2SourceType;
         private DirtyValue<StringEnumValue<SourceTypeDescription>>? _freddieDownPmt2SourceTypeExpl;
@@ -138,6 +160,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FundsTypeDescription>>? _freddieDownPmt4TypeExpl;
         private DirtyValue<StringEnumValue<FundsTypeDescription>>? _freddieExplanationOfDownPayment;
         private DirtyValue<string?>? _freddieHousingFinanceAgencyId;
+        private DirtyValue<decimal?>? _freddieHtltv;
         private DirtyValue<StringEnumValue<FreddieInvestorCollateralProgramIdentifier>>? _freddieInvestorCollateralProgramIdentifier;
         private DirtyValue<string?>? _freddieInvestorFeatureIdentifier;
         private DirtyValue<StringEnumValue<FreddieLegalEntityType>>? _freddieLegalEntityType;
@@ -149,6 +172,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FreddieLoanProgramIdentifier4>>? _freddieLoanProgramIdentifier4;
         private DirtyValue<StringEnumValue<FreddieLoanProgramIdentifier5>>? _freddieLoanProgramIdentifier5;
         private DirtyValue<StringEnumValue<FreddieLoanTypePublicAndIndianHousingIndicator>>? _freddieLoanTypePublicAndIndianHousingIndicator;
+        private DirtyValue<decimal?>? _freddieLtv;
         private DirtyValue<StringEnumValue<FreddieMICompanyNameTypeOther>>? _freddieMICompanyNameTypeOther;
         private DirtyValue<StringEnumValue<FreddieMortgageType>>? _freddieMortgageType;
         private DirtyValue<StringEnumValue<FreddieProjectClassificationType>>? _freddieProjectClassificationType;
@@ -161,9 +185,13 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FreddieRelatedLoanLienPosition>>? _freddieRelatedLoanLienPosition;
         private DirtyValue<StringEnumValue<FreddieRelatedLoanType>>? _freddieRelatedLoanType;
         private DirtyValue<StringEnumValue<FreddieSectionOfAct>>? _freddieSectionOfAct;
+        private DirtyValue<string?>? _freddieServicerId;
+        private DirtyValue<decimal?>? _freddieTltv;
         private DirtyValue<StringEnumValue<FreddieUnderwritingTypeOther>>? _freddieUnderwritingTypeOther;
         private DirtyValue<StringEnumValue<GinnieConstructionMethodType>>? _ginnieConstructionMethodType;
         private DirtyValue<decimal?>? _ginnieGovernmentAnnualPremiumAmount;
+        private DirtyValue<decimal?>? _ginnieMaeCltv;
+        private DirtyValue<decimal?>? _ginnieMaeLtv;
         private DirtyValue<StringEnumValue<GinnieMortgageType>>? _ginnieMortgageType;
         private DirtyValue<string?>? _ginnieOtherConstructionMethodType;
         private DirtyValue<decimal?>? _governmentAnnualPremiumPercent;
@@ -179,6 +207,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _id;
         private DirtyValue<StringEnumValue<IndexType>>? _indexType;
         private DirtyValue<int?>? _initialFixedPeriodEffectiveMonthsCount;
+        private DirtyValue<DateTime?>? _initialPayDate;
         private DirtyValue<StringEnumValue<InterestAccrualType>>? _interestAccrualType;
         private DirtyValue<int?>? _interestAndPaymentAdjustmentIndexLeadDaysCount;
         private DirtyValue<StringEnumValue<InterestCalculationBasisType>>? _interestCalculationBasisType;
@@ -197,6 +226,7 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _lastPaymentReceivedDate;
         private DirtyValue<DateTime?>? _latestConversionEffectiveDate;
         private DirtyValue<decimal?>? _lenderPaidMIInterestRateAdjustmentPercent;
+        private DirtyValue<DateTime?>? _lenderPoolTargetFundingDate;
         private DirtyValue<DateTime?>? _lendersDeliveryDate;
         private DirtyValue<decimal?>? _loanAcquisitionScheduledUPBAmount;
         private DirtyValue<int?>? _loanAmortizationMaximumTermMonthsCount;
@@ -214,7 +244,10 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<ManufacturedHomeWidthType>>? _manufacturedHomeWidthType;
         private DirtyValue<bool?>? _mBSWeightedMarginIndicator;
         private DirtyValue<StringEnumValue<TrueOrFalse>>? _mERSOriginalMortgageeOfRecordIndicator;
+        private DirtyValue<StringEnumValue<MersRegistrationStatusType>>? _mersRegistrationStatusType;
         private DirtyValue<StringEnumValue<MICompanyNameType>>? _mICompanyNameType;
+        private DirtyValue<decimal?>? _miInterestRateAdjustmentPercent;
+        private DirtyValue<StringEnumValue<MiPremiumPlanType>>? _miPremiumPlanType;
         private DirtyValue<StringEnumValue<MIPremiumSourceType>>? _mIPremiumSourceType;
         private DirtyValue<DateTime?>? _monetaryEventAppliedDate;
         private DirtyValue<decimal?>? _monetaryEventGrossPrincipalAmount;
@@ -229,7 +262,13 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _numberOfUnitsSold;
         private DirtyValue<string?>? _otherDownPaymentFundsType;
         private DirtyValue<decimal?>? _otherFundsCollectedAtClosingAmount;
+        private DirtyValue<decimal?>? _otherFundsCollectedAtClosingAmount2;
+        private DirtyValue<decimal?>? _otherFundsCollectedAtClosingAmount3;
+        private DirtyValue<decimal?>? _otherFundsCollectedAtClosingAmount4;
         private DirtyValue<StringEnumValue<OtherFundsCollectedAtClosingType>>? _otherFundsCollectedAtClosingType;
+        private DirtyValue<StringEnumValue<OtherFundsCollectedAtClosingType2>>? _otherFundsCollectedAtClosingType2;
+        private DirtyValue<StringEnumValue<OtherFundsCollectedAtClosingType3>>? _otherFundsCollectedAtClosingType3;
+        private DirtyValue<StringEnumValue<OtherFundsCollectedAtClosingType4>>? _otherFundsCollectedAtClosingType4;
         private DirtyValue<string?>? _payeeID;
         private DirtyValue<int?>? _paymentBillingStatementLeadDaysCount;
         private DirtyValue<decimal?>? _perChangeMaximumDecreaseRatePercent;
@@ -271,6 +310,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _poolServicerID;
         private DirtyValue<StringEnumValue<PoolStructureType>>? _poolStructureType;
         private DirtyValue<string?>? _poolSuffixIdentifier;
+        private DirtyValue<DateTime?>? _preModLoanMaturityDate;
+        private DirtyValue<int?>? _preModLoanMaturityPeriodCount;
+        private DirtyValue<decimal?>? _preModNoteAmount;
+        private DirtyValue<DateTime?>? _preModNoteDate;
+        private DirtyValue<decimal?>? _preModNoteRatePercent;
+        private DirtyValue<DateTime?>? _preModScheduledFirstPaymentDate;
         private DirtyValue<DateTime?>? _priceLockDatetime;
         private DirtyValue<StringEnumValue<PrimaryMIAbsenceReasonType>>? _primaryMIAbsenceReasonType;
         private DirtyValue<StringEnumValue<PrimaryMIAbsenceReasonTypeOtherDescription>>? _primaryMIAbsenceReasonTypeOtherDescription;
@@ -294,7 +339,9 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _relatedLoanStateDateAtClosing;
         private DirtyValue<decimal?>? _relatedLoanUnpaidPrincipalBalanceAmount;
         private DirtyValue<bool?>? _relocationLoanIndicator;
+        private DirtyValue<bool?>? _rentScheduleIndicator;
         private DirtyValue<StringEnumValue<PartyType>>? _rEOMarketingPartyType;
+        private DirtyValue<bool?>? _reperformingLoanIndicator;
         private DirtyValue<bool?>? _secondLienIsDeliveredIndicator;
         private DirtyValue<decimal?>? _securityOriginalSubscriptionAmount;
         private DirtyValue<DateTime?>? _securityTradeBookEntryDate;
@@ -302,6 +349,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _sellerLoanIdentifier;
         private DirtyValue<string?>? _servicerID;
         private DirtyValue<string?>? _servicerLoanIdentifier;
+        private DirtyValue<DateTime?>? _servicingTransferEffectiveDate;
+        private DirtyValue<DateTime?>? _settlementDate;
         private DirtyValue<bool?>? _sharedEquityIndicator;
         private DirtyValue<bool?>? _siteBuiltIndicator;
         private DirtyValue<bool?>? _specialFloodHazardAreaIndicator;
@@ -309,8 +358,10 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _subsequentPerChangeMaximumIncreaseRatePercent;
         private DirtyValue<DateTime?>? _subsequentPerChangeRateAdjustmentEffectiveDate;
         private DirtyValue<int?>? _subsequentPerChangeRateAdjustmentFrequencyMonthsCount;
+        private DirtyValue<string?>? _subservicer;
         private DirtyValue<bool?>? _temporaryBuydownIndicator;
         private DirtyValue<int?>? _totalMortgagedPropertiesCount;
+        private DirtyValue<bool?>? _uad2025Indicator;
         private DirtyValue<decimal?>? _unit1SubjectPropertyGrossRentalIncome;
         private DirtyValue<int?>? _unit1TotalBedrooms;
         private DirtyValue<decimal?>? _unit2SubjectPropertyGrossRentalIncome;
@@ -579,6 +630,11 @@ namespace EncompassRest.Loans
         public StringEnumValue<ConstructionMethodType> ConstructionMethodType { get => _constructionMethodType; set => SetField(ref _constructionMethodType, value); }
 
         /// <summary>
+        /// ULDD Construction Method Type Other [ULDD.X218]
+        /// </summary>
+        public StringEnumValue<ConstructionMethodTypeOther> ConstructionMethodTypeOther { get => _constructionMethodTypeOther; set => SetField(ref _constructionMethodTypeOther, value); }
+
+        /// <summary>
         /// Construction Method Type [ULDD.GNM.CnstrctnMthdTypOthrDscr]
         /// </summary>
         public string? ConstructionMethodTypeOtherDescription { get => _constructionMethodTypeOtherDescription; set => SetField(ref _constructionMethodTypeOtherDescription, value); }
@@ -654,7 +710,57 @@ namespace EncompassRest.Loans
         public StringEnumValue<TrueOrFalse> DocumentSubmissionIndicator { get => _documentSubmissionIndicator; set => SetField(ref _documentSubmissionIndicator, value); }
 
         /// <summary>
-        /// Down Payment Funds Type [ULDD.GNM.DwnPymntFndsType]
+        /// Down Payment 1 Amount [ULDD.GNM.DownPayment1Amount]
+        /// </summary>
+        public decimal? DownPayment1Amount { get => _downPayment1Amount; set => SetField(ref _downPayment1Amount, value); }
+
+        /// <summary>
+        /// Down Payment 2 Amount [ULDD.GNM.DownPayment2Amount]
+        /// </summary>
+        public decimal? DownPayment2Amount { get => _downPayment2Amount; set => SetField(ref _downPayment2Amount, value); }
+
+        /// <summary>
+        /// Down Payment 2 Funds Type [ULDD.GNM.DownPayment2FundsType]
+        /// </summary>
+        public StringEnumValue<DownPayment2FundsType> DownPayment2FundsType { get => _downPayment2FundsType; set => SetField(ref _downPayment2FundsType, value); }
+
+        /// <summary>
+        /// Down Payment 2 Funds Type Other Description [ULDD.GNM.DownPayment2FundsTypeOtherDesc]
+        /// </summary>
+        public string? DownPayment2FundsTypeOtherDesc { get => _downPayment2FundsTypeOtherDesc; set => SetField(ref _downPayment2FundsTypeOtherDesc, value); }
+
+        /// <summary>
+        /// Down Payment 3 Amount [ULDD.GNM.DownPayment3Amount]
+        /// </summary>
+        public decimal? DownPayment3Amount { get => _downPayment3Amount; set => SetField(ref _downPayment3Amount, value); }
+
+        /// <summary>
+        /// Down Payment 3 Funds Type [ULDD.GNM.DownPayment3FundsType]
+        /// </summary>
+        public StringEnumValue<DownPayment3FundsType> DownPayment3FundsType { get => _downPayment3FundsType; set => SetField(ref _downPayment3FundsType, value); }
+
+        /// <summary>
+        /// Down Payment 3 Funds Type Other Description [ULDD.GNM.DownPayment3FundsTypeOtherDesc]
+        /// </summary>
+        public string? DownPayment3FundsTypeOtherDesc { get => _downPayment3FundsTypeOtherDesc; set => SetField(ref _downPayment3FundsTypeOtherDesc, value); }
+
+        /// <summary>
+        /// Down Payment 4 Amount [ULDD.GNM.DownPayment4Amount]
+        /// </summary>
+        public decimal? DownPayment4Amount { get => _downPayment4Amount; set => SetField(ref _downPayment4Amount, value); }
+
+        /// <summary>
+        /// Down Payment 4 Funds Type [ULDD.GNM.DownPayment4FundsType]
+        /// </summary>
+        public StringEnumValue<DownPayment4FundsType> DownPayment4FundsType { get => _downPayment4FundsType; set => SetField(ref _downPayment4FundsType, value); }
+
+        /// <summary>
+        /// Down Payment 4 Funds Type Other Description [ULDD.GNM.DownPayment4FundsTypeOtherDesc]
+        /// </summary>
+        public string? DownPayment4FundsTypeOtherDesc { get => _downPayment4FundsTypeOtherDesc; set => SetField(ref _downPayment4FundsTypeOtherDesc, value); }
+
+        /// <summary>
+        /// Down Payment 1 Funds Type [ULDD.GNM.DwnPymntFndsType]
         /// </summary>
         public StringEnumValue<DownPaymentFundsType> DownPaymentFundsType { get => _downPaymentFundsType; set => SetField(ref _downPaymentFundsType, value); }
 
@@ -673,6 +779,11 @@ namespace EncompassRest.Loans
         /// ULDD - Down Payment SourceType Other Description [ULDD.X90]
         /// </summary>
         public StringEnumValue<SourceTypeDescription> DownPaymentSourceTypeOtherDescription { get => _downPaymentSourceTypeOtherDescription; set => SetField(ref _downPaymentSourceTypeOtherDescription, value); }
+
+        /// <summary>
+        /// ULDD Ginnie EIN Number [ULDD.GNM.EinNumber]
+        /// </summary>
+        public string? EinNumber { get => _einNumber; set => SetField(ref _einNumber, value); }
 
         /// <summary>
         /// ULDD - eNote Indicator [ULDD.X196]
@@ -725,14 +836,34 @@ namespace EncompassRest.Loans
         public string? FannieCoBorrowerMiddleName { get => _fannieCoBorrowerMiddleName; set => SetField(ref _fannieCoBorrowerMiddleName, value); }
 
         /// <summary>
+        /// ULDD FNM CPM Certification Identifier [ULDD.FNM.X1]
+        /// </summary>
+        public string? FannieCpmCertificationId { get => _fannieCpmCertificationId; set => SetField(ref _fannieCpmCertificationId, value); }
+
+        /// <summary>
+        /// ULDD FNM CPM Phase Identifier [ULDD.FNM.X2]
+        /// </summary>
+        public string? FannieCpmPhaseId { get => _fannieCpmPhaseId; set => SetField(ref _fannieCpmPhaseId, value); }
+
+        /// <summary>
         /// Credit Score Provider Name [ULDD.FNM.CreditScoreProviderName]
         /// </summary>
         public string? FannieCreditScoreProviderName { get => _fannieCreditScoreProviderName; set => SetField(ref _fannieCreditScoreProviderName, value); }
 
         /// <summary>
+        /// ULDD FNM Deeds Restriction Term Months Count [ULDD.FNM.X3]
+        /// </summary>
+        public int? FannieDeedsRestrictionTermsMonthsCount { get => _fannieDeedsRestrictionTermsMonthsCount; set => SetField(ref _fannieDeedsRestrictionTermsMonthsCount, value); }
+
+        /// <summary>
         /// ULDD Fannie Flood Special Feature Code [ULDD.FNM.FloodSpecialFeatureCode]
         /// </summary>
         public StringEnumValue<FannieFloodSpecialFeatureCode> FannieFloodSpecialFeatureCode { get => _fannieFloodSpecialFeatureCode; set => SetField(ref _fannieFloodSpecialFeatureCode, value); }
+
+        /// <summary>
+        /// ULDD FNM Government Bond Finance Indicator [ULDD.FNM.X6]
+        /// </summary>
+        public bool? FannieGovernmentBondFinanceIndicator { get => _fannieGovernmentBondFinanceIndicator; set => SetField(ref _fannieGovernmentBondFinanceIndicator, value); }
 
         /// <summary>
         /// ULDD Fannie Mae MORNETPlus HCLTV and HTLTV [ULDD.FNM.MORNET.X77]
@@ -760,6 +891,11 @@ namespace EncompassRest.Loans
         public decimal? FannieLenderPaidMIInterestRateAdjustmentPercent { get => _fannieLenderPaidMIInterestRateAdjustmentPercent; set => SetField(ref _fannieLenderPaidMIInterestRateAdjustmentPercent, value); }
 
         /// <summary>
+        /// ULDD FNM Lender Target Funding Date [ULDD.FNM.X4]
+        /// </summary>
+        public DateTime? FannieLenderTargetFundingDate { get => _fannieLenderTargetFundingDate; set => SetField(ref _fannieLenderTargetFundingDate, value); }
+
+        /// <summary>
         /// ULDD Fannie Mae Loan Program Identifier [ULDD.FNM.LoanProgramIdentifier]
         /// </summary>
         public StringEnumValue<FannieLoanProgramIdentifier> FannieLoanProgramIdentifier { get => _fannieLoanProgramIdentifier; set => SetField(ref _fannieLoanProgramIdentifier, value); }
@@ -778,6 +914,11 @@ namespace EncompassRest.Loans
         /// Fannie Insurance Mtg Ins Coverage Factor [ULDD.FNM.430]
         /// </summary>
         public int? FannieMICoveragePercent { get => _fannieMICoveragePercent; set => SetField(ref _fannieMICoveragePercent, value); }
+
+        /// <summary>
+        /// ULDD Fannie - MI Interest Rate Adjustment Percent [ULDD.FNM.X7]
+        /// </summary>
+        public decimal? FannieMiInterestRateAdjustmentPercent { get => _fannieMiInterestRateAdjustmentPercent; set => SetField(ref _fannieMiInterestRateAdjustmentPercent, value); }
 
         /// <summary>
         /// ULDD Fannie - Pool Ownership [ULDD.FNM.X70]
@@ -841,6 +982,11 @@ namespace EncompassRest.Loans
         public string? FannieTrustName { get => _fannieTrustName; set => SetField(ref _fannieTrustName, value); }
 
         /// <summary>
+        /// ULDD FNM Wire Instruction Reference Identifier [ULDD.FNM.X5]
+        /// </summary>
+        public string? FannieWireInstructionReferenceId { get => _fannieWireInstructionReferenceId; set => SetField(ref _fannieWireInstructionReferenceId, value); }
+
+        /// <summary>
         /// Trans Details Loan Type [ULDD.FNM.X1172]
         /// </summary>
         public StringEnumValue<FannnieMortgageType> FannnieMortgageType { get => _fannnieMortgageType; set => SetField(ref _fannnieMortgageType, value); }
@@ -886,9 +1032,24 @@ namespace EncompassRest.Loans
         public StringEnumValue<FeddieBorrowerAlienStatus> FreddieCoBorrowerAlienStatus { get => _freddieCoBorrowerAlienStatus; set => SetField(ref _freddieCoBorrowerAlienStatus, value); }
 
         /// <summary>
+        /// ULDD FRE CPA Project Assessment Request Identifier [ULDD.FRE.X1]
+        /// </summary>
+        public string? FreddieCpaProjectAssesmentRequestId { get => _freddieCpaProjectAssesmentRequestId; set => SetField(ref _freddieCpaProjectAssesmentRequestId, value); }
+
+        /// <summary>
+        /// ULDD FRE CPA Project Waiver Request Identifier [ULDD.FRE.X2]
+        /// </summary>
+        public string? FreddieCpaProjectWaiverRequestId { get => _freddieCpaProjectWaiverRequestId; set => SetField(ref _freddieCpaProjectWaiverRequestId, value); }
+
+        /// <summary>
         /// Credit Score Provider Name [ULDD.FRE.CreditScoreProviderName]
         /// </summary>
         public string? FreddieCreditScoreProviderName { get => _freddieCreditScoreProviderName; set => SetField(ref _freddieCreditScoreProviderName, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - The 7-digit unique identifier assigned to the party role. [ULDD.FRE.DocumentCustodianId]
+        /// </summary>
+        public string? FreddieDocumentCustodianId { get => _freddieDocumentCustodianId; set => SetField(ref _freddieDocumentCustodianId, value); }
 
         /// <summary>
         /// ULDD Freddie Down Payment Type [ULDD.FRE.DownPaymentType]
@@ -976,6 +1137,12 @@ namespace EncompassRest.Loans
         public string? FreddieHousingFinanceAgencyId { get => _freddieHousingFinanceAgencyId; set => SetField(ref _freddieHousingFinanceAgencyId, value); }
 
         /// <summary>
+        /// ULDD Freddie Mac HTLTV [ULDD.FRD.CASASRN.X219]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? FreddieHtltv { get => _freddieHtltv; set => SetField(ref _freddieHtltv, value); }
+
+        /// <summary>
         /// ULDD - Investor Collateral Program ID [ULDD.X95]
         /// </summary>
         public StringEnumValue<FreddieInvestorCollateralProgramIdentifier> FreddieInvestorCollateralProgramIdentifier { get => _freddieInvestorCollateralProgramIdentifier; set => SetField(ref _freddieInvestorCollateralProgramIdentifier, value); }
@@ -1029,6 +1196,12 @@ namespace EncompassRest.Loans
         /// Freddie Loan Type Other [ULDD.X153]
         /// </summary>
         public StringEnumValue<FreddieLoanTypePublicAndIndianHousingIndicator> FreddieLoanTypePublicAndIndianHousingIndicator { get => _freddieLoanTypePublicAndIndianHousingIndicator; set => SetField(ref _freddieLoanTypePublicAndIndianHousingIndicator, value); }
+
+        /// <summary>
+        /// ULDD Freddie Mac LTV [ULDD.FRD.CASASRN.X217]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? FreddieLtv { get => _freddieLtv; set => SetField(ref _freddieLtv, value); }
 
         /// <summary>
         /// Freddie MI Company Name Type Other [ULDD.X135]
@@ -1092,6 +1265,17 @@ namespace EncompassRest.Loans
         public StringEnumValue<FreddieSectionOfAct> FreddieSectionOfAct { get => _freddieSectionOfAct; set => SetField(ref _freddieSectionOfAct, value); }
 
         /// <summary>
+        /// ULDD - Freddie Mac - The 6-digit unique identifier assigned to the party role. [ULDD.FRE.ServicerId]
+        /// </summary>
+        public string? FreddieServicerId { get => _freddieServicerId; set => SetField(ref _freddieServicerId, value); }
+
+        /// <summary>
+        /// ULDD Freddie Mac TLTV [ULDD.FRD.CASASRN.X218]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? FreddieTltv { get => _freddieTltv; set => SetField(ref _freddieTltv, value); }
+
+        /// <summary>
         /// Freddie Underwriting Type Other [ULDD.X149]
         /// </summary>
         public StringEnumValue<FreddieUnderwritingTypeOther> FreddieUnderwritingTypeOther { get => _freddieUnderwritingTypeOther; set => SetField(ref _freddieUnderwritingTypeOther, value); }
@@ -1105,6 +1289,18 @@ namespace EncompassRest.Loans
         /// ULDD Ginnie Government Annual Premium Amount [ULDD.GNM.GovAnnlPrmAmt]
         /// </summary>
         public decimal? GinnieGovernmentAnnualPremiumAmount { get => _ginnieGovernmentAnnualPremiumAmount; set => SetField(ref _ginnieGovernmentAnnualPremiumAmount, value); }
+
+        /// <summary>
+        /// Ginnie Mae CLTV [ULDD.GNM.GinnieMaeCltv]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? GinnieMaeCltv { get => _ginnieMaeCltv; set => SetField(ref _ginnieMaeCltv, value); }
+
+        /// <summary>
+        /// Ginnie Mae LTV [ULDD.GNM.GinnieMaeLtv]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? GinnieMaeLtv { get => _ginnieMaeLtv; set => SetField(ref _ginnieMaeLtv, value); }
 
         /// <summary>
         /// Trans Details Loan Type [ULDD.GNM.X1172]
@@ -1186,6 +1382,11 @@ namespace EncompassRest.Loans
         /// ULDD - Initial Fixed Period [ULDD.X6]
         /// </summary>
         public int? InitialFixedPeriodEffectiveMonthsCount { get => _initialFixedPeriodEffectiveMonthsCount; set => SetField(ref _initialFixedPeriodEffectiveMonthsCount, value); }
+
+        /// <summary>
+        /// ULDD Ginnie Initial Pay Date [ULDD.GNM.InitialPayDate]
+        /// </summary>
+        public DateTime? InitialPayDate { get => _initialPayDate; set => SetField(ref _initialPayDate, value); }
 
         /// <summary>
         /// ULDD - Interest Accrual Type [ULDD.X12]
@@ -1280,6 +1481,11 @@ namespace EncompassRest.Loans
         public decimal? LenderPaidMIInterestRateAdjustmentPercent { get => _lenderPaidMIInterestRateAdjustmentPercent; set => SetField(ref _lenderPaidMIInterestRateAdjustmentPercent, value); }
 
         /// <summary>
+        /// ULDD - Lender Pool Target Funding Date [ULDD.X228]
+        /// </summary>
+        public DateTime? LenderPoolTargetFundingDate { get => _lenderPoolTargetFundingDate; set => SetField(ref _lenderPoolTargetFundingDate, value); }
+
+        /// <summary>
         /// Lender's Delivery Date [ULDD.X133]
         /// </summary>
         public DateTime? LendersDeliveryDate { get => _lendersDeliveryDate; set => SetField(ref _lendersDeliveryDate, value); }
@@ -1365,9 +1571,25 @@ namespace EncompassRest.Loans
         public StringEnumValue<TrueOrFalse> MERSOriginalMortgageeOfRecordIndicator { get => _mERSOriginalMortgageeOfRecordIndicator; set => SetField(ref _mERSOriginalMortgageeOfRecordIndicator, value); }
 
         /// <summary>
+        /// ULDD MERS Registration Status Type [ULDD.X215]
+        /// </summary>
+        public StringEnumValue<MersRegistrationStatusType> MersRegistrationStatusType { get => _mersRegistrationStatusType; set => SetField(ref _mersRegistrationStatusType, value); }
+
+        /// <summary>
         /// MI Company Name Type [ULDD.X134]
         /// </summary>
         public StringEnumValue<MICompanyNameType> MICompanyNameType { get => _mICompanyNameType; set => SetField(ref _mICompanyNameType, value); }
+
+        /// <summary>
+        /// ULDD MI Interest Rate Adjustment Percent [ULDD.X217]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? MiInterestRateAdjustmentPercent { get => _miInterestRateAdjustmentPercent; set => SetField(ref _miInterestRateAdjustmentPercent, value); }
+
+        /// <summary>
+        /// ULDD MI Premium Plan Type [ULDD.X216]
+        /// </summary>
+        public StringEnumValue<MiPremiumPlanType> MiPremiumPlanType { get => _miPremiumPlanType; set => SetField(ref _miPremiumPlanType, value); }
 
         /// <summary>
         /// ULDD - Mortgage Insurance Premium Source Type [ULDD.X49]
@@ -1430,7 +1652,7 @@ namespace EncompassRest.Loans
         public int? NumberOfUnitsSold { get => _numberOfUnitsSold; set => SetField(ref _numberOfUnitsSold, value); }
 
         /// <summary>
-        /// Other Down Payment Funds Type [ULDD.GNM.OtherDwnPymntFndsType]
+        /// Down Payment 1 Funds Type Other Description [ULDD.GNM.OtherDwnPymntFndsType]
         /// </summary>
         public string? OtherDownPaymentFundsType { get => _otherDownPaymentFundsType; set => SetField(ref _otherDownPaymentFundsType, value); }
 
@@ -1440,9 +1662,39 @@ namespace EncompassRest.Loans
         public decimal? OtherFundsCollectedAtClosingAmount { get => _otherFundsCollectedAtClosingAmount; set => SetField(ref _otherFundsCollectedAtClosingAmount, value); }
 
         /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing 2 [ULDD.X222]
+        /// </summary>
+        public decimal? OtherFundsCollectedAtClosingAmount2 { get => _otherFundsCollectedAtClosingAmount2; set => SetField(ref _otherFundsCollectedAtClosingAmount2, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing 3 [ULDD.X224]
+        /// </summary>
+        public decimal? OtherFundsCollectedAtClosingAmount3 { get => _otherFundsCollectedAtClosingAmount3; set => SetField(ref _otherFundsCollectedAtClosingAmount3, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing 4 [ULDD.X226]
+        /// </summary>
+        public decimal? OtherFundsCollectedAtClosingAmount4 { get => _otherFundsCollectedAtClosingAmount4; set => SetField(ref _otherFundsCollectedAtClosingAmount4, value); }
+
+        /// <summary>
         /// ULDD - Freddie Mac - Other Funds collected at Closing for [ULDD.X111]
         /// </summary>
         public StringEnumValue<OtherFundsCollectedAtClosingType> OtherFundsCollectedAtClosingType { get => _otherFundsCollectedAtClosingType; set => SetField(ref _otherFundsCollectedAtClosingType, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing for 2 [ULDD.X223]
+        /// </summary>
+        public StringEnumValue<OtherFundsCollectedAtClosingType2> OtherFundsCollectedAtClosingType2 { get => _otherFundsCollectedAtClosingType2; set => SetField(ref _otherFundsCollectedAtClosingType2, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing for 3 [ULDD.X225]
+        /// </summary>
+        public StringEnumValue<OtherFundsCollectedAtClosingType3> OtherFundsCollectedAtClosingType3 { get => _otherFundsCollectedAtClosingType3; set => SetField(ref _otherFundsCollectedAtClosingType3, value); }
+
+        /// <summary>
+        /// ULDD - Freddie Mac - Other Funds Collected at Closing for 4 [ULDD.X227]
+        /// </summary>
+        public StringEnumValue<OtherFundsCollectedAtClosingType4> OtherFundsCollectedAtClosingType4 { get => _otherFundsCollectedAtClosingType4; set => SetField(ref _otherFundsCollectedAtClosingType4, value); }
 
         /// <summary>
         /// ULDD - Fannie Mae - Payee ID [ULDD.X117]
@@ -1659,6 +1911,37 @@ namespace EncompassRest.Loans
         public string? PoolSuffixIdentifier { get => _poolSuffixIdentifier; set => SetField(ref _poolSuffixIdentifier, value); }
 
         /// <summary>
+        /// ULDD - Pre-Modification Loan Maturity Date [ULDD.X201]
+        /// </summary>
+        public DateTime? PreModLoanMaturityDate { get => _preModLoanMaturityDate; set => SetField(ref _preModLoanMaturityDate, value); }
+
+        /// <summary>
+        /// ULDD - Pre-Modification Loan Maturity Period Count [ULDD.X202]
+        /// </summary>
+        public int? PreModLoanMaturityPeriodCount { get => _preModLoanMaturityPeriodCount; set => SetField(ref _preModLoanMaturityPeriodCount, value); }
+
+        /// <summary>
+        /// ULDD - Pre-Modification Note Amount [ULDD.X204]
+        /// </summary>
+        public decimal? PreModNoteAmount { get => _preModNoteAmount; set => SetField(ref _preModNoteAmount, value); }
+
+        /// <summary>
+        /// ULDD - Pre-Modification Note Date [ULDD.X205]
+        /// </summary>
+        public DateTime? PreModNoteDate { get => _preModNoteDate; set => SetField(ref _preModNoteDate, value); }
+
+        /// <summary>
+        /// ULDD - Pre-Modification Note Rate Percent [ULDD.X206]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? PreModNoteRatePercent { get => _preModNoteRatePercent; set => SetField(ref _preModNoteRatePercent, value); }
+
+        /// <summary>
+        /// ULDD - Pre-Modification Scheduled First Payment Date [ULDD.X203]
+        /// </summary>
+        public DateTime? PreModScheduledFirstPaymentDate { get => _preModScheduledFirstPaymentDate; set => SetField(ref _preModScheduledFirstPaymentDate, value); }
+
+        /// <summary>
         /// ULDD - Price Lock Date Time [ULDD.X17]
         /// </summary>
         public DateTime? PriceLockDatetime { get => _priceLockDatetime; set => SetField(ref _priceLockDatetime, value); }
@@ -1774,9 +2057,19 @@ namespace EncompassRest.Loans
         public bool? RelocationLoanIndicator { get => _relocationLoanIndicator; set => SetField(ref _relocationLoanIndicator, value); }
 
         /// <summary>
+        /// ULDD - Rent Schedule [ULDD.X219]
+        /// </summary>
+        public bool? RentScheduleIndicator { get => _rentScheduleIndicator; set => SetField(ref _rentScheduleIndicator, value); }
+
+        /// <summary>
         /// ULDD - REO Marketing Party [ULDD.X48]
         /// </summary>
         public StringEnumValue<PartyType> REOMarketingPartyType { get => _rEOMarketingPartyType; set => SetField(ref _rEOMarketingPartyType, value); }
+
+        /// <summary>
+        /// ULDD - Reperforming Loan Indicator [ULDD.X199]
+        /// </summary>
+        public bool? ReperformingLoanIndicator { get => _reperformingLoanIndicator; set => SetField(ref _reperformingLoanIndicator, value); }
 
         /// <summary>
         /// Second lien is being delivered with this loan [ULDD.X125]
@@ -1812,6 +2105,16 @@ namespace EncompassRest.Loans
         /// ULDD - Servicer Loan ID [ULDD.X94]
         /// </summary>
         public string? ServicerLoanIdentifier { get => _servicerLoanIdentifier; set => SetField(ref _servicerLoanIdentifier, value); }
+
+        /// <summary>
+        /// ULDD - Servicing Transfer Effective Date [ULDD.X200]
+        /// </summary>
+        public DateTime? ServicingTransferEffectiveDate { get => _servicingTransferEffectiveDate; set => SetField(ref _servicingTransferEffectiveDate, value); }
+
+        /// <summary>
+        /// ULDD Ginnie Settlement Date [ULDD.GNM.SettlementDate]
+        /// </summary>
+        public DateTime? SettlementDate { get => _settlementDate; set => SetField(ref _settlementDate, value); }
 
         /// <summary>
         /// ULDD - Shared Equity [ULDD.X9]
@@ -1851,6 +2154,11 @@ namespace EncompassRest.Loans
         public int? SubsequentPerChangeRateAdjustmentFrequencyMonthsCount { get => _subsequentPerChangeRateAdjustmentFrequencyMonthsCount; set => SetField(ref _subsequentPerChangeRateAdjustmentFrequencyMonthsCount, value); }
 
         /// <summary>
+        /// ULDD Ginnie Subservicer [ULDD.GNM.Subservicer]
+        /// </summary>
+        public string? Subservicer { get => _subservicer; set => SetField(ref _subservicer, value); }
+
+        /// <summary>
         /// ULDD - Temporary Buydown [ULDD.X181]
         /// </summary>
         public bool? TemporaryBuydownIndicator { get => _temporaryBuydownIndicator; set => SetField(ref _temporaryBuydownIndicator, value); }
@@ -1859,6 +2167,11 @@ namespace EncompassRest.Loans
         /// Total Mortgaged Properties Count [ULDD.TotalMortgagedPropertiesCount]
         /// </summary>
         public int? TotalMortgagedPropertiesCount { get => _totalMortgagedPropertiesCount; set => SetField(ref _totalMortgagedPropertiesCount, value); }
+
+        /// <summary>
+        /// ULDD - UAD2025 [ULDD.X220]
+        /// </summary>
+        public bool? Uad2025Indicator { get => _uad2025Indicator; set => SetField(ref _uad2025Indicator, value); }
 
         /// <summary>
         /// ULDD - First Unit Subject Property Gross Rent [ULDD.X171]
