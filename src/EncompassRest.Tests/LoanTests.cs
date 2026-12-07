@@ -1586,7 +1586,7 @@ namespace EncompassRest.Tests
             field = loan.Fields["HMDA.X45"];
             options = field.Descriptor.Options;
             attribute = typeof(Hmda).GetTypeInfo().GetProperty(nameof(Hmda.AUS2)).GetCustomAttribute<LoanFieldPropertyAttribute>();
-            Assert.AreEqual(3, attribute.MissingOptions.Count);
+            Assert.AreEqual(2, attribute.MissingOptions.Count);
             Assert.AreEqual(members.Count - attribute.MissingOptions.Count, options.Count);
             foreach (var member in members)
             {

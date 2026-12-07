@@ -176,8 +176,14 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _lEReasonIsOther;
         private DirtyValue<bool?>? _lEReasonIsRevisionsRequestedByConsumer;
         private DirtyValue<string?>? _lEReasonOther;
+        private DirtyValue<string?>? _line1115LenderObligatedIndicator2015;
+        private DirtyValue<string?>? _line1116LenderObligatedIndicator2015;
+        private DirtyValue<string?>? _line1209LenderObligatedIndicator2015;
+        private DirtyValue<string?>? _line1210LenderObligatedIndicator2015;
         private DirtyValue<string?>? _line802LOCompAdditionalAmount1;
         private DirtyValue<string?>? _line802LOCompAdditionalAmount2;
+        private DirtyValue<string?>? _line834LenderObligatedIndicator2015;
+        private DirtyValue<string?>? _line835LenderObligatedIndicator2015;
         private DirtyValue<string?>? _line907InsuranceIndicator2015;
         private DirtyValue<string?>? _line907PropertyIndicator2015;
         private DirtyValue<string?>? _line907TaxesIndicator2015;
@@ -1108,6 +1114,26 @@ namespace EncompassRest.Loans
         public string? LEReasonOther { get => _lEReasonOther; set => SetField(ref _lEReasonOther, value); }
 
         /// <summary>
+        /// DisclosureTracking2015Log Line1115LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line1115LenderObligatedIndicator2015 { get => _line1115LenderObligatedIndicator2015; set => SetField(ref _line1115LenderObligatedIndicator2015, value); }
+
+        /// <summary>
+        /// DisclosureTracking2015Log Line1116LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line1116LenderObligatedIndicator2015 { get => _line1116LenderObligatedIndicator2015; set => SetField(ref _line1116LenderObligatedIndicator2015, value); }
+
+        /// <summary>
+        /// DisclosureTracking2015Log Line1209LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line1209LenderObligatedIndicator2015 { get => _line1209LenderObligatedIndicator2015; set => SetField(ref _line1209LenderObligatedIndicator2015, value); }
+
+        /// <summary>
+        /// DisclosureTracking2015Log Line1210LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line1210LenderObligatedIndicator2015 { get => _line1210LenderObligatedIndicator2015; set => SetField(ref _line1210LenderObligatedIndicator2015, value); }
+
+        /// <summary>
         /// DisclosureTracking2015Log Line802LOCompAdditionalAmount1
         /// </summary>
         public string? Line802LOCompAdditionalAmount1 { get => _line802LOCompAdditionalAmount1; set => SetField(ref _line802LOCompAdditionalAmount1, value); }
@@ -1116,6 +1142,16 @@ namespace EncompassRest.Loans
         /// DisclosureTracking2015Log Line802LOCompAdditionalAmount2
         /// </summary>
         public string? Line802LOCompAdditionalAmount2 { get => _line802LOCompAdditionalAmount2; set => SetField(ref _line802LOCompAdditionalAmount2, value); }
+
+        /// <summary>
+        /// DisclosureTracking2015Log Line834LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line834LenderObligatedIndicator2015 { get => _line834LenderObligatedIndicator2015; set => SetField(ref _line834LenderObligatedIndicator2015, value); }
+
+        /// <summary>
+        /// DisclosureTracking2015Log Line835LenderObligatedIndicator2015
+        /// </summary>
+        public string? Line835LenderObligatedIndicator2015 { get => _line835LenderObligatedIndicator2015; set => SetField(ref _line835LenderObligatedIndicator2015, value); }
 
         /// <summary>
         /// DisclosureTracking2015Log Line907InsuranceIndicator2015

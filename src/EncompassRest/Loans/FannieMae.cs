@@ -1,4 +1,6 @@
+using System;
 using EncompassRest.Loans.Enums;
+using EncompassRest.Schema;
 
 namespace EncompassRest.Loans
 {
@@ -15,16 +17,20 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<Community2ndRepaymentStructure>>? _community2ndRepaymentStructure;
         private DirtyValue<bool?>? _communityLending;
         private DirtyValue<string?>? _correspondentAssignmentID;
+        private DirtyValue<DateTime?>? _duCasefileCreationDateTime;
         private DirtyValue<string?>? _duVersion;
         private DirtyValue<string?>? _eCStatus1003;
         private DirtyValue<string?>? _fannieMaeOwnedMessage;
         private DirtyValue<decimal?>? _hcltv;
         private DirtyValue<string?>? _id;
+        private DirtyValue<bool?>? _incomeRepAndWarrantyAvailable;
+        private DirtyValue<string?>? _incomeRepAndWarrantyComments;
         private DirtyValue<decimal?>? _interestedPartyContribution;
         private DirtyValue<decimal?>? _ltv;
         private DirtyValue<string?>? _mornetPlusCaseFileId;
         private DirtyValue<string?>? _pIWMessage;
         private DirtyValue<string?>? _propertyInspectionWaiverMessage;
+        private DirtyValue<decimal?>? _sharedEquityAmount;
         private DirtyValue<bool?>? _startUpMortgage;
         private DirtyValue<string?>? _uCDCollectionStatus;
         private DirtyValue<string?>? _uCDPStatus;
@@ -74,6 +80,12 @@ namespace EncompassRest.Loans
         public string? CorrespondentAssignmentID { get => _correspondentAssignmentID; set => SetField(ref _correspondentAssignmentID, value); }
 
         /// <summary>
+        /// Desktop Underwriter (DU) Casefile Creation DateTime [MORNET.X172]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
+        public DateTime? DuCasefileCreationDateTime { get => _duCasefileCreationDateTime; set => SetField(ref _duCasefileCreationDateTime, value); }
+
+        /// <summary>
         /// Fannie Mae MORNETPlus Version Number [MORNET.X74]
         /// </summary>
         public string? DuVersion { get => _duVersion; set => SetField(ref _duVersion, value); }
@@ -99,6 +111,16 @@ namespace EncompassRest.Loans
         public string? Id { get => _id; set => SetField(ref _id, value); }
 
         /// <summary>
+        /// FNMA Income Rep and Warrant Loan Level [MORNET.X161]
+        /// </summary>
+        public bool? IncomeRepAndWarrantyAvailable { get => _incomeRepAndWarrantyAvailable; set => SetField(ref _incomeRepAndWarrantyAvailable, value); }
+
+        /// <summary>
+        /// FNMA Income Rep and Warrant Comments [MORNET.X162]
+        /// </summary>
+        public string? IncomeRepAndWarrantyComments { get => _incomeRepAndWarrantyComments; set => SetField(ref _incomeRepAndWarrantyComments, value); }
+
+        /// <summary>
         /// Interested Party Contribution [MORNET.X78]
         /// </summary>
         public decimal? InterestedPartyContribution { get => _interestedPartyContribution; set => SetField(ref _interestedPartyContribution, value); }
@@ -122,6 +144,11 @@ namespace EncompassRest.Loans
         /// Fannie Mae Property Inspection Waiver Message [MORNET.X91]
         /// </summary>
         public string? PropertyInspectionWaiverMessage { get => _propertyInspectionWaiverMessage; set => SetField(ref _propertyInspectionWaiverMessage, value); }
+
+        /// <summary>
+        /// FNMA Shared Equity Amount [MORNET.X171]
+        /// </summary>
+        public decimal? SharedEquityAmount { get => _sharedEquityAmount; set => SetField(ref _sharedEquityAmount, value); }
 
         /// <summary>
         /// Fannie Mae Start-Up Mtg [MORNET.X11]

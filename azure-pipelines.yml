@@ -1,49 +1,24 @@
-# .NET Desktop
-# Build and run tests for .NET Desktop or Windows classic desktop solutions.
-# Add steps that publish symbols, save build artifacts, and more:
-# https://docs.microsoft.com/azure/devops/pipelines/apps/windows/dot-net
-
 trigger:
 - master
 
 pool:
-  vmImage: 'windows-2019'
+  vmImage: ubuntu-latest
 
 variables:
-  solution: '**/*.sln'
-  buildPlatform: 'Any CPU'
-  buildConfiguration: 'CI'
+  buildConfiguration: Release
 
 steps:
 - task: UseDotNet@2
-  displayName: 'Use .NET Core sdk'
+  displayName: Use .NET 8 SDK
   inputs:
     packageType: sdk
-    version: 3.0.100
-    installationPath: $(Agent.ToolsDirectory)/dotnet
+    version: 8.0.x
 
-- task: NuGetToolInstaller@0
+- task: UseDotNet@2
+  displayName: Use .NET 10 SDK
   inputs:
-    versionSpec: '4.x'
+    packageType: sdk
+    version: 10.0.x
 
-- task: NuGetCommand@2
-  inputs:
-    restoreSolution: '$(solution)'
-
-- task: VSBuild@1
-  inputs:
-    solution: '$(solution)'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-
-- task: VisualStudioTestPlatformInstaller@1
-  inputs:
-    packageFeedSelector: 'nugetOrg'
-    versionSelector: 'latestStable'
-
-- task: VSTest@2
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
-    testFilterCriteria: 'TestCategory != SkipWhenLiveUnitTesting'
-    vsTestVersion: '16.0'
+- script: dotnet test src/EncompassRest.sln --configuration $(buildConfiguration) --filter "TestCategory!=SkipWhenLiveUnitTesting"
+  displayName: Build and test

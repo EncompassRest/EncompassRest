@@ -31,6 +31,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _mortgageePostalCode;
         private DirtyValue<StringEnumValue<State>>? _mortgageeState;
         private DirtyValue<string?>? _otherMonthlyExpenseDescription;
+        private DirtyValue<decimal?>? _otherSubtotal;
         private DirtyValue<DateTime?>? _reportDate;
         private DirtyValue<string?>? _requirementsNumber;
         private DirtyValue<string?>? _subdivisionDescription;
@@ -156,6 +157,11 @@ namespace EncompassRest.Loans
         /// HUD Expenses Oth Mo Expense Descr [1071]
         /// </summary>
         public string? OtherMonthlyExpenseDescription { get => _otherMonthlyExpenseDescription; set => SetField(ref _otherMonthlyExpenseDescription, value); }
+
+        /// <summary>
+        /// HUD Expenses Other Subtotal [5063]
+        /// </summary>
+        public decimal? OtherSubtotal { get => _otherSubtotal; set => SetField(ref _otherSubtotal, value); }
 
         /// <summary>
         /// HUD Report Date [1078]

@@ -153,6 +153,8 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _ownMoreThanFourDwellings;
         private DirtyValue<bool?>? _ownOrSoldOtherRealEstate;
         private DirtyValue<decimal?>? _paidAmount;
+        private DirtyValue<DateTime?>? _piwAcceptedDate;
+        private DirtyValue<bool?>? _piwAcceptedIndicator;
         private DirtyValue<int?>? _premiumMonths;
         private DirtyValue<decimal?>? _prepaidExpenses;
         private DirtyValue<DateTime?>? _previousPurchaseDate;
@@ -342,6 +344,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Informed Consumer Choice Conventional Interest Rate [FICC.X17]
         /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? ConventionalInterestRate { get => _conventionalInterestRate; set => SetField(ref _conventionalInterestRate, value); }
 
         /// <summary>
@@ -589,6 +592,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Informed Consumer Choice FHA Interest Rate [FICC.X6]
         /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? FHAInterestRate { get => _fHAInterestRate; set => SetField(ref _fHAInterestRate, value); }
 
         /// <summary>
@@ -913,6 +917,16 @@ namespace EncompassRest.Loans
         /// FHA MCAW Paid Amt [201]
         /// </summary>
         public decimal? PaidAmount { get => _paidAmount; set => SetField(ref _paidAmount, value); }
+
+        /// <summary>
+        /// PIW Accepted Date [4955]
+        /// </summary>
+        public DateTime? PiwAcceptedDate { get => _piwAcceptedDate; set => SetField(ref _piwAcceptedDate, value); }
+
+        /// <summary>
+        /// Property Inspection Waiver Accepted [4954]
+        /// </summary>
+        public bool? PiwAcceptedIndicator { get => _piwAcceptedIndicator; set => SetField(ref _piwAcceptedIndicator, value); }
 
         /// <summary>
         /// HUD Premium # Mos [409]

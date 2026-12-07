@@ -20,6 +20,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _contractSalesPrice;
         private DirtyValue<StringEnumValue<AcceptOrReject>>? _creditCharacteristicsType;
         private DirtyValue<decimal?>? _equityToExSpouse;
+        private DirtyValue<int?>? _fhaCountyLoanLimitYear;
         private DirtyValue<decimal?>? _fhaMaxLoanAmount;
         private DirtyValue<string?>? _fhaUnderwriterChumsId;
         private DirtyValue<StringEnumValue<GiftFundsSource>>? _giftFundsSource;
@@ -121,6 +122,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
         public decimal? EquityToExSpouse { get => _equityToExSpouse; set => SetField(ref _equityToExSpouse, value); }
+
+        /// <summary>
+        /// FHA Loan Limit Year [MCAWPUR.X30]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public int? FhaCountyLoanLimitYear { get => _fhaCountyLoanLimitYear; set => SetField(ref _fhaCountyLoanLimitYear, value); }
 
         /// <summary>
         /// FHA MCAW Max County Loan Amount [MCAWPUR.X27]

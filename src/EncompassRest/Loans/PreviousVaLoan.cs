@@ -12,7 +12,9 @@ namespace EncompassRest.Loans
     {
         private DirtyValue<DateTime?>? _dateOfLoan;
         private DirtyValue<DateTime?>? _dateSold;
+        private DirtyValue<StringEnumValue<EntitlementRestoration>>? _entitlementRestoration;
         private DirtyValue<string?>? _id;
+        private DirtyValue<string?>? _loanNumber;
         private DirtyValue<StringEnumValue<PreviousVaLoanLoanType>>? _loanType;
         private DirtyValue<int?>? _previousVaLoanIndex;
         private DirtyValue<string?>? _propertyAddress;
@@ -34,9 +36,19 @@ namespace EncompassRest.Loans
         public DateTime? DateSold { get => _dateSold; set => SetField(ref _dateSold, value); }
 
         /// <summary>
+        /// PreviousVaLoan EntitlementRestoration
+        /// </summary>
+        public StringEnumValue<EntitlementRestoration> EntitlementRestoration { get => _entitlementRestoration; set => SetField(ref _entitlementRestoration, value); }
+
+        /// <summary>
         /// PreviousVaLoan Id
         /// </summary>
         public string? Id { get => _id; set => SetField(ref _id, value); }
+
+        /// <summary>
+        /// PreviousVaLoan LoanNumber
+        /// </summary>
+        public string? LoanNumber { get => _loanNumber; set => SetField(ref _loanNumber, value); }
 
         /// <summary>
         /// PreviousVaLoan LoanType

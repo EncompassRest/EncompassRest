@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace EncompassRest.Loans.Enums
 {
     /// <summary>
@@ -14,8 +16,9 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         CHOICERenoEXpress = 1,
         /// <summary>
-        /// CHOICERenovationMortgageWithRecourse
+        /// CHOICERenovationMortgageWithRecourse (Retired)
         /// </summary>
+        [Description("CHOICERenovationMortgageWithRecourse (Retired)")]
         CHOICERenovationMortgageWithRecourse = 2,
         /// <summary>
         /// CHOICERenoEXpressDTSArea

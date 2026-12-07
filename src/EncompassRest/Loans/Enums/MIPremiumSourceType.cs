@@ -12,6 +12,10 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// Lender
         /// </summary>
-        Lender = 1
+        Lender = 1,
+        /// <summary>
+        /// Other
+        /// </summary>
+        Other = 2
     }
 }

@@ -8,9 +8,11 @@ namespace EncompassRest.Loans
     /// </summary>
     public sealed partial class Miscellaneous : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<string?>? _abilityToRepayLoanType;
         private DirtyValue<string?>? _address;
         private DirtyValue<string?>? _allRoles;
         private DirtyValue<string?>? _allUserInfo;
+        private DirtyValue<decimal?>? _averagePercentageRate;
         private DirtyValue<string?>? _borrowerDescription1;
         private DirtyValue<string?>? _borrowerDescription2;
         private DirtyValue<string?>? _borrowerDescription3;
@@ -41,10 +43,13 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _fannieEcDuLatestSubmissionNumber;
         private DirtyValue<string?>? _fannieEcDuUnderwritingRecommendationCode;
         private DirtyValue<DateTime?>? _fannieEcUcdpLastSubmissionDateTime;
+        private DirtyValue<decimal?>? _federalTotalLoanAmount;
+        private DirtyValue<decimal?>? _financeChargeAmount;
         private DirtyValue<string?>? _floodInsuranceExcluded;
         private DirtyValue<string?>? _formListFile;
         private DirtyValue<bool?>? _freddieLPAAutoOrderIndicator;
         private DirtyValue<bool?>? _freddieLQAAutoOrderIndicator;
+        private DirtyValue<string?>? _higherPricedCoveredTrans;
         private DirtyValue<decimal?>? _housingExpenseIntRate1;
         private DirtyValue<decimal?>? _housingExpenseIntRate2;
         private DirtyValue<decimal?>? _housingExpenseLoanAmt1;
@@ -64,6 +69,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _loanFileSequenceNumber;
         private DirtyValue<string?>? _loanProgramFile;
         private DirtyValue<string?>? _loanTemplateFile;
+        private DirtyValue<string?>? _loanTermAndFeatures;
         private DirtyValue<string?>? _maventATRQMResult;
         private DirtyValue<bool?>? _maventAutoOrderIndicator;
         private DirtyValue<string?>? _maventCraxResult;
@@ -82,6 +88,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _maventStateResult;
         private DirtyValue<string?>? _maventTilaRorResult;
         private DirtyValue<string?>? _maventTilaToleranceResult;
+        private DirtyValue<string?>? _meetsToleranceIndicator;
         private DirtyValue<decimal?>? _mIPremiums;
         private DirtyValue<string?>? _miscDataFile;
         private DirtyValue<int?>? _monthsToExclude;
@@ -92,6 +99,16 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _otherPresentHousingExpense;
         private DirtyValue<decimal?>? _outstandingMtgPrincipal;
         private DirtyValue<DateTime?>? _outstandingMtgPrincipalDate;
+        private DirtyValue<string?>? _parsedCity;
+        private DirtyValue<string?>? _parsedDesignator;
+        private DirtyValue<string?>? _parsedDirectional;
+        private DirtyValue<string?>? _parsedHouseNumber;
+        private DirtyValue<string?>? _parsedHouseNumber2;
+        private DirtyValue<string?>? _parsedLeadingDirectional;
+        private DirtyValue<string?>? _parsedMatchCode;
+        private DirtyValue<StringEnumValue<State>>? _parsedState;
+        private DirtyValue<string?>? _parsedStreetName;
+        private DirtyValue<string?>? _parsedZip;
         private DirtyValue<bool?>? _participateHomePoints;
         private DirtyValue<string?>? _partnerEmail;
         private DirtyValue<string?>? _partnerFeeQuoteID;
@@ -99,6 +116,11 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _partnerPhone;
         private DirtyValue<decimal?>? _pointsPaid;
         private DirtyValue<bool?>? _printStateLicenseOn1003;
+        private DirtyValue<string?>? _qmPointsAndFeesLimit;
+        private DirtyValue<decimal?>? _qmPointsAndFeesTotal;
+        private DirtyValue<string?>? _qmPriceBasedLimit;
+        private DirtyValue<string?>? _qualifiedMortgageEligible;
+        private DirtyValue<string?>? _qualifiedMortgageLoanType;
         private DirtyValue<DateTime?>? _rateRegistrationExpirationDate;
         private DirtyValue<string?>? _rateRegistrationInvestorName;
         private DirtyValue<bool?>? _rateRegistrationLoanIsRegistered;
@@ -107,9 +129,11 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _rateRegistrationRegisteredUserId;
         private DirtyValue<DateTime?>? _rateRegistrationRegistrationDate;
         private DirtyValue<decimal?>? _refundOrOverpaidInterest;
+        private DirtyValue<string?>? _reviewId;
         private DirtyValue<string?>? _savedLogVersion;
         private DirtyValue<string?>? _schoolTaxExcluded;
         private DirtyValue<StringEnumValue<State>>? _state;
+        private DirtyValue<decimal?>? _stateTotalLoanAmount;
         private DirtyValue<string?>? _statusUrl;
         private DirtyValue<DateTime?>? _submitDate;
         private DirtyValue<string?>? _subTaxYear;
@@ -121,10 +145,18 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _totalBox4;
         private DirtyValue<decimal?>? _totalYearlyMi;
         private DirtyValue<bool?>? _tPOConnectStatusUpdated;
+        private DirtyValue<string?>? _underwritingFactors;
         private DirtyValue<string?>? _useGfeTax;
         private DirtyValue<bool?>? _useOldBuydownUIandLogic;
         private DirtyValue<string?>? _useRegZMi;
+        private DirtyValue<string?>? _webLeftNavTemplateId;
         private DirtyValue<string?>? _zip;
+
+        /// <summary>
+        /// Mavent Compliance Review Ability-to-Repay Loan Type [COMPLIANCEREVIEW.X24]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? AbilityToRepayLoanType { get => _abilityToRepayLoanType; set => SetField(ref _abilityToRepayLoanType, value); }
 
         /// <summary>
         /// Borr Info Address [4097]
@@ -140,6 +172,12 @@ namespace EncompassRest.Loans
         /// All Users Informaton [EDS.X7]
         /// </summary>
         public string? AllUserInfo { get => _allUserInfo; set => SetField(ref _allUserInfo, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Average Percentage Rate [COMPLIANCEREVIEW.X19]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
+        public decimal? AveragePercentageRate { get => _averagePercentageRate; set => SetField(ref _averagePercentageRate, value); }
 
         /// <summary>
         /// Borr Info Other Descr 1 [1193]
@@ -302,6 +340,18 @@ namespace EncompassRest.Loans
         public DateTime? FannieEcUcdpLastSubmissionDateTime { get => _fannieEcUcdpLastSubmissionDateTime; set => SetField(ref _fannieEcUcdpLastSubmissionDateTime, value); }
 
         /// <summary>
+        /// Mavent Compliance Review Federal Total Loan Amount [COMPLIANCEREVIEW.X21]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? FederalTotalLoanAmount { get => _federalTotalLoanAmount; set => SetField(ref _federalTotalLoanAmount, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Finance Charge Amount [COMPLIANCEREVIEW.X20]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? FinanceChargeAmount { get => _financeChargeAmount; set => SetField(ref _financeChargeAmount, value); }
+
+        /// <summary>
         /// Expenses Calc Other Hous Exp Flood Ins Excl [1801]
         /// </summary>
         public string? FloodInsuranceExcluded { get => _floodInsuranceExcluded; set => SetField(ref _floodInsuranceExcluded, value); }
@@ -321,6 +371,12 @@ namespace EncompassRest.Loans
         /// Freddie LQA Report Auto Order Indicator [ORDERFREDDIEINDICATOR.X2]
         /// </summary>
         public bool? FreddieLQAAutoOrderIndicator { get => _freddieLQAAutoOrderIndicator; set => SetField(ref _freddieLQAAutoOrderIndicator, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Higher-Priced Covered Trans [COMPLIANCEREVIEW.X27]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? HigherPricedCoveredTrans { get => _higherPricedCoveredTrans; set => SetField(ref _higherPricedCoveredTrans, value); }
 
         /// <summary>
         /// Expenses Calc First Mtg Pymt Int Rate [INTRATE1]
@@ -428,6 +484,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
         public string? LoanTemplateFile { get => _loanTemplateFile; set => SetField(ref _loanTemplateFile, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Loan Term And Features [COMPLIANCEREVIEW.X28]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? LoanTermAndFeatures { get => _loanTermAndFeatures; set => SetField(ref _loanTermAndFeatures, value); }
 
         /// <summary>
         /// Mavent Compliance Review ATR/QM Result [COMPLIANCEREVIEW.X18]
@@ -538,6 +600,12 @@ namespace EncompassRest.Loans
         public string? MaventTilaToleranceResult { get => _maventTilaToleranceResult; set => SetField(ref _maventTilaToleranceResult, value); }
 
         /// <summary>
+        /// Mavent Compliance Review Meets Tolerance Indicator [COMPLIANCEREVIEW.X33]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? MeetsToleranceIndicator { get => _meetsToleranceIndicator; set => SetField(ref _meetsToleranceIndicator, value); }
+
+        /// <summary>
         /// Borr Info MI Premiums [3842]
         /// </summary>
         public decimal? MIPremiums { get => _mIPremiums; set => SetField(ref _mIPremiums, value); }
@@ -590,6 +658,66 @@ namespace EncompassRest.Loans
         public DateTime? OutstandingMtgPrincipalDate { get => _outstandingMtgPrincipalDate; set => SetField(ref _outstandingMtgPrincipalDate, value); }
 
         /// <summary>
+        /// Mavent Compliance Review Parsed City [COMPLIANCEREVIEW.X40]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedCity { get => _parsedCity; set => SetField(ref _parsedCity, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Designator [COMPLIANCEREVIEW.X38]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedDesignator { get => _parsedDesignator; set => SetField(ref _parsedDesignator, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Directional [COMPLIANCEREVIEW.X39]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedDirectional { get => _parsedDirectional; set => SetField(ref _parsedDirectional, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed House Number [COMPLIANCEREVIEW.X34]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedHouseNumber { get => _parsedHouseNumber; set => SetField(ref _parsedHouseNumber, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed House Number 2 [COMPLIANCEREVIEW.X35]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedHouseNumber2 { get => _parsedHouseNumber2; set => SetField(ref _parsedHouseNumber2, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Leading Directional [COMPLIANCEREVIEW.X36]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedLeadingDirectional { get => _parsedLeadingDirectional; set => SetField(ref _parsedLeadingDirectional, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Match Code [COMPLIANCEREVIEW.X44]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedMatchCode { get => _parsedMatchCode; set => SetField(ref _parsedMatchCode, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed State [COMPLIANCEREVIEW.X41]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public StringEnumValue<State> ParsedState { get => _parsedState; set => SetField(ref _parsedState, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Street Name [COMPLIANCEREVIEW.X37]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ParsedStreetName { get => _parsedStreetName; set => SetField(ref _parsedStreetName, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Parsed Zip [COMPLIANCEREVIEW.X42]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.ZIPCODE, ReadOnly = true)]
+        public string? ParsedZip { get => _parsedZip; set => SetField(ref _parsedZip, value); }
+
+        /// <summary>
         /// Home Points Program Loan will Participate [2859]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true, OptionsJson = "{\"Y\":\"Loan Will Participate in the HomePoints Program\"}")]
@@ -627,6 +755,36 @@ namespace EncompassRest.Loans
         /// Liability - Print State License Number on 1003 [EDS.X5]
         /// </summary>
         public bool? PrintStateLicenseOn1003 { get => _printStateLicenseOn1003; set => SetField(ref _printStateLicenseOn1003, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review QM Points and Fees Limit [COMPLIANCEREVIEW.X29]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? QmPointsAndFeesLimit { get => _qmPointsAndFeesLimit; set => SetField(ref _qmPointsAndFeesLimit, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review QM Points and Fees Total [COMPLIANCEREVIEW.X23]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? QmPointsAndFeesTotal { get => _qmPointsAndFeesTotal; set => SetField(ref _qmPointsAndFeesTotal, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review QM Price-Based Limit [COMPLIANCEREVIEW.X31]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? QmPriceBasedLimit { get => _qmPriceBasedLimit; set => SetField(ref _qmPriceBasedLimit, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Qualified Mortgage Eligible [COMPLIANCEREVIEW.X26]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? QualifiedMortgageEligible { get => _qualifiedMortgageEligible; set => SetField(ref _qualifiedMortgageEligible, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review Qualified Mortgage Loan Type [COMPLIANCEREVIEW.X25]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? QualifiedMortgageLoanType { get => _qualifiedMortgageLoanType; set => SetField(ref _qualifiedMortgageLoanType, value); }
 
         /// <summary>
         /// Rate Registration Expiration Date [2824]
@@ -675,6 +833,12 @@ namespace EncompassRest.Loans
         public decimal? RefundOrOverpaidInterest { get => _refundOrOverpaidInterest; set => SetField(ref _refundOrOverpaidInterest, value); }
 
         /// <summary>
+        /// Mavent Compliance Review Review ID [COMPLIANCEREVIEW.X32]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ReviewId { get => _reviewId; set => SetField(ref _reviewId, value); }
+
+        /// <summary>
         /// Encompass Version When Disclosure Tracking Log is Added to Loan [COMPLIANCEVERSION.X1]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
@@ -689,6 +853,12 @@ namespace EncompassRest.Loans
         /// Borr Info State [4099]
         /// </summary>
         public StringEnumValue<State> State { get => _state; set => SetField(ref _state, value); }
+
+        /// <summary>
+        /// Mavent Compliance Review State Total Loan Amount [COMPLIANCEREVIEW.X22]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? StateTotalLoanAmount { get => _stateTotalLoanAmount; set => SetField(ref _stateTotalLoanAmount, value); }
 
         /// <summary>
         /// Trans Details Processing Network Status URL [EPN.X4]
@@ -749,6 +919,12 @@ namespace EncompassRest.Loans
         public bool? TPOConnectStatusUpdated { get => _tPOConnectStatusUpdated; set => SetField(ref _tPOConnectStatusUpdated, value); }
 
         /// <summary>
+        /// Mavent Compliance Review Underwriting Factors [COMPLIANCEREVIEW.X30]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? UnderwritingFactors { get => _underwritingFactors; set => SetField(ref _underwritingFactors, value); }
+
+        /// <summary>
         /// Real Estate Tax Overide w/GFE Tax [USEGFETAX]
         /// </summary>
         public string? UseGfeTax { get => _useGfeTax; set => SetField(ref _useGfeTax, value); }
@@ -763,6 +939,12 @@ namespace EncompassRest.Loans
         /// Expenses Calc Mtg Ins Override w/ REGZ MI [USEREGZMI]
         /// </summary>
         public string? UseRegZMi { get => _useRegZMi; set => SetField(ref _useRegZMi, value); }
+
+        /// <summary>
+        /// Web Left Nav Template ID [5064]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? WebLeftNavTemplateId { get => _webLeftNavTemplateId; set => SetField(ref _webLeftNavTemplateId, value); }
 
         /// <summary>
         /// Borr Info Zip [4100]

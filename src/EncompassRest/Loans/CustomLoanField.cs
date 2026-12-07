@@ -1,9 +1,12 @@
 ﻿using System;
+using EncompassRest.Schema;
 
 namespace EncompassRest.Loans
 {
     internal sealed class CustomLoanField : LoanField
     {
+        private bool IsStringField => Descriptor is NonStandardFieldDescriptor && Descriptor.Format == LoanFieldFormat.STRING;
+
         public override object? Value
         {
             get
@@ -11,11 +14,13 @@ namespace EncompassRest.Loans
                 var customField = Loan.CustomFields.GetById(FieldId);
                 if (customField != null)
                 {
-                    if (customField.DateValue.HasValue)
+                    // Encompass echoes dateValue/numericValue for string custom fields that look like dates or numbers.
+                    // Updates only accept stringValue, so a string field must keep using that value.
+                    if (!IsStringField && customField.DateValue.HasValue)
                     {
                         return customField.DateValue;
                     }
-                    if (customField.NumericValue.HasValue)
+                    if (!IsStringField && customField.NumericValue.HasValue)
                     {
                         return customField.NumericValue;
                     }
@@ -35,6 +40,19 @@ namespace EncompassRest.Loans
                 {
                     customField = new CustomField { FieldName = FieldId };
                     Loan.CustomFields.Add(customField);
+                }
+                if (IsStringField)
+                {
+                    customField.StringValue = value?.ToString();
+                    if (customField._dateValue != null)
+                    {
+                        customField._dateValue.Dirty = false;
+                    }
+                    if (customField._numericValue != null)
+                    {
+                        customField._numericValue.Dirty = false;
+                    }
+                    return;
                 }
                 if (customField.DateValue.HasValue || customField._dateValue?.Dirty == true)
                 {

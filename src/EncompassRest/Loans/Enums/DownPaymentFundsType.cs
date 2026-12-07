@@ -149,6 +149,16 @@ namespace EncompassRest.Loans.Enums
         /// Unsedured Borrowed Funds
         /// </summary>
         [EnumMember(Value = "Unsedured Borrowed Funds")]
-        UnseduredBorrowedFunds = 28
+        UnseduredBorrowedFunds = 28,
+        /// <summary>
+        /// Bridge Loan
+        /// </summary>
+        [EnumMember(Value = "Bridge Loan")]
+        BridgeLoan = 29,
+        /// <summary>
+        /// Unsecured Borrowed Funds
+        /// </summary>
+        [EnumMember(Value = "Unsecured Borrowed Funds")]
+        UnsecuredBorrowedFunds = 30
     }
 }

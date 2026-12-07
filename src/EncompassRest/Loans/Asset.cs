@@ -19,6 +19,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _cashOrMarketValueAmount;
         private DirtyValue<EntityReference?>? _contact;
         private DirtyValue<string?>? _country;
+        private DirtyValue<string?>? _depositoryAccountGuid;
         private DirtyValue<string?>? _depositoryAccountName;
         private DirtyValue<DateTime?>? _depositoryRequestDate;
         private DirtyValue<string?>? _description;
@@ -35,15 +36,18 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _holderPhone;
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _includeInAusExport;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<bool?>? _isEmpty;
         private DirtyValue<bool?>? _isVod;
         private DirtyValue<decimal?>? _lifeInsuranceFaceValueAmount;
         private DirtyValue<string?>? _nameInAccount;
         private DirtyValue<bool?>? _noLinkToDocTrackIndicator;
         private DirtyValue<StringEnumValue<Owner>>? _owner;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
+        private DirtyValue<string?>? _sourceOfAssetData;
         private DirtyValue<string?>? _title;
         private DirtyValue<string?>? _titleFax;
         private DirtyValue<string?>? _titlePhone;
@@ -96,6 +100,12 @@ namespace EncompassRest.Loans
         /// Depository Country [DDNN40]
         /// </summary>
         public string? Country { get => _country; set => SetField(ref _country, value); }
+
+        /// <summary>
+        /// Asset DepositoryAccountGuid
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? DepositoryAccountGuid { get => _depositoryAccountGuid; set => SetField(ref _depositoryAccountGuid, value); }
 
         /// <summary>
         /// Asset DepositoryAccountName
@@ -182,6 +192,11 @@ namespace EncompassRest.Loans
         public bool? IncludeInAusExport { get => _includeInAusExport; set => SetField(ref _includeInAusExport, value); }
 
         /// <summary>
+        /// Asset Import Source (Internal) [DDNN43]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
+
+        /// <summary>
         /// Asset IsEmpty
         /// </summary>
         public bool? IsEmpty { get => _isEmpty; set => SetField(ref _isEmpty, value); }
@@ -213,6 +228,12 @@ namespace EncompassRest.Loans
         public StringEnumValue<Owner> Owner { get => _owner; set => SetField(ref _owner, value); }
 
         /// <summary>
+        /// Populated Contact Indicator [DDNN42]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
+
+        /// <summary>
         /// Depository Print - See Attached Authorization [DDNN36]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Print \\\"See attached borrower's authorization\\\" on signature line.\"}")]
@@ -229,6 +250,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Print user's name as title\"}")]
         public bool? PrintUserNameIndicator { get => _printUserNameIndicator; set => SetField(ref _printUserNameIndicator, value); }
+
+        /// <summary>
+        /// Source of Asset Data [DDNN41]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SourceOfAssetData { get => _sourceOfAssetData; set => SetField(ref _sourceOfAssetData, value); }
 
         /// <summary>
         /// Depository From Title [DDNN37]

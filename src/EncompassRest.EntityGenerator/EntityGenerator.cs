@@ -3,20 +3,22 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using Elli.Api.Loans.Model;
 using EncompassRest.Loans;
 using EncompassRest.Loans.Enums;
 using EncompassRest.Schema;
-using EncompassRest.Tests;
+using EncompassRest.Utilities;
 using EnumsNET;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace EncompassRest
 {
+    /// <summary>
+    /// Generates the loan entity models, their enums and the embedded field descriptor files from Encompass schema metadata.
+    /// The metadata comes from a saved <see cref="SchemaSnapshot"/>, which can be refreshed from Encompass Developer Connect with <c>--refresh-snapshot</c>.
+    /// </summary>
     public static class EntityGenerator
     {
         static EntityGenerator()
@@ -221,6 +223,46 @@ namespace EncompassRest
             { "Valuation.StatedPropertyType", nameof(PropertyType) }
         };
 
+        private static readonly Dictionary<string, string> s_explicitPropertyJsonConverters = new Dictionary<string, string>
+        {
+            { "ElliUCDDetail.cdFields", nameof(JsonValueOrStringConverter) },
+            { "ElliUCDDetail.leFields", nameof(JsonValueOrStringConverter) }
+        };
+
+        private static readonly Dictionary<string, string> s_explicitPropertyDescriptions = new Dictionary<string, string>
+        {
+            { "ElliUCDDetail.cdFields", "ElliUCDDetail cdFields. Encompass may return either a string or an object." },
+            { "ElliUCDDetail.leFields", "ElliUCDDetail leFields. Encompass may return either a string or an object." }
+        };
+
+        private const string RetainedPropertyObsoleteMessage = "Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.";
+
+        // Properties Encompass dropped from the loan schema. They're still generated so existing callers keep compiling, and marked obsolete.
+        private static readonly Dictionary<string, Dictionary<string, PropertySchema>> s_retainedPropertySchemas = new Dictionary<string, Dictionary<string, PropertySchema>>
+        {
+            { "RateLock", new Dictionary<string, PropertySchema>
+                {
+                    { "BuySideStartingAdjPrice", new PropertySchema { Type = PropertySchemaType.Decimal } },
+                    { "CompSideDaystoExtend", new PropertySchema { Type = PropertySchemaType.Int } },
+                    { "CompSideExtendedLockExpires", new PropertySchema { Type = PropertySchemaType.DateTime } },
+                    { "CompSideInvestorStatus", new PropertySchema { Type = PropertySchemaType.String } },
+                    { "CompSideInvestorStatusDate", new PropertySchema { Type = PropertySchemaType.DateTime } },
+                    { "CompSideInvestorTradeNumber", new PropertySchema { Type = PropertySchemaType.String } },
+                    { "CompSideLockExtendPriceAdjustment", new PropertySchema { Type = PropertySchemaType.Decimal } },
+                    { "CompSideMasterContractNumber", new PropertySchema { Type = PropertySchemaType.String } },
+                    { "CompSideOriginalLockExpires", new PropertySchema { Type = PropertySchemaType.DateTime } },
+                    { "CompSideRequestedBy", new PropertySchema { Type = PropertySchemaType.String } },
+                    { "CompSideTradeGuid", new PropertySchema { Type = PropertySchemaType.String } },
+                    { "CompSideTradeNumber", new PropertySchema { Type = PropertySchemaType.String } }
+                }
+            }
+        };
+
+        private static readonly HashSet<string> s_obsoleteRetainedProperties = new HashSet<string>(s_retainedPropertySchemas.SelectMany(p => p.Value.Keys.Select(k => $"{p.Key}.{k}")));
+
+        // Enums with hand-written members, such as obsolete aliases, that the generator must not overwrite.
+        private static readonly HashSet<string> s_handMaintainedEnums = new HashSet<string> { nameof(LoanAssociateType) };
+
         private static readonly HashSet<string> s_stringDictionaryProperties = new HashSet<string> { "Loan.VirtualFields", "DocumentOrderLog.DocumentFields", "ElliUCDDetail.CDFields", "ElliUCDDetail.LEFields" };
 
         private static readonly HashSet<string> s_propertiesToNotGenerate = new HashSet<string> { "Contact.Contact", "Loan.CurrentApplication", "Borrower.Application", "Uldd.ENoteIndicator", "GoodFaithFeeVarianceCureLog.GffVAlertTriggerFieldLog", "VaLoanData.VaEemIncludedinBaseLoanAmountIndicator", "VaLoanData.VaEnergyEfficientImprovementsFinancedAmount", "VaLoanData.VaFinancedClosingCostsToExcludeAmount", "VaLoanData.VaRateReducedSolelybyDiscountPointsIndicator", "VaLoanData.VaStatutoryClosingCosts", "VaLoanData.VaStatutoryMonthlyPayment", "VaLoanData.VaStatutoryMonthlyReduction", "VaLoanData.VaStatutoryRecoupmentMonths" };
@@ -284,289 +326,399 @@ namespace EncompassRest
 
         private static readonly Dictionary<string, List<string>> s_mergeEntities = new Dictionary<string, List<string>> {  { "AlertChangeCircumstance", new List<string> { "AlertChangeCircumstanceContract" } }, { "OtherIncomeSource", new List<string> { "OtherIncomeSourceContract" } } };
 
-        private static readonly string s_encompassSDKFolder = Path.Combine(Directory.EnumerateDirectories("C:\\SmartClientCache\\Apps\\UAC\\Ellie Mae\\").First(), "Encompass360");
-
-        public static Task Main()
+        /// <summary>
+        /// Runs the generator. See <see cref="GeneratorOptions.Usage"/> for the arguments.
+        /// </summary>
+        /// <param name="args">The command line arguments.</param>
+        /// <returns>The process exit code.</returns>
+        public static async Task<int> Main(string[] args)
         {
-            AppDomain.CurrentDomain.AssemblyResolve += CurrentDomain_AssemblyResolve;
-
-            return RunAsync();
-        }
-
-        private static Assembly CurrentDomain_AssemblyResolve(object sender, ResolveEventArgs args) => Assembly.LoadFrom(Path.Combine(s_encompassSDKFolder, $"{args.Name.Substring(0, args.Name.IndexOf(","))}.dll"));
-
-        public static async Task RunAsync()
-        {
+            GeneratorOptions options;
             try
             {
-                Dictionary<string, EntitySchema> entityTypes;
-                using (var client = await TestBaseClass.GetTestClientAsync().ConfigureAwait(false))
+                var parsedOptions = GeneratorOptions.Parse(args);
+                if (parsedOptions == null)
                 {
-                    entityTypes = (await client.Schema.GetLoanSchemaAsync(true).ConfigureAwait(false)).EntityTypes;
+                    Console.WriteLine(GeneratorOptions.Usage);
+                    return 0;
                 }
+                options = parsedOptions;
+            }
+            catch (ArgumentException ex)
+            {
+                Console.Error.WriteLine(ex.Message);
+                return 2;
+            }
 
-                foreach (var ignoredEntity in s_ignoredEntities)
+            try
+            {
+                await RunAsync(options).ConfigureAwait(false);
+                return 0;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine(ex);
+                return 1;
+            }
+        }
+
+        internal static async Task RunAsync(GeneratorOptions options)
+        {
+            SchemaSnapshot snapshot;
+            if (options.RefreshSnapshot)
+            {
+                snapshot = await LiveSchemaSnapshotReader.ReadAsync(Console.Out).ConfigureAwait(false);
+                snapshot.Save(options.SnapshotPath);
+                Console.WriteLine($"Saved schema snapshot {snapshot.SchemaVersion} to {options.SnapshotPath}");
+                if (options.SnapshotOnly)
                 {
-                    entityTypes.Remove(ignoredEntity);
+                    return;
                 }
-
-                //foreach (var pair in s_mergeEntities)
-                //{
-                //    var properties = entityTypes[pair.Key].Properties;
-                //    foreach (var entityToMerge in pair.Value)
-                //    {
-                //        var entityTypeToMerge = entityTypes[entityToMerge];
-                //        foreach (var p in entityTypeToMerge.Properties)
-                //        {
-                //            var name = p.Key;
-                //            if (!properties.ContainsKey(name))
-                //            {
-                //                properties.Add(name, p.Value);
-                //                Console.WriteLine($"Merged {entityToMerge}.{name} into {pair.Key}");
-                //            }
-                //        }
-                //        entityTypes.Remove(entityToMerge);
-                //    }
-                //}
-
-                foreach (var pair in s_explicitSchemas)
+            }
+            else
+            {
+                snapshot = SchemaSnapshot.Load(options.SnapshotPath);
+                if (options.SnapshotOnly)
                 {
-                    var entityName = pair.Key;
-                    if (entityTypes.ContainsKey(entityName))
+                    snapshot.Save(options.SnapshotPath);
+                    Console.WriteLine($"Rewrote schema snapshot {snapshot.SchemaVersion} to {options.SnapshotPath}");
+                    return;
+                }
+                Console.WriteLine($"Using schema snapshot {snapshot.SchemaVersion} from {options.SnapshotPath}");
+            }
+
+            Generate(snapshot, options.OutputPath);
+        }
+
+        private static void Generate(SchemaSnapshot snapshot, string outputPath)
+        {
+            var entityTypes = JsonHelper.FromJson<LoanSchema>(snapshot.LoanSchemaJson).EntityTypes;
+            var standardFieldDefinitions = new Dictionary<string, StandardFieldDefinition>(StringComparer.OrdinalIgnoreCase);
+            foreach (var standardFieldDefinition in snapshot.StandardFields)
+            {
+                if (!standardFieldDefinitions.ContainsKey(standardFieldDefinition.Id))
+                {
+                    standardFieldDefinitions.Add(standardFieldDefinition.Id, standardFieldDefinition);
+                }
+            }
+
+            foreach (var ignoredEntity in s_ignoredEntities)
+            {
+                entityTypes.Remove(ignoredEntity);
+            }
+
+            //foreach (var pair in s_mergeEntities)
+            //{
+            //    var properties = entityTypes[pair.Key].Properties;
+            //    foreach (var entityToMerge in pair.Value)
+            //    {
+            //        var entityTypeToMerge = entityTypes[entityToMerge];
+            //        foreach (var p in entityTypeToMerge.Properties)
+            //        {
+            //            var name = p.Key;
+            //            if (!properties.ContainsKey(name))
+            //            {
+            //                properties.Add(name, p.Value);
+            //                Console.WriteLine($"Merged {entityToMerge}.{name} into {pair.Key}");
+            //            }
+            //        }
+            //        entityTypes.Remove(entityToMerge);
+            //    }
+            //}
+
+            foreach (var pair in s_explicitSchemas)
+            {
+                var entityName = pair.Key;
+                if (entityTypes.ContainsKey(entityName))
+                {
+                    Console.WriteLine($"Can now retrieve schema for {entityName}");
+                    entityTypes[entityName] = pair.Value;
+                }
+                else
+                {
+                    entityTypes.Add(entityName, pair.Value);
+                }
+            }
+
+            foreach (var pair in s_explicitPropertySchemas)
+            {
+                var entityName = pair.Key;
+                var properties = entityTypes[entityName].Properties;
+                foreach (var p in pair.Value)
+                {
+                    var propertyName = p.Key;
+                    if (properties.ContainsKey(propertyName))
                     {
-                        Console.WriteLine($"Can now retrieve schema for {entityName}");
-                        entityTypes[entityName] = pair.Value;
+                        Console.WriteLine($"Can now retrieve schema property {entityName}.{propertyName}");
+                        properties[propertyName] = p.Value;
                     }
                     else
                     {
-                        entityTypes.Add(entityName, pair.Value);
+                        properties.Add(propertyName, p.Value);
                     }
                 }
+            }
 
-                foreach (var pair in s_explicitPropertySchemas)
+            foreach (var pair in s_retainedPropertySchemas)
+            {
+                var properties = entityTypes[pair.Key].Properties;
+                foreach (var p in pair.Value)
                 {
-                    var entityName = pair.Key;
-                    var properties = entityTypes[entityName].Properties;
-                    foreach (var p in pair.Value)
+                    if (properties.ContainsKey(p.Key))
                     {
-                        var propertyName = p.Key;
-                        if (properties.ContainsKey(propertyName))
+                        Console.WriteLine($"Encompass returns {pair.Key}.{p.Key} again; remove it from the retained properties");
+                    }
+                    else
+                    {
+                        properties.Add(p.Key, p.Value);
+                    }
+                }
+            }
+
+            foreach (var pair in entityTypes)
+            {
+                if (s_propertiesToRename.TryGetValue(pair.Key, out var propertiesToRename))
+                {
+                    var properties = pair.Value.Properties;
+                    foreach (var p in propertiesToRename)
+                    {
+                        var property = properties[p.Key];
+                        properties.Remove(p.Key);
+                        properties.Add(p.Value, property);
+                    }
+                }
+            }
+
+            var destinationPath = Path.Combine(outputPath, "Loans");
+            var @namespace = "EncompassRest.Loans";
+            Directory.CreateDirectory(destinationPath);
+
+            var loanEntitySchema = entityTypes["Loan"];
+            var fields = new Dictionary<string, LoanFieldDescriptors.StandardFieldInfo>(StringComparer.OrdinalIgnoreCase);
+            var fieldPatterns = new Dictionary<string, LoanFieldDescriptors.StandardFieldInfo>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "CX.{0}", new LoanFieldDescriptors.StandardFieldInfo("CX.{0}", "Loan.CustomFields[(FieldName == 'CX.{0}')].StringValue") },
+                { "CUST{0:00}FV", new LoanFieldDescriptors.StandardFieldInfo("CUST{0:00}FV", "Loan.CustomFields[(FieldName == 'CUST{0:00}FV')].StringValue") }
+            };
+
+            // Enum names are compared case-insensitively so names that differ only by casing, e.g. GSEPropertyType and GsePropertyType, map to one enum and one file.
+            var otherEnums = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+
+            LoanFieldDescriptors.PopulateFieldMappings("Loan", "Loan", null/*typeof(LoanContract)*/, loanEntitySchema, null, entityTypes, fields, fieldPatterns, extendedFieldInfo: false, (string entityName, Type ellieType, EntitySchema entitySchema, HashSet<string> requiredProperties, bool serializeWholeList) => GenerateClassFileFromSchema(destinationPath, @namespace, entityName, entitySchema, otherEnums, requiredProperties, serializeWholeList), fieldId => standardFieldDefinitions.TryGetValue(fieldId, out var definition) ? definition.Description : null, Console.Out);
+
+            // V3 Get Field Schema lists multi-instance fields once rather than per instance, so add the instance number the desktop SDK's descriptions carried.
+            foreach (var fieldPattern in fieldPatterns.Values)
+            {
+                if (!string.IsNullOrEmpty(fieldPattern.Description) && !fieldPattern.Description.Contains("{0}"))
+                {
+                    fieldPattern.Description = $"{fieldPattern.Description} #{{0}}";
+                }
+            }
+
+            entityTypes.Remove("Loan");
+
+            foreach (var pair in entityTypes)
+            {
+                var entityName = pair.Key;
+                if (!s_ignoredEntities.Contains(entityName))
+                {
+                    Console.WriteLine($"{entityName} is not connected to the Loan schema");
+                    GenerateClassFileFromSchema(destinationPath, @namespace, entityName, pair.Value, otherEnums, null, false);
+                }
+            }
+
+            var orderedFields = fields.Values.OrderBy(p => p.ModelPath.Substring(0, p.ModelPath.LastIndexOfAny(new[] { '.', '[' }))).ThenBy(p => p.ModelPath).ToList();
+
+            var orderedFieldPatterns = fieldPatterns.Values.OrderBy(p => p.ModelPath.Substring(0, p.ModelPath.LastIndexOf('.'))).ThenBy(p => p.ModelPath).ToList();
+
+            foreach (var field in orderedFields)
+            {
+                if (field.NonSerializedFormat == LoanFieldFormat.YN)
+                {
+                    if (standardFieldDefinitions.TryGetValue(field.FieldId, out var definition) && TryParseFormat(definition.Format, out var definitionFormat) && definitionFormat != LoanFieldFormat.YN && definition.Options?.Count > 0 && (definition.Options.Count != 2 || (definition.Options[0].Value != "Y" && definition.Options[0].Value != "N") || (definition.Options[1].Value != "Y" && definition.Options[1].Value != "N")))
+                    {
+                        field.Format = definitionFormat;
+                        field.Options = definition.Options.Select(o => new FieldOption(o.Value, o.Text)).ToList();
+                        if (field.Options.Count > 1 && field.Options[1].Value.StartsWith("Y", StringComparison.OrdinalIgnoreCase))
                         {
-                            Console.WriteLine($"Can now retrieve schema property {entityName}.{propertyName}");
-                            properties[propertyName] = p.Value;
+                            field.Options.Reverse();
+                        }
+                        field.ReadOnly = definition.ReadOnly == true;
+                        Console.WriteLine($"{field.FieldId} {definitionFormat} != {field.NonSerializedFormat}");
+                    }
+                }
+            }
+
+            using (var fs = new FileStream(Path.Combine(outputPath, "LoanFields.json"), FileMode.Create))
+            {
+                using (var sw = new StreamWriter(fs))
+                {
+                    JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedFields);
+                }
+            }
+
+            using (var fs = new FileStream(Path.Combine(outputPath, "LoanFieldPatterns.json"), FileMode.Create))
+            {
+                using (var sw = new StreamWriter(fs))
+                {
+                    JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedFieldPatterns);
+                }
+            }
+
+            var existingVirtualFieldOptions = ReadExistingVirtualFieldOptions(outputPath);
+            var virtualFields = new List<LoanFieldDescriptors.VirtualFieldInfo>();
+            var virtualFieldPatterns = new List<LoanFieldDescriptors.VirtualFieldInfo>();
+            foreach (var virtualField in snapshot.VirtualFields)
+            {
+                LoanFieldDescriptors.VirtualFieldInfo virtualFieldInfo;
+                if (virtualField.MultiInstance)
+                {
+                    // Matches the instance descriptor convention the desktop SDK used, e.g. "Document Title - {0}" for Document.Title.{0}.
+                    virtualFieldInfo = new LoanFieldDescriptors.VirtualFieldInfo($"{virtualField.Id}.{{0}}")
+                    {
+                        Description = string.IsNullOrEmpty(virtualField.Description) ? null : $"{virtualField.Description} - {{0}}"
+                    };
+                    virtualFieldPatterns.Add(virtualFieldInfo);
+                }
+                else
+                {
+                    virtualFieldInfo = new LoanFieldDescriptors.VirtualFieldInfo(virtualField.Id)
+                    {
+                        Description = virtualField.Description
+                    };
+                    virtualFields.Add(virtualFieldInfo);
+                }
+                if (virtualField.Options?.Count > 0)
+                {
+                    virtualFieldInfo.Options = virtualField.Options.Select(o => new FieldOption(o.Value, o.Text)).ToList();
+                }
+                else if (existingVirtualFieldOptions.TryGetValue(virtualFieldInfo.FieldId, out var existingOptions))
+                {
+                    // V3 Get Virtual Fields doesn't return options, so keep the ones previously captured from the desktop SDK.
+                    virtualFieldInfo.Options = existingOptions;
+                }
+                if (TryParseFormat(virtualField.Format, out var virtualFieldFormat))
+                {
+                    virtualFieldInfo.Format = virtualFieldFormat;
+                }
+                else
+                {
+                    Console.WriteLine($"Unknown format {virtualField.Format} for virtual field {virtualField.Id}");
+                }
+            }
+
+            var orderedVirtualFields = virtualFields.OrderBy(v => v.FieldId).ToList();
+            var orderedVirtualFieldPatterns = virtualFieldPatterns.OrderBy(v => v.FieldId).ToList();
+
+            using (var fs = new FileStream(Path.Combine(outputPath, "VirtualFields.json"), FileMode.Create))
+            {
+                using (var sw = new StreamWriter(fs))
+                {
+                    JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedVirtualFields);
+                }
+            }
+
+            using (var fs = new FileStream(Path.Combine(outputPath, "VirtualFieldPatterns.json"), FileMode.Create))
+            {
+                using (var sw = new StreamWriter(fs))
+                {
+                    JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedVirtualFieldPatterns);
+                }
+            }
+
+            using (var fs = new FileStream(Path.Combine(outputPath, "LoanFields.zip"), FileMode.Create))
+            {
+                using (var zip = new ZipArchive(fs, ZipArchiveMode.Create))
+                {
+                    var serializer = JsonSerializer.Create();
+
+                    var loanFieldsEntry = zip.CreateEntry("LoanFields.json", CompressionLevel.Optimal);
+                    using (var sw = new StreamWriter(loanFieldsEntry.Open()))
+                    {
+                        serializer.Serialize(sw, orderedFields);
+                    }
+
+                    var loanFieldPatternsEntry = zip.CreateEntry("LoanFieldPatterns.json", CompressionLevel.Optimal);
+                    using (var sw = new StreamWriter(loanFieldPatternsEntry.Open()))
+                    {
+                        serializer.Serialize(sw, orderedFieldPatterns);
+                    }
+
+                    var virtualFieldsEntry = zip.CreateEntry("VirtualFields.json", CompressionLevel.Optimal);
+                    using (var sw = new StreamWriter(virtualFieldsEntry.Open()))
+                    {
+                        serializer.Serialize(sw, orderedVirtualFields);
+                    }
+
+                    var virtualFieldPatternsEntry = zip.CreateEntry("VirtualFieldPatterns.json", CompressionLevel.Optimal);
+                    using (var sw = new StreamWriter(virtualFieldPatternsEntry.Open()))
+                    {
+                        serializer.Serialize(sw, orderedVirtualFieldPatterns);
+                    }
+                }
+            }
+
+            var otherEnumsAsHashSet = otherEnums.ToDictionary(p => p.Key, p => new HashSet<string>(p.Value.Keys));
+
+            foreach (var enumPair in s_sharedEnums.Concat(otherEnumsAsHashSet))
+            {
+                foreach (var innerEnumPair in otherEnumsAsHashSet)
+                {
+                    if (enumPair.Key != innerEnumPair.Key && innerEnumPair.Value.IsSubsetOf(enumPair.Value))
+                    {
+                        if (innerEnumPair.Value.SetEquals(enumPair.Value))
+                        {
+                            Console.WriteLine($"{enumPair.Key} and {innerEnumPair.Key} are equal");
                         }
                         else
                         {
-                            properties.Add(propertyName, p.Value);
-                        }
-                    }
-                }
-
-                foreach (var pair in entityTypes)
-                {
-                    if (s_propertiesToRename.TryGetValue(pair.Key, out var propertiesToRename))
-                    {
-                        var properties = pair.Value.Properties;
-                        foreach (var p in propertiesToRename)
-                        {
-                            var property = properties[p.Key];
-                            properties.Remove(p.Key);
-                            properties.Add(p.Value, property);
-                        }
-                    }
-                }
-
-                var destinationPath = "Loans";
-                var @namespace = "EncompassRest.Loans";
-                Directory.CreateDirectory(destinationPath);
-
-                var loanEntitySchema = entityTypes["Loan"];
-                var fields = new Dictionary<string, LoanFieldDescriptors.StandardFieldInfo>(StringComparer.OrdinalIgnoreCase);
-                var fieldPatterns = new Dictionary<string, LoanFieldDescriptors.StandardFieldInfo>(StringComparer.OrdinalIgnoreCase)
-                {
-                    { "CX.{0}", new LoanFieldDescriptors.StandardFieldInfo("CX.{0}", "Loan.CustomFields[(FieldName == 'CX.{0}')].StringValue") },
-                    { "CUST{0:00}FV", new LoanFieldDescriptors.StandardFieldInfo("CUST{0:00}FV", "Loan.CustomFields[(FieldName == 'CUST{0:00}FV')].StringValue") }
-                };
-
-                var otherEnums = new Dictionary<string, Dictionary<string, string>>();
-
-                LoanFieldDescriptors.PopulateFieldMappings("Loan", "Loan", null/*typeof(LoanContract)*/, loanEntitySchema, null, entityTypes, fields, fieldPatterns, extendedFieldInfo: false, (string entityName, Type ellieType, EntitySchema entitySchema, HashSet<string> requiredProperties, bool serializeWholeList) => GenerateClassFileFromSchema(destinationPath, @namespace, entityName, ellieType, entitySchema, otherEnums, requiredProperties, serializeWholeList), fieldId => EllieMae.Encompass.BusinessObjects.Loans.FieldDescriptors.StandardFields[fieldId]?.Description, Console.Out);
-
-                entityTypes.Remove("Loan");
-
-                foreach (var pair in entityTypes)
-                {
-                    var entityName = pair.Key;
-                    if (!s_ignoredEntities.Contains(entityName))
-                    {
-                        Console.WriteLine($"{entityName} is not connected to the Loan schema");
-                        GenerateClassFileFromSchema(destinationPath, @namespace, entityName, null, pair.Value, otherEnums, null, false);
-                    }
-                }
-
-                var orderedFields = fields.Values.OrderBy(p => p.ModelPath.Substring(0, p.ModelPath.LastIndexOfAny(new[] { '.', '[' }))).ThenBy(p => p.ModelPath).ToList();
-
-                var orderedFieldPatterns = fieldPatterns.Values.OrderBy(p => p.ModelPath.Substring(0, p.ModelPath.LastIndexOf('.'))).ThenBy(p => p.ModelPath).ToList();
-
-                foreach (var field in orderedFields)
-                {
-                    if (field.NonSerializedFormat == LoanFieldFormat.YN)
-                    {
-                        var sdkDescriptor = EllieMae.Encompass.BusinessObjects.Loans.FieldDescriptors.StandardFields[field.FieldId];
-                        if (sdkDescriptor != null && sdkDescriptor.Format != EllieMae.Encompass.BusinessObjects.Loans.LoanFieldFormat.YN && sdkDescriptor.Options.Count > 0 && (sdkDescriptor.Options.Count != 2 || (sdkDescriptor.Options[0].Value != "Y" && sdkDescriptor.Options[0].Value != "N") || (sdkDescriptor.Options[1].Value != "Y" && sdkDescriptor.Options[1].Value != "N")))
-                        {
-                            field.Format = (LoanFieldFormat)sdkDescriptor.Format;
-                            field.Options = sdkDescriptor.Options.Cast<EllieMae.Encompass.BusinessObjects.Loans.FieldOption>().Select(o => new FieldOption(o.Value, o.Text)).ToList();
-                            if (field.Options.Count > 1 && field.Options[1].Value.StartsWith("Y", StringComparison.OrdinalIgnoreCase))
+                            var diff = enumPair.Value.Except(innerEnumPair.Value).ToList();
+                            if (diff.Count <= 2)
                             {
-                                field.Options.Reverse();
-                            }
-                            field.ReadOnly = sdkDescriptor.ReadOnly;
-                            Console.WriteLine($"{field.FieldId} {sdkDescriptor.Format} != {field.NonSerializedFormat}");
-                        }
-                    }
-                }
-
-                using (var fs = new FileStream("LoanFields.json", FileMode.Create))
-                {
-                    using (var sw = new StreamWriter(fs))
-                    {
-                        JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedFields);
-                    }
-                }
-
-                using (var fs = new FileStream("LoanFieldPatterns.json", FileMode.Create))
-                {
-                    using (var sw = new StreamWriter(fs))
-                    {
-                        JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedFieldPatterns);
-                    }
-                }
-
-                var virtualFields = new List<LoanFieldDescriptors.VirtualFieldInfo>();
-                var virtualFieldPatterns = new List<LoanFieldDescriptors.VirtualFieldInfo>();
-                foreach (var virtualField in EllieMae.Encompass.BusinessObjects.Loans.FieldDescriptors.VirtualFields.Cast<EllieMae.Encompass.BusinessObjects.Loans.FieldDescriptor>())
-                {
-                    LoanFieldDescriptors.VirtualFieldInfo virtualFieldInfo;
-                    if (virtualField.MultiInstance)
-                    {
-                        virtualFieldInfo = new LoanFieldDescriptors.VirtualFieldInfo($"{virtualField.FieldID}.{{0}}");
-                        var instanceField = virtualField.GetInstanceDescriptor(virtualField.InstanceSpecifierType == EllieMae.Encompass.BusinessObjects.Loans.MultiInstanceSpecifierType.Index ? (object)1 : "1");
-                        var instanceFieldId = instanceField.FieldID;
-                        var instanceFieldId2 = string.Format(virtualFieldInfo.FieldId, 1);
-                        if (instanceFieldId != instanceFieldId2)
-                        {
-                            Console.WriteLine($"{instanceFieldId} != {instanceFieldId2}");
-                        }
-                        var description = instanceField.Description??"";
-                        description = description.Replace(" - 1", " - {0}");
-                        virtualFieldInfo.Description = description;
-                        virtualFieldPatterns.Add(virtualFieldInfo);
-                    }
-                    else
-                    {
-                        virtualFieldInfo = new LoanFieldDescriptors.VirtualFieldInfo(virtualField.FieldID);
-                        virtualFieldInfo.Description = virtualField.Description;
-                        virtualFields.Add(virtualFieldInfo);
-                    }
-                    if (virtualField.Options.Count > 0)
-                    {
-                        virtualFieldInfo.Options = new List<FieldOption>();
-                        foreach (var option in virtualField.Options.Cast<EllieMae.Encompass.BusinessObjects.Loans.FieldOption>())
-                        {
-                            virtualFieldInfo.Options.Add(new FieldOption(option.Value, option.Text));
-                        }
-                    }
-                    virtualFieldInfo.Format = (LoanFieldFormat)virtualField.Format;
-                }
-
-                var orderedVirtualFields = virtualFields.OrderBy(v => v.FieldId).ToList();
-                var orderedVirtualFieldPatterns = virtualFieldPatterns.OrderBy(v => v.FieldId).ToList();
-
-                using (var fs = new FileStream("VirtualFields.json", FileMode.Create))
-                {
-                    using (var sw = new StreamWriter(fs))
-                    {
-                        JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedVirtualFields);
-                    }
-                }
-
-                using (var fs = new FileStream("VirtualFieldPatterns.json", FileMode.Create))
-                {
-                    using (var sw = new StreamWriter(fs))
-                    {
-                        JsonSerializer.Create(new JsonSerializerSettings { Formatting = Formatting.Indented }).Serialize(sw, orderedVirtualFieldPatterns);
-                    }
-                }
-
-                using (var fs = new FileStream("LoanFields.zip", FileMode.Create))
-                {
-                    using (var zip = new ZipArchive(fs, ZipArchiveMode.Create))
-                    {
-                        var serializer = JsonSerializer.Create();
-
-                        var loanFieldsEntry = zip.CreateEntry("LoanFields.json", CompressionLevel.Optimal);
-                        using (var sw = new StreamWriter(loanFieldsEntry.Open()))
-                        {
-                            serializer.Serialize(sw, orderedFields);
-                        }
-
-                        var loanFieldPatternsEntry = zip.CreateEntry("LoanFieldPatterns.json", CompressionLevel.Optimal);
-                        using (var sw = new StreamWriter(loanFieldPatternsEntry.Open()))
-                        {
-                            serializer.Serialize(sw, orderedFieldPatterns);
-                        }
-
-                        var virtualFieldsEntry = zip.CreateEntry("VirtualFields.json", CompressionLevel.Optimal);
-                        using (var sw = new StreamWriter(virtualFieldsEntry.Open()))
-                        {
-                            serializer.Serialize(sw, orderedVirtualFields);
-                        }
-
-                        var virtualFieldPatternsEntry = zip.CreateEntry("VirtualFieldPatterns.json", CompressionLevel.Optimal);
-                        using (var sw = new StreamWriter(virtualFieldPatternsEntry.Open()))
-                        {
-                            serializer.Serialize(sw, orderedVirtualFieldPatterns);
-                        }
-                    }
-                }
-
-                var otherEnumsAsHashSet = otherEnums.ToDictionary(p => p.Key, p => new HashSet<string>(p.Value.Keys));
-
-                foreach (var enumPair in s_sharedEnums.Concat(otherEnumsAsHashSet))
-                {
-                    foreach (var innerEnumPair in otherEnumsAsHashSet)
-                    {
-                        if (enumPair.Key != innerEnumPair.Key && innerEnumPair.Value.IsSubsetOf(enumPair.Value))
-                        {
-                            if (innerEnumPair.Value.SetEquals(enumPair.Value))
-                            {
-                                Console.WriteLine($"{enumPair.Key} and {innerEnumPair.Key} are equal");
-                            }
-                            else
-                            {
-                                var diff = enumPair.Value.Except(innerEnumPair.Value).ToList();
-                                if (diff.Count <= 2)
-                                {
-                                    Console.WriteLine($"{enumPair.Key} contains all members of {innerEnumPair.Key} but adds {string.Join(", ", diff)}");
-                                }
+                                Console.WriteLine($"{enumPair.Key} contains all members of {innerEnumPair.Key} but adds {string.Join(", ", diff)}");
                             }
                         }
                     }
                 }
-                var enumsPath = $"{destinationPath}\\Enums";
-                Directory.CreateDirectory(enumsPath);
-                foreach (var pair in s_sharedEnums.ToDictionary(p => p.Key, p => p.Value.ToDictionary(s => s, s => (string)null)).Concat(otherEnums))
+            }
+            var enumsPath = Path.Combine(destinationPath, "Enums");
+            Directory.CreateDirectory(enumsPath);
+            foreach (var pair in s_sharedEnums.ToDictionary(p => p.Key, p => p.Value.ToDictionary(s => s, s => (string)null)).Concat(otherEnums))
+            {
+                if (!s_handMaintainedEnums.Contains(pair.Key))
                 {
                     GenerateEnumFileFromOptions(enumsPath, $"{@namespace}.Enums", pair.Key, pair.Value);
                 }
             }
-            catch (Exception ex)
+        }
+
+        private static bool TryParseFormat(string format, out LoanFieldFormat value)
+        {
+            value = default;
+            return !string.IsNullOrEmpty(format) && Enums.TryParse(format, ignoreCase: true, out value);
+        }
+
+        private static Dictionary<string, List<FieldOption>> ReadExistingVirtualFieldOptions(string outputPath)
+        {
+            var options = new Dictionary<string, List<FieldOption>>(StringComparer.OrdinalIgnoreCase);
+            foreach (var fileName in new[] { "VirtualFields.json", "VirtualFieldPatterns.json" })
             {
-                Console.WriteLine(ex);
+                var path = Path.Combine(outputPath, fileName);
+                if (File.Exists(path))
+                {
+                    using (var sr = new StreamReader(path))
+                    {
+                        foreach (var virtualField in JsonHelper.FromJson<List<LoanFieldDescriptors.VirtualFieldInfo>>(sr))
+                        {
+                            if (virtualField.Options?.Count > 0)
+                            {
+                                options[virtualField.FieldId] = virtualField.Options;
+                            }
+                        }
+                    }
+                }
             }
-            Console.Write("Press Enter to End.");
-            Console.ReadLine();
+            return options;
         }
 
         private static void GenerateClassesFromJson(string destinationPath, string @namespace, string entityName, JObject jObject, HashSet<string> names, string nameSuffix = null)
@@ -676,7 +828,7 @@ namespace EncompassRest
             }
         }
 
-        private static void GenerateClassFileFromSchema(string destinationPath, string @namespace, string entityName, Type ellieType, EntitySchema entitySchema, Dictionary<string, Dictionary<string, string>> otherEnums, HashSet<string> requiredProperties, bool serializeWholeList)
+        private static void GenerateClassFileFromSchema(string destinationPath, string @namespace, string entityName, EntitySchema entitySchema, Dictionary<string, Dictionary<string, string>> otherEnums, HashSet<string> requiredProperties, bool serializeWholeList)
         {
             var sb = new StringBuilder();
 
@@ -695,17 +847,8 @@ namespace EncompassRest
             var enumsNamespace = false;
             var schemaNamespace = false;
             var codeAnalysisNamespace = false;
-
-            if (ellieType != null)
-            {
-                foreach (var property in ellieType.GetProperties())
-                {
-                    if (!entitySchema.Properties.Any(p => string.Equals(p.Key.Replace("_", string.Empty), property.Name.Replace("_", string.Empty), StringComparison.OrdinalIgnoreCase)))
-                    {
-                        Console.WriteLine($"EncompassRest missing {ellieType.Name}.{property.Name} on {entityName}");
-                    }
-                }
-            }
+            var utilitiesNamespace = false;
+            var newtonsoftNamespace = false;
 
             var fields = new StringBuilder();
             var properties = new StringBuilder();
@@ -714,15 +857,6 @@ namespace EncompassRest
             {
                 var propertyName = pair.Key.Replace("_", string.Empty);
                 var entityPropertyName = $"{entityName}.{propertyName}";
-                if (ellieType != null)
-                {
-                    var ellieProperty = ellieType.GetProperties().FirstOrDefault(p => string.Equals(propertyName, p.Name.Replace("_", string.Empty), StringComparison.OrdinalIgnoreCase));
-                    var elliePropertyType = ellieProperty?.PropertyType;
-                    if (ellieProperty == null)
-                    {
-                        Console.WriteLine($"Ellie missing {entityName}.{propertyName}");
-                    }
-                }
                 if (!s_propertiesToNotGenerate.Contains(entityPropertyName))
                 {
                     var propertySchema = pair.Value;
@@ -751,6 +885,7 @@ namespace EncompassRest
                         attributeProperties.Add($"ReadOnly = true");
                     }
                     var propertyType = GetPropertyOrElementType(propertySchema, out var isEntity, out var isList);
+                    string addedEnumName = null;
                     if (s_explicitStringEnumValues.TryGetValue(entityPropertyName, out var enumName))
                     {
                         propertyType = $"StringEnumValue<{enumName}>";
@@ -805,7 +940,7 @@ namespace EncompassRest
                             }
                             if (enumName == null)
                             {
-                                enumName = GetEnumName(entityName, propertyName);
+                                enumName = ResolveEnumNameCasing(@namespace, GetEnumName(entityName, propertyName), otherEnums);
                                 if (otherEnums.TryGetValue(enumName, out var enumValues))
                                 {
                                     Console.WriteLine($"{entityName} Duplicate {enumName}: `{string.Join(", ", optionValues.Keys)}` - `{string.Join(", ", enumValues.Keys)}`");
@@ -817,6 +952,7 @@ namespace EncompassRest
                                 else
                                 {
                                     otherEnums.Add(enumName, optionValues);
+                                    addedEnumName = enumName;
                                 }
                             }
                             if (Enums.TryParse<LoanEntity>(enumName, out _))
@@ -841,6 +977,14 @@ namespace EncompassRest
                                 attributeProperties.Add($@"OptionsJson = ""{JsonConvert.SerializeObject(optionValues).Replace("\\", "\\\\").Replace("\"", "\\\"")}""");
                             }
                         }
+                    }
+                    if (!s_explicitStringEnumValues.ContainsKey(entityPropertyName))
+                    {
+                        propertyType = PreserveExistingPropertyType(@namespace, entityName, propertyName, propertyType, propertySchema, attributeProperties, otherEnums, addedEnumName);
+                    }
+                    if (s_obsoleteRetainedProperties.Contains(entityPropertyName))
+                    {
+                        systemNamespace = true;
                     }
                     if (propertyType.StartsWith("StringEnumValue<"))
                     {
@@ -873,7 +1017,7 @@ namespace EncompassRest
                     }
                     fields.AppendLine($"        {(s_propertiesWithInternalFields.Contains(entityPropertyName) ? "internal" : "private")} {(isEntity && !isNullable ? $"{propertyType}?" : (isList || isStringDictionary ? propertyType : $"DirtyValue<{propertyType}>?"))} {fieldName};");
                     properties.AppendLine($@"        /// <summary>
-        /// {(string.IsNullOrEmpty(propertySchema.Description) ? $"{entityName} {propertyName}" : propertySchema.Description.Replace("&", "&amp;"))}{(string.IsNullOrEmpty(propertySchema.FieldId) ? (propertySchema.FieldInstances?.Count >= 1 && propertySchema.FieldInstances.Count <= 2 ? $" [{string.Join("], [", propertySchema.FieldInstances.Keys)}]" : (propertySchema.FieldPatterns?.Count >= 1 && propertySchema.FieldPatterns.Count <= 2 ? $" [{string.Join("], [", propertySchema.FieldPatterns.Keys)}]" : string.Empty)) : $" [{propertySchema.FieldId}]")}
+        /// {(s_explicitPropertyDescriptions.TryGetValue(entityPropertyName, out var explicitDescription) ? explicitDescription : string.IsNullOrEmpty(propertySchema.Description) ? $"{entityName} {propertyName}" : propertySchema.Description.Replace("&", "&amp;"))}{(string.IsNullOrEmpty(propertySchema.FieldId) ? (propertySchema.FieldInstances?.Count >= 1 && propertySchema.FieldInstances.Count <= 2 ? $" [{string.Join("], [", propertySchema.FieldInstances.Keys)}]" : (propertySchema.FieldPatterns?.Count >= 1 && propertySchema.FieldPatterns.Count <= 2 ? $" [{string.Join("], [", propertySchema.FieldPatterns.Keys)}]" : string.Empty)) : $" [{propertySchema.FieldId}]")}
         /// </summary>");
                     if ((isEntity && !isNullable) || isList || isStringDictionary)
                     {
@@ -883,6 +1027,16 @@ namespace EncompassRest
                     if (isField && attributeProperties.Count > 0)
                     {
                         properties.AppendLine($"        [LoanFieldProperty({string.Join(", ", attributeProperties)})]");
+                    }
+                    if (s_obsoleteRetainedProperties.Contains(entityPropertyName))
+                    {
+                        properties.AppendLine($@"        [Obsolete(""{RetainedPropertyObsoleteMessage}"")]");
+                    }
+                    if (s_explicitPropertyJsonConverters.TryGetValue(entityPropertyName, out var jsonConverter))
+                    {
+                        properties.AppendLine($"        [JsonConverter(typeof({jsonConverter}))]");
+                        utilitiesNamespace = true;
+                        newtonsoftNamespace = true;
                     }
                     properties.AppendLine($"        public {(isStringDictionary ? $"IDictionary<string, string?>" : (isList ? $"IList<{elementType}>" : propertyType))} {propertyName} {{ get => {((isEntity && !isNullable) || isList || isStringDictionary ? $"GetField(ref {fieldName})" : fieldName)}; set => SetField(ref {fieldName}, value); }}").AppendLine();
                 }
@@ -898,7 +1052,9 @@ namespace EncompassRest
 " : string.Empty)}{(codeAnalysisNamespace ? @"using System.Diagnostics.CodeAnalysis;
 " : string.Empty)}{(enumsNamespace ? $@"using {@namespace}.Enums;
 " : string.Empty)}{(schemaNamespace ? @"using EncompassRest.Schema;
-" : string.Empty)}{(systemNamespace || collectionsNamespace || enumsNamespace || schemaNamespace ? Environment.NewLine : string.Empty)}namespace {@namespace}
+" : string.Empty)}{(utilitiesNamespace ? @"using EncompassRest.Utilities;
+" : string.Empty)}{(newtonsoftNamespace ? @"using Newtonsoft.Json;
+" : string.Empty)}{(systemNamespace || collectionsNamespace || enumsNamespace || schemaNamespace || utilitiesNamespace || newtonsoftNamespace ? Environment.NewLine : string.Empty)}namespace {@namespace}
 {{
     /// <summary>
     /// {entityName}
@@ -1085,6 +1241,83 @@ namespace EncompassRest
                 default:
                     return $"PROBLEM<{propertyType}>";
             }
+        }
+
+        // Keeps the public type of an existing string or StringEnumValue property when the schema's options change, so regenerating never breaks callers.
+        // The schema's options that the kept enum doesn't describe are recorded in OptionsJson instead.
+        private static string PreserveExistingPropertyType(string @namespace, string entityName, string propertyName, string propertyType, PropertySchema propertySchema, List<string> attributeProperties, Dictionary<string, Dictionary<string, string>> otherEnums, string addedEnumName)
+        {
+            var existingPropertyType = typeof(EncompassRestClient).Assembly.GetType($"{@namespace}.{entityName}")?.GetProperty(propertyName)?.PropertyType;
+            if (existingPropertyType == null)
+            {
+                return propertyType;
+            }
+
+            Type existingEnumType = null;
+            string preservedPropertyType;
+            if (existingPropertyType == typeof(string))
+            {
+                preservedPropertyType = "string?";
+            }
+            else if (existingPropertyType.IsGenericType && existingPropertyType.GetGenericTypeDefinition() == typeof(StringEnumValue<>))
+            {
+                existingEnumType = existingPropertyType.GetGenericArguments()[0];
+                preservedPropertyType = existingEnumType == typeof(State) ? "StringEnumValue<State>" : $"StringEnumValue<{(Enums.TryParse<LoanEntity>(existingEnumType.Name, out _) ? "Enums." : string.Empty)}{existingEnumType.Name}>";
+            }
+            else
+            {
+                return propertyType;
+            }
+
+            if (string.Equals(propertyType, preservedPropertyType, StringComparison.Ordinal) || (!propertyType.StartsWith("StringEnumValue<") && propertyType != "string?"))
+            {
+                return propertyType;
+            }
+
+            Console.WriteLine($"Kept {entityName}.{propertyName} as {preservedPropertyType} instead of {propertyType}");
+            if (addedEnumName != null)
+            {
+                otherEnums.Remove(addedEnumName);
+            }
+            attributeProperties.RemoveAll(a => a.StartsWith("OptionsJson = ", StringComparison.Ordinal) || a.StartsWith("MissingOptionsJson = ", StringComparison.Ordinal));
+            if (propertySchema.AllowedValues?.Count > 0)
+            {
+                var optionValues = new Dictionary<string, string>();
+                foreach (var option in propertySchema.AllowedValues.Where(o => !string.IsNullOrEmpty(o.Value) || !string.IsNullOrEmpty(o.Text)))
+                {
+                    if (!optionValues.ContainsKey(option.Value))
+                    {
+                        optionValues.Add(option.Value, option.Text);
+                    }
+                }
+                if (existingEnumType != null)
+                {
+                    foreach (var member in Enums.GetMembers(existingEnumType))
+                    {
+                        var existingText = member.AsString(EnumFormat.Description, EnumFormat.EnumMemberValue, EnumFormat.Name);
+                        var value = member.AsString(EnumFormat.EnumMemberValue, EnumFormat.Name);
+                        if (optionValues.TryGetValue(value, out var text) && string.Equals(existingText, text, StringComparison.Ordinal))
+                        {
+                            optionValues.Remove(value);
+                        }
+                    }
+                }
+                if (optionValues.Count > 0)
+                {
+                    attributeProperties.Add($@"OptionsJson = ""{JsonConvert.SerializeObject(optionValues).Replace("\\", "\\\\").Replace("\"", "\\\"")}""");
+                }
+            }
+            return preservedPropertyType;
+        }
+
+        private static string ResolveEnumNameCasing(string @namespace, string enumName, Dictionary<string, Dictionary<string, string>> otherEnums)
+        {
+            var existingEnumType = typeof(EncompassRestClient).Assembly.GetType($"{@namespace}.Enums.{enumName}", throwOnError: false, ignoreCase: true);
+            if (existingEnumType != null)
+            {
+                return existingEnumType.Name;
+            }
+            return otherEnums.Keys.FirstOrDefault(k => string.Equals(k, enumName, StringComparison.OrdinalIgnoreCase)) ?? enumName;
         }
 
         private static string GetEnumName(string entityType, string propertyName) => s_enumPropertyNamesToUseEntityTypeInName.Contains(propertyName) ? $"{entityType}{propertyName}" : propertyName;

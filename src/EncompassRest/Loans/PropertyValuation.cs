@@ -9,6 +9,7 @@ namespace EncompassRest.Loans
     [Entity(SerializeWholeListWhenDirty = true)]
     public sealed partial class PropertyValuation : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<string?>? _altId;
         private DirtyValue<string?>? _avmComplexityScore;
         private DirtyValue<string?>? _avmConfidenceScore;
         private DirtyValue<string?>? _avmConfidenceScoreAlt;
@@ -28,6 +29,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _id;
         private DirtyValue<string?>? _orderType;
         private DirtyValue<string?>? _propertyValuationType;
+
+        /// <summary>
+        /// Property Valuation Alt ID [PVALNN99]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? AltId { get => _altId; set => SetField(ref _altId, value); }
 
         /// <summary>
         /// AVM Complexity Score [PVALNN09]

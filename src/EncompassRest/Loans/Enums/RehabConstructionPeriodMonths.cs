@@ -69,6 +69,60 @@ namespace EncompassRest.Loans.Enums
         /// <summary>
         /// Six
         /// </summary>
-        Six = 13
+        Six = 13,
+        /// <summary>
+        /// 7
+        /// </summary>
+        [EnumMember(Value = "7")]
+        n7 = 14,
+        /// <summary>
+        /// 8
+        /// </summary>
+        [EnumMember(Value = "8")]
+        n8 = 15,
+        /// <summary>
+        /// 9
+        /// </summary>
+        [EnumMember(Value = "9")]
+        n9 = 16,
+        /// <summary>
+        /// 10
+        /// </summary>
+        [EnumMember(Value = "10")]
+        n10 = 17,
+        /// <summary>
+        /// 11
+        /// </summary>
+        [EnumMember(Value = "11")]
+        n11 = 18,
+        /// <summary>
+        /// 12
+        /// </summary>
+        [EnumMember(Value = "12")]
+        n12 = 19,
+        /// <summary>
+        /// Seven
+        /// </summary>
+        Seven = 20,
+        /// <summary>
+        /// Eight
+        /// </summary>
+        Eight = 21,
+        /// <summary>
+        /// Nine
+        /// </summary>
+        Nine = 22,
+        /// <summary>
+        /// Ten
+        /// </summary>
+        Ten = 23,
+        /// <summary>
+        /// Eleven
+        /// </summary>
+        Eleven = 24,
+        /// <summary>
+        /// Twelve
+        /// </summary>
+        Twelve = 25
     }
 }

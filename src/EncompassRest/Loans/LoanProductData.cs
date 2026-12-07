@@ -23,6 +23,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _branchLocationNmlsId;
         private DirtyValue<string?>? _branchManagerNmlsId;
         private DirtyValue<string?>? _brokerCurrentAssignedUserId;
+        private DirtyValue<bool?>? _brokerEsignerCustomizeIndicator;
+        private DirtyValue<string?>? _brokerEsignerRoleId;
+        private DirtyValue<string?>? _brokerEsignerUserType;
         private DirtyValue<StringEnumValue<BrokerRepresentative>>? _brokerRepresentative;
         private DirtyList<Buydown>? _buydowns;
         private DirtyValue<string?>? _commitmentIssuedByEsignerCurrentAssignedCellPhone;
@@ -30,7 +33,10 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _commitmentIssuedByEsignerCurrentAssignedTitle;
         private DirtyValue<string?>? _commitmentIssuedByEsignerCurrentAssignedUserId;
         private DirtyValue<string?>? _commitmentIssuedByEsignerCurrentAssignedWorkPhone;
+        private DirtyValue<bool?>? _commitmentIssuedByEsignerCustomizeIndicator;
         private DirtyValue<StringEnumValue<CommitmentIssuedByEsignerRepresentative>>? _commitmentIssuedByEsignerRepresentative;
+        private DirtyValue<string?>? _commitmentIssuedByEsignerRoleId;
+        private DirtyValue<string?>? _commitmentIssuedByEsignerUserType;
         private DirtyValue<bool?>? _convertibleIndicator;
         private DirtyValue<StringEnumValue<IsOrIsNot>>? _discounted;
         private DirtyValue<decimal?>? _discountedRate;
@@ -40,7 +46,13 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _fhaVaEsignerCurrentAssignedCellPhone;
         private DirtyValue<string?>? _fhaVaEsignerCurrentAssignedEmail;
         private DirtyValue<string?>? _fhaVaEsignerCurrentAssignedUserId;
+        private DirtyValue<bool?>? _fhaVaEsignerCustomizeIndicator;
         private DirtyValue<StringEnumValue<FhaVaEsignerRepresentative>>? _fhaVaEsignerRepresentative;
+        private DirtyValue<string?>? _fhaVaEsignerRoleId;
+        private DirtyValue<string?>? _fhaVaEsignerUserType;
+        private DirtyValue<bool?>? _fhaVaMortgageeEsignerCustomizeIndicator;
+        private DirtyValue<string?>? _fhaVaMortgageeEsignerRoleId;
+        private DirtyValue<string?>? _fhaVaMortgageeEsignerUserType;
         private DirtyValue<string?>? _fhaVaMortgageEsignerCurrentAssignedCellPhone;
         private DirtyValue<string?>? _fhaVaMortgageEsignerCurrentAssignedEmail;
         private DirtyValue<string?>? _fhaVaMortgageEsignerCurrentAssignedTitle;
@@ -75,8 +87,10 @@ namespace EncompassRest.Loans
         private DirtyList<HelocHistoricalIndexYearSetting>? _helocHistoricalIndexYearSettings;
         private DirtyValue<int?>? _helocHistoricalTableDayIndex;
         private DirtyValue<decimal?>? _helocHistoricalTableDefaultMargin;
+        private DirtyValue<StringEnumValue<HelocHistoricalTableIndexRatePrecision>>? _helocHistoricalTableIndexRatePrecision;
         private DirtyValue<int?>? _helocHistoricalTableMonthIndex;
         private DirtyValue<string?>? _helocHistoricalTableName;
+        private DirtyValue<bool?>? _helocHistoricalTableUseAlternateSchedule;
         private DirtyValue<StringEnumValue<HelocBalance>>? _helocInitialBalanceUsed;
         private DirtyValue<StringEnumValue<HelocCalcSign>>? _helocInitialCalcSign;
         private DirtyValue<bool?>? _helocInitialForceMinimumPayment;
@@ -109,6 +123,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _helocMonthlyPeriodicRate;
         private DirtyValue<decimal?>? _helocNewFinancingNotLinkedCreditLimit;
         private DirtyValue<decimal?>? _helocNewFinancingNotLinkedDrawAmount;
+        private DirtyValue<bool?>? _helocOmit366DayLeapYearIndicator;
         private DirtyValue<decimal?>? _helocPaperBillingFee;
         private DirtyValue<StringEnumValue<HelocPaymentBasis>>? _helocPaymentBasis;
         private DirtyValue<StringEnumValue<PaymentBasisType>>? _helocPaymentBasisType;
@@ -119,6 +134,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _helocPhotocopyFee;
         private DirtyValue<bool?>? _helocPropertyInsuranceIndicator;
         private DirtyValue<StringEnumValue<HelocBalance>>? _helocQualifyingBalance;
+        private DirtyValue<decimal?>? _helocQualifyingPaymentAmount;
         private DirtyValue<int?>? _helocQualifyingTerm;
         private DirtyValue<StringEnumValue<HelocRate>>? _helocRate;
         private DirtyValue<string?>? _helocRefundableFee;
@@ -169,6 +185,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _helocTAWrittenAuthorizationIndicator;
         private DirtyValue<string?>? _id;
         private DirtyValue<decimal?>? _indexCurrentValuePercent;
+        private DirtyValue<DateTime?>? _indexDate;
         private DirtyValue<StringEnumValue<IndexLookbackPeriod>>? _indexLookbackPeriod;
         private DirtyValue<decimal?>? _indexMarginPercent;
         private DirtyValue<string?>? _indexMarginPercentUI;
@@ -177,9 +194,13 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _inquiryOrPreQualificationIndicator;
         private DirtyValue<string?>? _lenderEsignerCurrentAssignedCellPhone;
         private DirtyValue<string?>? _lenderEsignerCurrentAssignedUserId;
+        private DirtyValue<bool?>? _lenderEsignerCustomizeIndicator;
         private DirtyValue<StringEnumValue<LenderEsignerRepresentative>>? _lenderEsignerRepresentative;
+        private DirtyValue<string?>? _lenderEsignerRoleId;
+        private DirtyValue<string?>? _lenderEsignerUserType;
         private DirtyValue<string?>? _lenderRepresentative;
         private DirtyValue<string?>? _lenderRepresentativeCellPhone;
+        private DirtyValue<bool?>? _lenderRepresentativeCustomizeIndicator;
         private DirtyValue<string?>? _lenderRepresentativeEmailAddress;
         private DirtyValue<string?>? _lenderRepresentativeFirstLastName;
         private DirtyValue<string?>? _lenderRepresentativeJobTitle;
@@ -192,6 +213,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _loanOriginatorCurrentAssignedCellPhone;
         private DirtyValue<string?>? _loanOriginatorCurrentAssignedTitle;
         private DirtyValue<string?>? _loanOriginatorCurrentAssignedUserId;
+        private DirtyValue<bool?>? _loanOriginatorEsignerCustomizeIndicator;
+        private DirtyValue<string?>? _loanOriginatorEsignerRoleId;
+        private DirtyValue<string?>? _loanOriginatorEsignerUserType;
         private DirtyValue<StringEnumValue<LoanOriginatorRepresentative>>? _loanOriginatorRepresentative;
         private DirtyValue<StringEnumValue<LoanRepaymentType>>? _loanRepaymentType;
         private DirtyValue<DateTime?>? _loanScheduledClosingDate;
@@ -208,6 +232,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _minimumPaymentUpbAmount;
         private DirtyValue<decimal?>? _minimumPaymentUpbPercent;
         private DirtyValue<decimal?>? _minimumRepayPeriodPaymentPercent;
+        private DirtyValue<bool?>? _mnStatutesIndicator;
         private DirtyValue<int?>? _monthsAppliedToPrepaymentPenaltyFeeCount;
         private DirtyValue<decimal?>? _negativeAmortizationLimitPercent;
         private DirtyValue<decimal?>? _netInitialAndFinal;
@@ -265,7 +290,12 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _transactionFees;
         private DirtyValue<string?>? _usdaCurrentAssignedEmail;
         private DirtyValue<string?>? _usdaCurrentAssignedUserId;
+        private DirtyValue<string?>? _usdaEsignerCurrentAssignedCellPhone;
+        private DirtyValue<string?>? _usdaEsignerCurrentAssignedWorkPhone;
+        private DirtyValue<bool?>? _usdaEsignerCustomizeIndicator;
         private DirtyValue<StringEnumValue<UsdaEsignerRepresentative>>? _usdaEsignerRepresentative;
+        private DirtyValue<string?>? _usdaEsignerRoleId;
+        private DirtyValue<string?>? _usdaEsignerUserType;
         private DirtyValue<decimal?>? _wireFee;
 
         /// <summary>
@@ -291,7 +321,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Loan Info ARM Disclosure Type [1959]
         /// </summary>
-        [LoanFieldProperty(OptionsJson = "{\"UST1YW\":\"1 Year UST CM (weekly)\",\"UST3YW\":\"3 Year UST CM (weekly)\",\"UST5YW\":\"5 Year UST CM (weekly)\",\"UST7YW\":\"7 Year UST CM (weekly)\",\"UST10YW\":\"10 Year UST CM (weekly)\",\"UST20YW\":\"20 Year UST CM (weekly)\",\"UST30YW\":\"30 Year UST CM (weekly)\",\"UST1Y\":\"1 Year US Treasury CM (daily)\",\"UST3Y\":\"3 Year US Treasury CM (daily)\",\"UST5Y\":\"5 Year US Treasury CM (daily)\",\"UST7Y\":\"7 Year US Treasury CM (daily)\",\"UST10Y\":\"10 Year US Treasury CM (daily)\",\"UST20Y\":\"20 Year US Treasury CM (daily)\",\"UST30Y\":\"30 Year US Treasury CM (daily)\",\"3MoCD(12MoAvg)\":\"3-MonthCD (12-Month Avg)\",\"6MCDW\":\"6 Month CD (Secondary Market) weekly\",\"UST6M\":\"6 Month US Treasury CM (daily)\",\"FRBCommercial3M\":\"90 Day AA Commercial Paper Rates (Nonfinancial)\",\"WSJPrime\":\"WSJ Prime Rate (daily)\",\"WSJPrimeWkly\":\"WSJ Prime Rate (weekly)\"}")]
+        [LoanFieldProperty(OptionsJson = "{\"UST1YW\":\"1 Year UST CM (weekly)\",\"UST3YW\":\"3 Year UST CM (weekly)\",\"UST5YW\":\"5 Year UST CM (weekly)\",\"UST7YW\":\"7 Year UST CM (weekly)\",\"UST10YW\":\"10 Year UST CM (weekly)\",\"UST20YW\":\"20 Year UST CM (weekly)\",\"UST30YW\":\"30 Year UST CM (weekly)\",\"UST1Y\":\"1 Year US Treasury CM (daily)\",\"UST3Y\":\"3 Year US Treasury CM (daily)\",\"UST5Y\":\"5 Year US Treasury CM (daily)\",\"UST7Y\":\"7 Year US Treasury CM (daily)\",\"UST2Y\":\"2 Year US Treasury CM (daily)\",\"UST2YW\":\"2 Year US Treasury CM (weekly)\",\"UST2YM\":\"2 Year US Treasury CM (monthly)\",\"UST10Y\":\"10 Year US Treasury CM (daily)\",\"UST20Y\":\"20 Year US Treasury CM (daily)\",\"UST30Y\":\"30 Year US Treasury CM (daily)\",\"3MoCD(12MoAvg)\":\"3-MonthCD (12-Month Avg)\",\"6MCDW\":\"6 Month CD (Secondary Market) weekly\",\"UST6M\":\"6 Month US Treasury Bill (secondary market) (daily) (Retired)\",\"UST6Mo\":\"6-Month US Treasury CM (daily)\",\"UST6MoW\":\"6-Month US Treasury CM (weekly)\",\"UST6MoM\":\"6-Month US Treasury CM (monthly)\",\"FRBCommercial3M\":\"90 Day AA Commercial Paper Rates (Nonfinancial)\",\"FHLMC30Y30D\":\"Freddie Mac 30Y/30D delivery (Retired)\",\"FHLMC30Y60D\":\"Freddie Mac 30Y/60D delivery (Retired)\",\"FHLMC30Y90D\":\"Freddie Mac 30Y/90D delivery (Retired)\",\"FREDDIE_US15Y\":\"Freddie Mac PMMS US 15-Year FRM\",\"FREDDIE_US30Y\":\"Freddie Mac PMMS US 30-Year FRM\",\"FREDDIE_US5YARM\":\"Freddie Mac PMMS US 5-Year ARM (Retired)\",\"FNMA15Y60D\":\"Fannie Mae 15Y/60D delivery (Retired)\",\"FNMA30Y30D\":\"Fannie Mae 30Y/30D delivery (Retired)\",\"FNMA30Y60D\":\"Fannie Mae 30Y/60D delivery (Retired)\",\"FNMA30Y90D\":\"Fannie Mae 30Y/90D delivery (Retired)\",\"WSJPrime\":\"WSJ Prime Rate (daily)\",\"WSJPrimeWkly\":\"WSJ Prime Rate (weekly)\",\"WSJPrimeMtly\":\"WSJ Prime Rate (monthly)\"}")]
         public StringEnumValue<IndexMargin> ArmDisclosureType { get => _armDisclosureType; set => SetField(ref _armDisclosureType, value); }
 
         /// <summary>
@@ -328,6 +358,23 @@ namespace EncompassRest.Loans
         /// Current Assigned User ID [4810]
         /// </summary>
         public string? BrokerCurrentAssignedUserId { get => _brokerCurrentAssignedUserId; set => SetField(ref _brokerCurrentAssignedUserId, value); }
+
+        /// <summary>
+        /// Broker eSigner Customize Indicator [4833]
+        /// </summary>
+        public bool? BrokerEsignerCustomizeIndicator { get => _brokerEsignerCustomizeIndicator; set => SetField(ref _brokerEsignerCustomizeIndicator, value); }
+
+        /// <summary>
+        /// Broker eSigner Role ID [4843]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? BrokerEsignerRoleId { get => _brokerEsignerRoleId; set => SetField(ref _brokerEsignerRoleId, value); }
+
+        /// <summary>
+        /// Broker eSigner User Type [4850]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? BrokerEsignerUserType { get => _brokerEsignerUserType; set => SetField(ref _brokerEsignerUserType, value); }
 
         /// <summary>
         /// eSigner Representative / Broker [4809]
@@ -368,9 +415,26 @@ namespace EncompassRest.Loans
         public string? CommitmentIssuedByEsignerCurrentAssignedWorkPhone { get => _commitmentIssuedByEsignerCurrentAssignedWorkPhone; set => SetField(ref _commitmentIssuedByEsignerCurrentAssignedWorkPhone, value); }
 
         /// <summary>
+        /// Commitment Issued By eSigner Customize Indicator [4837]
+        /// </summary>
+        public bool? CommitmentIssuedByEsignerCustomizeIndicator { get => _commitmentIssuedByEsignerCustomizeIndicator; set => SetField(ref _commitmentIssuedByEsignerCustomizeIndicator, value); }
+
+        /// <summary>
         /// eSigner Representative / Commitment Issued By [4824]
         /// </summary>
         public StringEnumValue<CommitmentIssuedByEsignerRepresentative> CommitmentIssuedByEsignerRepresentative { get => _commitmentIssuedByEsignerRepresentative; set => SetField(ref _commitmentIssuedByEsignerRepresentative, value); }
+
+        /// <summary>
+        /// Commitment Issued By eSigner Role ID [4847]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? CommitmentIssuedByEsignerRoleId { get => _commitmentIssuedByEsignerRoleId; set => SetField(ref _commitmentIssuedByEsignerRoleId, value); }
+
+        /// <summary>
+        /// Commitment Issued By eSigner User Type [4854]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? CommitmentIssuedByEsignerUserType { get => _commitmentIssuedByEsignerUserType; set => SetField(ref _commitmentIssuedByEsignerUserType, value); }
 
         /// <summary>
         /// Freddie Mac Lender Rate Adj Convertible [1290]
@@ -422,9 +486,43 @@ namespace EncompassRest.Loans
         public string? FhaVaEsignerCurrentAssignedUserId { get => _fhaVaEsignerCurrentAssignedUserId; set => SetField(ref _fhaVaEsignerCurrentAssignedUserId, value); }
 
         /// <summary>
+        /// FHA/VA eSigner Customize Indicator [4835]
+        /// </summary>
+        public bool? FhaVaEsignerCustomizeIndicator { get => _fhaVaEsignerCustomizeIndicator; set => SetField(ref _fhaVaEsignerCustomizeIndicator, value); }
+
+        /// <summary>
         /// eSigner Representative / FHA/VA [4814]
         /// </summary>
         public StringEnumValue<FhaVaEsignerRepresentative> FhaVaEsignerRepresentative { get => _fhaVaEsignerRepresentative; set => SetField(ref _fhaVaEsignerRepresentative, value); }
+
+        /// <summary>
+        /// FHA/VA eSigner Role ID [4845]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? FhaVaEsignerRoleId { get => _fhaVaEsignerRoleId; set => SetField(ref _fhaVaEsignerRoleId, value); }
+
+        /// <summary>
+        /// FHA/VA eSigner User Type [4852]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? FhaVaEsignerUserType { get => _fhaVaEsignerUserType; set => SetField(ref _fhaVaEsignerUserType, value); }
+
+        /// <summary>
+        /// FHA/VA Mortgagee eSigner Customize Indicator [4836]
+        /// </summary>
+        public bool? FhaVaMortgageeEsignerCustomizeIndicator { get => _fhaVaMortgageeEsignerCustomizeIndicator; set => SetField(ref _fhaVaMortgageeEsignerCustomizeIndicator, value); }
+
+        /// <summary>
+        /// FHA/VA Mortgagee eSigner Role ID [4846]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? FhaVaMortgageeEsignerRoleId { get => _fhaVaMortgageeEsignerRoleId; set => SetField(ref _fhaVaMortgageeEsignerRoleId, value); }
+
+        /// <summary>
+        /// FHA/VA Mortgagee eSigner User Type [4853]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? FhaVaMortgageeEsignerUserType { get => _fhaVaMortgageeEsignerUserType; set => SetField(ref _fhaVaMortgageeEsignerUserType, value); }
 
         /// <summary>
         /// Current Assigned Cell Phone [4823]
@@ -610,6 +708,11 @@ namespace EncompassRest.Loans
         public decimal? HelocHistoricalTableDefaultMargin { get => _helocHistoricalTableDefaultMargin; set => SetField(ref _helocHistoricalTableDefaultMargin, value); }
 
         /// <summary>
+        /// HELOC Historical Table Index Rate Precision [HHI.X5]
+        /// </summary>
+        public StringEnumValue<HelocHistoricalTableIndexRatePrecision> HelocHistoricalTableIndexRatePrecision { get => _helocHistoricalTableIndexRatePrecision; set => SetField(ref _helocHistoricalTableIndexRatePrecision, value); }
+
+        /// <summary>
         /// HELOC Historical Table Month Index [HHI.X2]
         /// </summary>
         public int? HelocHistoricalTableMonthIndex { get => _helocHistoricalTableMonthIndex; set => SetField(ref _helocHistoricalTableMonthIndex, value); }
@@ -618,6 +721,11 @@ namespace EncompassRest.Loans
         /// HELOC Historical Table Name [4629]
         /// </summary>
         public string? HelocHistoricalTableName { get => _helocHistoricalTableName; set => SetField(ref _helocHistoricalTableName, value); }
+
+        /// <summary>
+        /// HELOC Historical Table Use Alternate Schedule Flag [HHI.X4]
+        /// </summary>
+        public bool? HelocHistoricalTableUseAlternateSchedule { get => _helocHistoricalTableUseAlternateSchedule; set => SetField(ref _helocHistoricalTableUseAlternateSchedule, value); }
 
         /// <summary>
         /// Heloc Initial Balance Used [4484]
@@ -794,6 +902,11 @@ namespace EncompassRest.Loans
         public decimal? HelocNewFinancingNotLinkedDrawAmount { get => _helocNewFinancingNotLinkedDrawAmount; set => SetField(ref _helocNewFinancingNotLinkedDrawAmount, value); }
 
         /// <summary>
+        /// Omit 366 Day Leap Year Calculation [4913]
+        /// </summary>
+        public bool? HelocOmit366DayLeapYearIndicator { get => _helocOmit366DayLeapYearIndicator; set => SetField(ref _helocOmit366DayLeapYearIndicator, value); }
+
+        /// <summary>
         /// HELOC Paper Billing Fee [4588]
         /// </summary>
         public decimal? HelocPaperBillingFee { get => _helocPaperBillingFee; set => SetField(ref _helocPaperBillingFee, value); }
@@ -828,7 +941,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// HELOC Period Template Name [1985]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? HelocPeriodTemplateName { get => _helocPeriodTemplateName; set => SetField(ref _helocPeriodTemplateName, value); }
 
         /// <summary>
@@ -846,6 +958,12 @@ namespace EncompassRest.Loans
         /// HELOC Qualifying Balance [4473]
         /// </summary>
         public StringEnumValue<HelocBalance> HelocQualifyingBalance { get => _helocQualifyingBalance; set => SetField(ref _helocQualifyingBalance, value); }
+
+        /// <summary>
+        /// HELOC Qualifying Payment Amount [5025]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? HelocQualifyingPaymentAmount { get => _helocQualifyingPaymentAmount; set => SetField(ref _helocQualifyingPaymentAmount, value); }
 
         /// <summary>
         /// HELOC Qualifying Term [4474]
@@ -1101,8 +1219,13 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Loan Info ARM Index [688]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? IndexCurrentValuePercent { get => _indexCurrentValuePercent; set => SetField(ref _indexCurrentValuePercent, value); }
+
+        /// <summary>
+        /// Last date which the Loan Info ARM Index was modified [4898]
+        /// </summary>
+        public DateTime? IndexDate { get => _indexDate; set => SetField(ref _indexDate, value); }
 
         /// <summary>
         /// ARM Index Lookback Period [ARM.IdxLkbckPrd]
@@ -1147,9 +1270,26 @@ namespace EncompassRest.Loans
         public string? LenderEsignerCurrentAssignedUserId { get => _lenderEsignerCurrentAssignedUserId; set => SetField(ref _lenderEsignerCurrentAssignedUserId, value); }
 
         /// <summary>
+        /// Lender eSigner Customize Indicator [4832]
+        /// </summary>
+        public bool? LenderEsignerCustomizeIndicator { get => _lenderEsignerCustomizeIndicator; set => SetField(ref _lenderEsignerCustomizeIndicator, value); }
+
+        /// <summary>
         /// eSigner Representative Lender (Generic Signature Block) [4806]
         /// </summary>
         public StringEnumValue<LenderEsignerRepresentative> LenderEsignerRepresentative { get => _lenderEsignerRepresentative; set => SetField(ref _lenderEsignerRepresentative, value); }
+
+        /// <summary>
+        /// Lender eSigner Role ID [4842]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? LenderEsignerRoleId { get => _lenderEsignerRoleId; set => SetField(ref _lenderEsignerRoleId, value); }
+
+        /// <summary>
+        /// Lender eSigner User Type [4849]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? LenderEsignerUserType { get => _lenderEsignerUserType; set => SetField(ref _lenderEsignerUserType, value); }
 
         /// <summary>
         /// Lender Representative [4672]
@@ -1161,6 +1301,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
         public string? LenderRepresentativeCellPhone { get => _lenderRepresentativeCellPhone; set => SetField(ref _lenderRepresentativeCellPhone, value); }
+
+        /// <summary>
+        /// Lender Representative Customize Indicator [4840]
+        /// </summary>
+        public bool? LenderRepresentativeCustomizeIndicator { get => _lenderRepresentativeCustomizeIndicator; set => SetField(ref _lenderRepresentativeCustomizeIndicator, value); }
 
         /// <summary>
         /// Lender Representative Email address [4674]
@@ -1226,6 +1371,23 @@ namespace EncompassRest.Loans
         /// Current Assigned User ID [4804]
         /// </summary>
         public string? LoanOriginatorCurrentAssignedUserId { get => _loanOriginatorCurrentAssignedUserId; set => SetField(ref _loanOriginatorCurrentAssignedUserId, value); }
+
+        /// <summary>
+        /// Loan Originator eSigner Customize Indicator [4831]
+        /// </summary>
+        public bool? LoanOriginatorEsignerCustomizeIndicator { get => _loanOriginatorEsignerCustomizeIndicator; set => SetField(ref _loanOriginatorEsignerCustomizeIndicator, value); }
+
+        /// <summary>
+        /// Loan Originator eSigner Role ID [4841]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? LoanOriginatorEsignerRoleId { get => _loanOriginatorEsignerRoleId; set => SetField(ref _loanOriginatorEsignerRoleId, value); }
+
+        /// <summary>
+        /// Loan Originator eSigner User Type [4848]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? LoanOriginatorEsignerUserType { get => _loanOriginatorEsignerUserType; set => SetField(ref _loanOriginatorEsignerUserType, value); }
 
         /// <summary>
         /// eSigner Representative Loan Originator [4802]
@@ -1314,6 +1476,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? MinimumRepayPeriodPaymentPercent { get => _minimumRepayPeriodPaymentPercent; set => SetField(ref _minimumRepayPeriodPaymentPercent, value); }
+
+        /// <summary>
+        /// Heloc MN Statutes 47.59.12 do not apply [5026]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Minimum Initial Advance Required\"}")]
+        public bool? MnStatutesIndicator { get => _mnStatutesIndicator; set => SetField(ref _mnStatutesIndicator, value); }
 
         /// <summary>
         /// REGZ Prepay Penalty Mths Applied To Prpymt Pnlty Fee [2829]
@@ -1617,9 +1785,38 @@ namespace EncompassRest.Loans
         public string? UsdaCurrentAssignedUserId { get => _usdaCurrentAssignedUserId; set => SetField(ref _usdaCurrentAssignedUserId, value); }
 
         /// <summary>
+        /// USDA eSigner Current Assigned Cell Phone [4839]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? UsdaEsignerCurrentAssignedCellPhone { get => _usdaEsignerCurrentAssignedCellPhone; set => SetField(ref _usdaEsignerCurrentAssignedCellPhone, value); }
+
+        /// <summary>
+        /// USDA eSigner Current Assigned Work Phone [4838]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? UsdaEsignerCurrentAssignedWorkPhone { get => _usdaEsignerCurrentAssignedWorkPhone; set => SetField(ref _usdaEsignerCurrentAssignedWorkPhone, value); }
+
+        /// <summary>
+        /// USDA eSigner Customize Indicator [4834]
+        /// </summary>
+        public bool? UsdaEsignerCustomizeIndicator { get => _usdaEsignerCustomizeIndicator; set => SetField(ref _usdaEsignerCustomizeIndicator, value); }
+
+        /// <summary>
         /// eSigner Representative / USDA [4811]
         /// </summary>
         public StringEnumValue<UsdaEsignerRepresentative> UsdaEsignerRepresentative { get => _usdaEsignerRepresentative; set => SetField(ref _usdaEsignerRepresentative, value); }
+
+        /// <summary>
+        /// USDA eSigner Role ID [4844]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? UsdaEsignerRoleId { get => _usdaEsignerRoleId; set => SetField(ref _usdaEsignerRoleId, value); }
+
+        /// <summary>
+        /// USDA eSigner User Type [4851]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? UsdaEsignerUserType { get => _usdaEsignerUserType; set => SetField(ref _usdaEsignerUserType, value); }
 
         /// <summary>
         /// HELOC Wire Fee [HELOC.WireFee]

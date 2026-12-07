@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Runtime.Serialization;
 
 namespace EncompassRest.Loans.Enums
@@ -28,8 +29,9 @@ namespace EncompassRest.Loans.Enums
         [EnumMember(Value = "Full Review")]
         FullReview = 3,
         /// <summary>
-        /// Project Eligibility Review Service
+        /// Project Eligibility Review Service - Retired
         /// </summary>
+        [Description("Project Eligibility Review Service - Retired")]
         [EnumMember(Value = "Project Eligibility Review Service")]
         ProjectEligibilityReviewService = 4,
         /// <summary>

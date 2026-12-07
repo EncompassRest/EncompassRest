@@ -12,6 +12,7 @@ namespace EncompassRest.Loans
     public sealed partial class Correspondent : DirtyExtensibleObject, IIdentifiable
     {
         private DirtyValue<string?>? _abaNumber;
+        private DirtyValue<string?>? _abilityToRepayLoanType;
         private DirtyValue<string?>? _accountNumber;
         private DirtyValue<string?>? _accountNumber2;
         private DirtyValue<string?>? _activatedBy;
@@ -42,6 +43,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _alternateLoanNumber;
         private DirtyValue<decimal?>? _amountFinanced;
         private DirtyValue<decimal?>? _annualMipRate;
+        private DirtyValue<decimal?>? _annualPercentageRate;
+        private DirtyValue<decimal?>? _apor;
         private DirtyValue<string?>? _appraisalAddressCounty;
         private DirtyValue<DateTime?>? _appraisalApptDate;
         private DirtyValue<bool?>? _appraisalCheckbox;
@@ -72,6 +75,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _armRateFloor;
         private DirtyValue<decimal?>? _armRateFloor2;
         private DirtyValue<StringEnumValue<AssignmentType>>? _assignmentType;
+        private DirtyValue<string?>? _atrQmResult;
         private DirtyValue<int?>? _ausAppraisedValue;
         private DirtyValue<decimal?>? _ausAssetsToBeVerified;
         private DirtyValue<decimal?>? _ausCltv;
@@ -96,6 +100,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _ausTotalDti;
         private DirtyValue<decimal?>? _ausTotalMonthlyDebt;
         private DirtyValue<decimal?>? _ausTotalMonthlyIncome;
+        private DirtyValue<bool?>? _autoOrderIndicator;
         private DirtyValue<bool?>? _autoPublishConditions;
         private DirtyValue<decimal?>? _averagePrimeOfferRate;
         private DirtyValue<decimal?>? _avmAppraisedValue;
@@ -116,6 +121,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _borrowerRequestedLoanAmount;
         private DirtyValue<bool?>? _borrowerSignedIndicator;
         private DirtyValue<decimal?>? _bottomRatioPercent;
+        private DirtyValue<decimal?>? _brokerCompensation;
         private DirtyValue<StringEnumValue<BuildingStatusType>>? _buildingStatus;
         private DirtyValue<DateTime?>? _cancelledDate;
         private DirtyValue<bool?>? _cashOutNtbComparisonFormIndicator;
@@ -137,10 +143,13 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _closingDisclosureLenderCreditAmount;
         private DirtyValue<decimal?>? _closingDisclosureLenderPocAmount;
         private DirtyValue<string?>? _collateralTrackingNumber;
+        private DirtyValue<decimal?>? _collateralUnderwriterRiskScore;
         private DirtyValue<string?>? _collateralUnderwriterScore;
         private DirtyValue<decimal?>? _combinedLtv;
         private DirtyValue<decimal?>? _commitmentAmount;
+        private DirtyValue<DateTime?>? _commitmentRateSetDate;
         private DirtyValue<StringEnumValue<CommitmentType>>? _commitmentType;
+        private DirtyValue<string?>? _complianceReviewResult;
         private DirtyValue<DateTime?>? _conditionsReceivedDate;
         private DirtyValue<string?>? _condoProjectClass;
         private DirtyValue<string?>? _condoProjectStatusType;
@@ -155,6 +164,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _countyTaxesFrequency;
         private DirtyValue<decimal?>? _countyTaxesMonthlyAmount;
         private DirtyValue<DateTime?>? _countyTaxesNextPaymentDueDate;
+        private DirtyValue<decimal?>? _creditRelatedInsPremium;
         private DirtyValue<decimal?>? _creditReport;
         private DirtyValue<decimal?>? _currentFinanceCharge;
         private DirtyValue<string?>? _customMinimumMi;
@@ -170,8 +180,11 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _disclosureLastSentDate;
         private DirtyValue<DateTime?>? _disclosureReceivedDate;
         private DirtyList<Disclosure>? _disclosures;
+        private DirtyValue<decimal?>? _discountPointFees;
         private DirtyValue<decimal?>? _discountPointsApplied;
         private DirtyValue<decimal?>? _discountPointsPaidbyOther;
+        private DirtyValue<StringEnumValue<DocumentFileStatusFannie>>? _documentFileStatusFannie;
+        private DirtyValue<StringEnumValue<DocumentFileStatusFreddie>>? _documentFileStatusFreddie;
         private DirtyValue<DateTime?>? _documentReceiptDate;
         private DirtyList<EarlyCheck>? _earlyChecks;
         private DirtyValue<decimal?>? _ecAppraisalValue;
@@ -179,11 +192,14 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _effectivePropertyValue;
         private DirtyValue<bool?>? _energyEfficientIndicator;
         private DirtyValue<bool?>? _eNoteIndicator;
+        private DirtyValue<string?>? _enterpriseRulesResult;
         private DirtyValue<decimal?>? _escrowHoldback;
         private DirtyValue<decimal?>? _escrowReservesCollectedAtClosing;
         private DirtyValue<decimal?>? _estimatedEscrow;
         private DirtyValue<decimal?>? _estValueOfRepairs;
+        private DirtyValue<decimal?>? _federalTotalLoanAmount;
         private DirtyValue<decimal?>? _feeRate;
+        private DirtyValue<decimal?>? _feesPaidToAffiliates;
         private DirtyValue<DateTime?>? _fhaInsuredDate;
         private DirtyValue<string?>? _fhaVaCaseNumber;
         private DirtyValue<bool?>? _fhlmcEnergyEfficientIndicator;
@@ -191,6 +207,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _fhlmcUcdCaseFileId;
         private DirtyValue<bool?>? _fhlmcUcdSuccessFlag;
         private DirtyValue<bool?>? _finalInspectionReqIndicator;
+        private DirtyValue<decimal?>? _financeChargeAmount;
+        private DirtyValue<decimal?>? _financeChargeFees;
         private DirtyValue<DateTime?>? _firstPaymentChangeDate;
         private DirtyValue<decimal?>? _firstPaymentLetterAdditionalInsuranceAmount;
         private DirtyValue<decimal?>? _firstPaymentLetterCityTaxes;
@@ -226,6 +244,8 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _gracePeriodDays;
         private DirtyValue<DateTime?>? _gracePeriodStartDate;
         private DirtyValue<string?>? _gracePeriodStartTrigger;
+        private DirtyValue<string?>? _gseRefinancePurposeType;
+        private DirtyValue<string?>? _gseResult;
         private DirtyValue<decimal?>? _guaranteeFeeCollected;
         private DirtyValue<int?>? _hazardCoverageTerm;
         private DirtyValue<decimal?>? _hazardDeductible;
@@ -237,8 +257,12 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _hazardPolicyEffectiveDate;
         private DirtyValue<string?>? _hazardPolicyType;
         private DirtyValue<DateTime?>? _hazardPremiumDueDate;
+        private DirtyValue<string?>? _highCostResult;
+        private DirtyValue<string?>? _higherPricedCoveredTrans;
+        private DirtyValue<string?>? _higherPricedResult;
         private DirtyValue<bool?>? _highPricedLoanIndicator;
         private DirtyValue<string?>? _highPricedMortageLoanIndicator;
+        private DirtyValue<string?>? _hmdaResult;
         private DirtyValue<decimal?>? _hoaBudgetedAssessmentIncome;
         private DirtyValue<decimal?>? _hoaBudgetedReplacementReserves;
         private DirtyValue<bool?>? _hoaLitigationStatus;
@@ -268,6 +292,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _isTheHighestAndTheBestUseOfSubjectPropertyAsImproved;
         private DirtyValue<bool?>? _isWindHailInsurance;
         private DirtyValue<bool?>? _jumbo;
+        private DirtyValue<DateTime?>? _lastActionTakenDate;
+        private DirtyValue<string?>? _lastActionTakenStatus;
         private DirtyValue<string?>? _lastAusResult;
         private DirtyValue<DateTime?>? _lastAusRunDate;
         private DirtyValue<string?>? _lastAusType;
@@ -307,18 +333,23 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _lFSOtherDate;
         private DirtyValue<string?>? _lFSOtherDateValue;
         private DirtyValue<int?>? _lFSStartOnWeekend;
+        private DirtyValue<string?>? _licenseResult;
         private DirtyValue<bool?>? _lifeOfLoan;
         private DirtyValue<decimal?>? _lifeTimeCap1;
         private DirtyValue<decimal?>? _lifeTimeCap2;
         private DirtyValue<decimal?>? _livingArea;
+        private DirtyValue<int?>? _loanAmortizationTermMonths;
+        private DirtyValue<string?>? _loanAmortizationType;
         private DirtyValue<decimal?>? _loanDiscountFee;
         private DirtyValue<bool?>? _loanIsCommitted;
         private DirtyValue<string?>? _loanProduct;
+        private DirtyValue<string?>? _loanPurposeType;
         private DirtyValue<string?>? _loanStatus;
         private DirtyValue<string?>? _loanStatusChangeUserName;
         private DirtyValue<DateTime?>? _loanStatusDateTimeStamp;
         private DirtyValue<DateTime?>? _loanStatusLastUpdatedDateTime;
         private DirtyValue<string?>? _loanStatusOcr;
+        private DirtyValue<string?>? _loanTermAndFeatures;
         private DirtyValue<DateTime?>? _lomaLomr;
         private DirtyValue<string?>? _lookbackPeriod1;
         private DirtyValue<string?>? _lookbackPeriod2;
@@ -355,8 +386,10 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _masterPolicyWindOrHailPolicyEffectiveDate;
         private DirtyValue<DateTime?>? _masterPolicyWindOrHailPolicyExpirationDate;
         private DirtyValue<string?>? _masterPolicyWindOrHailPolicyNumber;
+        private DirtyValue<DateTime?>? _maturityDate;
         private DirtyValue<decimal?>? _maxFirstChangeRate1;
         private DirtyValue<decimal?>? _maxFirstChangeRate2;
+        private DirtyValue<decimal?>? _maxPrepaymentPenalty;
         private DirtyValue<decimal?>? _minFirstChangeRate1;
         private DirtyValue<decimal?>? _minFirstChangeRate2;
         private DirtyValue<StringEnumValue<MiOrderedBy>>? _miOrderedBy;
@@ -377,6 +410,7 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _nfipPaneldate;
         private DirtyValue<string?>? _nfipPanelNumber;
         private DirtyValue<StringEnumValue<NfipProgramType>>? _nfipProgramType;
+        private DirtyValue<string?>? _nmlsResult;
         private DirtyValue<decimal?>? _nonMortgagePayoffAmount;
         private DirtyValue<decimal?>? _nonShoppableServicesB;
         private DirtyValue<bool?>? _nonTraditionalCredit;
@@ -392,9 +426,13 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _numberOfBedroomUnit4;
         private DirtyValue<int?>? _numberOfBuydownPeriods;
         private DirtyValue<int?>? _numberOfUnits;
+        private DirtyValue<string?>? _ofacResult;
+        private DirtyValue<string?>? _orderedBy;
+        private DirtyValue<DateTime?>? _orderedDate;
         private DirtyValue<decimal?>? _originalPrincipalBalance;
         private DirtyValue<decimal?>? _originationChargedA;
         private DirtyValue<string?>? _otherInsuranceType;
+        private DirtyValue<string?>? _otherResult;
         private DirtyValue<bool?>? _otherTaxesExcludePitiPayment;
         private DirtyValue<string?>? _otherTaxesFrequency;
         private DirtyValue<decimal?>? _otherTaxesMonthlyAmount;
@@ -411,8 +449,11 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _prepaidInterestDays;
         private DirtyValue<bool?>? _prepaymentPenalty;
         private DirtyValue<bool?>? _prepaymentPenaltyIndicator;
+        private DirtyValue<decimal?>? _prepaymentPenaltyPayoff;
         private DirtyValue<bool?>? _prepaymentRiderIndicator;
         private DirtyValue<decimal?>? _principalAndInterestMonthlyPaymentAmount;
+        private DirtyValue<decimal?>? _principalReductionAmount;
+        private DirtyValue<bool?>? _principalReductionRequiredFlag;
         private DirtyValue<DateTime?>? _priorApplicationDate;
         private DirtyValue<decimal?>? _priorDisclosedDailyInterest;
         private DirtyValue<DateTime?>? _priorDisclosureDate;
@@ -430,22 +471,31 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _proposedMortgageInsuranceAmount;
         private DirtyValue<decimal?>? _proposedOtherAmount;
         private DirtyValue<string?>? _proposedRealEstateTaxesAmount;
+        private DirtyValue<bool?>? _pudIndicator;
         private DirtyValue<decimal?>? _purchaseContractSalesPrice;
+        private DirtyValue<string?>? _qmEligible;
+        private DirtyValue<string?>? _qmLoanType;
+        private DirtyValue<string?>? _qmPointsAndFeesLimit;
+        private DirtyValue<decimal?>? _qmPointsAndFeesTotal;
+        private DirtyValue<string?>? _qmPriceBasedLimit;
         private DirtyValue<decimal?>? _rateAdjustmentPeriodicCap;
         private DirtyValue<decimal?>? _rateAdjustmentPeriodicCap2;
         private DirtyValue<decimal?>? _rateReductionBasisPoints;
         private DirtyValue<string?>? _ratesheet;
+        private DirtyValue<decimal?>? _realEstateRelatedFees;
         private DirtyValue<DateTime?>? _receivedDate;
         private DirtyValue<int?>? _recoupmentNumberOfMonths;
         private DirtyValue<bool?>? _reducedMiIndicator;
         private DirtyValue<StringEnumValue<CorrespondentRefinanceType>>? _refinanceType;
         private DirtyValue<bool?>? _refundUnearnedMipIndicator;
         private DirtyValue<DateTime?>? _rejectedDate;
+        private DirtyValue<bool?>? _remoteOnlineNotaryFlag;
         private DirtyValue<bool?>? _renovation;
         private DirtyValue<bool?>? _renovationCompleteIndicator;
         private DirtyValue<bool?>? _renovationProgramIndicator;
         private DirtyValue<decimal?>? _rentAmountUnit1;
         private DirtyValue<decimal?>? _rentAmountUnit2;
+        private DirtyValue<string?>? _reviewId;
         private DirtyList<Rider>? _riders;
         private DirtyValue<DateTime?>? _sarExpirationDate;
         private DirtyList<Scenario>? _scenarios;
@@ -461,9 +511,11 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _statedGrossRent;
         private DirtyValue<string?>? _statedPropertyCondition;
         private DirtyValue<StringEnumValue<PropertyType>>? _statedPropertyType;
+        private DirtyValue<string?>? _stateRulesResult;
         private DirtyValue<bool?>? _stateTaxesExcludePitiPayment;
         private DirtyValue<string?>? _stateTaxesFrequency;
         private DirtyValue<DateTime?>? _stateTaxesNextPaymentDueDate;
+        private DirtyValue<decimal?>? _stateTotalLoanAmount;
         private DirtyValue<string?>? _subjectAddressCity;
         private DirtyValue<StringEnumValue<PropertyImprovementsType>>? _subjectPropertyImproved;
         private DirtyValue<StringEnumValue<State>>? _subjectPropertyState;
@@ -474,6 +526,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _supervisoryAppraiserLicenseNumber;
         private DirtyValue<bool?>? _texasA6Indicator;
         private DirtyValue<bool?>? _texasA6Indicator2;
+        private DirtyValue<string?>? _tilaRespaResult;
+        private DirtyValue<string?>? _tilaRorResult;
+        private DirtyValue<string?>? _tilaToleranceResult;
         private DirtyValue<decimal?>? _topRatioPercent;
         private DirtyValue<decimal?>? _totalEscrowsCollectedAtClosing;
         private DirtyValue<int?>? _totalLateDays;
@@ -489,15 +544,22 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _ucdpOverValuation;
         private DirtyValue<DateTime?>? _ucdSubmissionDate;
         private DirtyValue<string?>? _ucdSubmissionResult;
+        private DirtyValue<string?>? _underwritingFactors;
         private DirtyValue<StringEnumValue<UnderwritingMethod>>? _underwritingMethod;
         private DirtyValue<decimal?>? _undiscountedRate;
         private DirtyValue<decimal?>? _unpaidPrincipalBalance;
+        private DirtyValue<string?>? _upfrontMipDue;
+        private DirtyValue<string?>? _upfrontMipFactorOther;
         private DirtyValue<decimal?>? _upfrontMipRate;
+        private DirtyValue<string?>? _upfrontMipReceived;
+        private DirtyValue<decimal?>? _upfrontPmi;
         private DirtyValue<decimal?>? _upfrontPremiumAmount;
+        private DirtyValue<DateTime?>? _upfrontReceivedDate;
         private DirtyValue<bool?>? _usdaOneTimeClose;
         private DirtyValue<DateTime?>? _vaCashOutNtbComparisonFormDate;
         private DirtyValue<DateTime?>? _vaInsuredDate;
         private DirtyValue<decimal?>? _vaIrrrlStatutoryPAndIAmount;
+        private DirtyValue<decimal?>? _valuationRisk;
         private DirtyList<Valuation>? _valuations;
         private DirtyValue<decimal?>? _valueUsedForAdditionalInsurance;
         private DirtyValue<decimal?>? _valueUsedForFloodInsurance;
@@ -527,6 +589,11 @@ namespace EncompassRest.Loans
         /// Correspondent ABA Number [CORRESPONDENT.X74]
         /// </summary>
         public string? AbaNumber { get => _abaNumber; set => SetField(ref _abaNumber, value); }
+
+        /// <summary>
+        /// Correspondent Ability-to-Repay Loan Type [CORRESPONDENT.X529]
+        /// </summary>
+        public string? AbilityToRepayLoanType { get => _abilityToRepayLoanType; set => SetField(ref _abilityToRepayLoanType, value); }
 
         /// <summary>
         /// Correspondent Account Number [CORRESPONDENT.X75]
@@ -680,6 +747,18 @@ namespace EncompassRest.Loans
         public decimal? AnnualMipRate { get => _annualMipRate; set => SetField(ref _annualMipRate, value); }
 
         /// <summary>
+        /// Correspondent Annual Percentage Rate [CORRESPONDENT.X513]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? AnnualPercentageRate { get => _annualPercentageRate; set => SetField(ref _annualPercentageRate, value); }
+
+        /// <summary>
+        /// Correspondent Average Prime Offer Rate [CORRESPONDENT.X514]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? Apor { get => _apor; set => SetField(ref _apor, value); }
+
+        /// <summary>
         /// Correspondent Appraisal Address County [CORRESPONDENT.X86]
         /// </summary>
         public string? AppraisalAddressCounty { get => _appraisalAddressCounty; set => SetField(ref _appraisalAddressCounty, value); }
@@ -798,7 +877,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Correspondent ARM Index [CORRESPONDENT.X104]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? ArmIndex { get => _armIndex; set => SetField(ref _armIndex, value); }
 
         /// <summary>
@@ -834,6 +913,11 @@ namespace EncompassRest.Loans
         /// Correspondent - Assignment Type [CORRESPONDENT.X476]
         /// </summary>
         public StringEnumValue<AssignmentType> AssignmentType { get => _assignmentType; set => SetField(ref _assignmentType, value); }
+
+        /// <summary>
+        /// Correspondent ATR/QM Result [CORRESPONDENT.X515]
+        /// </summary>
+        public string? AtrQmResult { get => _atrQmResult; set => SetField(ref _atrQmResult, value); }
 
         /// <summary>
         /// Correspondent AUS Appraised Value [CORRESPONDENT.X109]
@@ -962,6 +1046,11 @@ namespace EncompassRest.Loans
         public decimal? AusTotalMonthlyIncome { get => _ausTotalMonthlyIncome; set => SetField(ref _ausTotalMonthlyIncome, value); }
 
         /// <summary>
+        /// Correspondent Auto Order Indicator [CORRESPONDENT.X510]
+        /// </summary>
+        public bool? AutoOrderIndicator { get => _autoOrderIndicator; set => SetField(ref _autoOrderIndicator, value); }
+
+        /// <summary>
         /// Correspondent Auto Publish Conditions [CORRESPONDENT.X55]
         /// </summary>
         public bool? AutoPublishConditions { get => _autoPublishConditions; set => SetField(ref _autoPublishConditions, value); }
@@ -1064,6 +1153,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? BottomRatioPercent { get => _bottomRatioPercent; set => SetField(ref _bottomRatioPercent, value); }
+
+        /// <summary>
+        /// Correspondent Broker Compensation [CORRESPONDENT.X546]
+        /// </summary>
+        public decimal? BrokerCompensation { get => _brokerCompensation; set => SetField(ref _brokerCompensation, value); }
 
         /// <summary>
         /// Subject Property Building Status [CORRESPONDENT.X140]
@@ -1171,6 +1265,12 @@ namespace EncompassRest.Loans
         public string? CollateralTrackingNumber { get => _collateralTrackingNumber; set => SetField(ref _collateralTrackingNumber, value); }
 
         /// <summary>
+        /// Correspondent Collateral Underwriter Risk Score (FNM) [CORRESPONDENT.X557]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_1)]
+        public decimal? CollateralUnderwriterRiskScore { get => _collateralUnderwriterRiskScore; set => SetField(ref _collateralUnderwriterRiskScore, value); }
+
+        /// <summary>
         /// Correspondent Collateral Underwriter Score [CORRESPONDENT.X113]
         /// </summary>
         public string? CollateralUnderwriterScore { get => _collateralUnderwriterScore; set => SetField(ref _collateralUnderwriterScore, value); }
@@ -1187,9 +1287,19 @@ namespace EncompassRest.Loans
         public decimal? CommitmentAmount { get => _commitmentAmount; set => SetField(ref _commitmentAmount, value); }
 
         /// <summary>
+        /// Correspondent Loan Status - Commitment Rate Set Date [5044]
+        /// </summary>
+        public DateTime? CommitmentRateSetDate { get => _commitmentRateSetDate; set => SetField(ref _commitmentRateSetDate, value); }
+
+        /// <summary>
         /// Correspondent Loan Status - Commitment Type [4105]
         /// </summary>
         public StringEnumValue<CommitmentType> CommitmentType { get => _commitmentType; set => SetField(ref _commitmentType, value); }
+
+        /// <summary>
+        /// Correspondent Compliance Review Result [CORRESPONDENT.X506]
+        /// </summary>
+        public string? ComplianceReviewResult { get => _complianceReviewResult; set => SetField(ref _complianceReviewResult, value); }
 
         /// <summary>
         /// Correspondent Loan Status - Purchase Approval Date [3920]
@@ -1261,6 +1371,11 @@ namespace EncompassRest.Loans
         /// Correspondent County Taxes Next Payment Due Date [CORRESPONDENT.X259]
         /// </summary>
         public DateTime? CountyTaxesNextPaymentDueDate { get => _countyTaxesNextPaymentDueDate; set => SetField(ref _countyTaxesNextPaymentDueDate, value); }
+
+        /// <summary>
+        /// Correspondent Credit Related Ins Premium [CORRESPONDENT.X545]
+        /// </summary>
+        public decimal? CreditRelatedInsPremium { get => _creditRelatedInsPremium; set => SetField(ref _creditRelatedInsPremium, value); }
 
         /// <summary>
         /// Correspondent Credit Report  [CORRESPONDENT.X157]
@@ -1341,6 +1456,11 @@ namespace EncompassRest.Loans
         public IList<Disclosure> Disclosures { get => GetField(ref _disclosures); set => SetField(ref _disclosures, value); }
 
         /// <summary>
+        /// Correspondent Discount Point Fees [CORRESPONDENT.X541]
+        /// </summary>
+        public decimal? DiscountPointFees { get => _discountPointFees; set => SetField(ref _discountPointFees, value); }
+
+        /// <summary>
         /// Correspondent Discount Points Applied [CORRESPONDENT.X39]
         /// </summary>
         public decimal? DiscountPointsApplied { get => _discountPointsApplied; set => SetField(ref _discountPointsApplied, value); }
@@ -1349,6 +1469,16 @@ namespace EncompassRest.Loans
         /// Correspondent - Discount Points Paid by Other [CORRESPONDENT.X485]
         /// </summary>
         public decimal? DiscountPointsPaidbyOther { get => _discountPointsPaidbyOther; set => SetField(ref _discountPointsPaidbyOther, value); }
+
+        /// <summary>
+        /// Correspondent Document File Status (FNM) [CORRESPONDENT.X556]
+        /// </summary>
+        public StringEnumValue<DocumentFileStatusFannie> DocumentFileStatusFannie { get => _documentFileStatusFannie; set => SetField(ref _documentFileStatusFannie, value); }
+
+        /// <summary>
+        /// Correspondent Document File Status (FRE) [CORRESPONDENT.X558]
+        /// </summary>
+        public StringEnumValue<DocumentFileStatusFreddie> DocumentFileStatusFreddie { get => _documentFileStatusFreddie; set => SetField(ref _documentFileStatusFreddie, value); }
 
         /// <summary>
         /// Correspondent - Document Receipt Date [CORRESPONDENT.X483]
@@ -1387,6 +1517,11 @@ namespace EncompassRest.Loans
         public bool? ENoteIndicator { get => _eNoteIndicator; set => SetField(ref _eNoteIndicator, value); }
 
         /// <summary>
+        /// Correspondent Enterprise Rules Result [CORRESPONDENT.X525]
+        /// </summary>
+        public string? EnterpriseRulesResult { get => _enterpriseRulesResult; set => SetField(ref _enterpriseRulesResult, value); }
+
+        /// <summary>
         /// Undefined [CORRESPONDENT.X174]
         /// </summary>
         public decimal? EscrowHoldback { get => _escrowHoldback; set => SetField(ref _escrowHoldback, value); }
@@ -1407,10 +1542,20 @@ namespace EncompassRest.Loans
         public decimal? EstValueOfRepairs { get => _estValueOfRepairs; set => SetField(ref _estValueOfRepairs, value); }
 
         /// <summary>
+        /// Correspondent Federal Total Loan Amount [CORRESPONDENT.X511]
+        /// </summary>
+        public decimal? FederalTotalLoanAmount { get => _federalTotalLoanAmount; set => SetField(ref _federalTotalLoanAmount, value); }
+
+        /// <summary>
         /// Correspondent USDA - Loan Closing - Fee Rate [CORRESPONDENT.X16]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? FeeRate { get => _feeRate; set => SetField(ref _feeRate, value); }
+
+        /// <summary>
+        /// Correspondent Fees Paid to Affiliates [CORRESPONDENT.X547]
+        /// </summary>
+        public decimal? FeesPaidToAffiliates { get => _feesPaidToAffiliates; set => SetField(ref _feesPaidToAffiliates, value); }
 
         /// <summary>
         /// Correspondent FHA Insured Date [CORRESPONDENT.X486]
@@ -1447,6 +1592,16 @@ namespace EncompassRest.Loans
         /// Correspondent Final Inspection Req Indicator [CORRESPONDENT.X189]
         /// </summary>
         public bool? FinalInspectionReqIndicator { get => _finalInspectionReqIndicator; set => SetField(ref _finalInspectionReqIndicator, value); }
+
+        /// <summary>
+        /// Correspondent Finance Charge Amount [CORRESPONDENT.X539]
+        /// </summary>
+        public decimal? FinanceChargeAmount { get => _financeChargeAmount; set => SetField(ref _financeChargeAmount, value); }
+
+        /// <summary>
+        /// Correspondent Finance Charge Fees [CORRESPONDENT.X538]
+        /// </summary>
+        public decimal? FinanceChargeFees { get => _financeChargeFees; set => SetField(ref _financeChargeFees, value); }
 
         /// <summary>
         /// Correspondent First Rate Change Payment Effective Date [CORRESPONDENT.X190]
@@ -1624,6 +1779,16 @@ namespace EncompassRest.Loans
         public string? GracePeriodStartTrigger { get => _gracePeriodStartTrigger; set => SetField(ref _gracePeriodStartTrigger, value); }
 
         /// <summary>
+        /// Correspondent GSE Refinance Purpose Type [CORRESPONDENT.X564]
+        /// </summary>
+        public string? GseRefinancePurposeType { get => _gseRefinancePurposeType; set => SetField(ref _gseRefinancePurposeType, value); }
+
+        /// <summary>
+        /// Correspondent GSE Result [CORRESPONDENT.X524]
+        /// </summary>
+        public string? GseResult { get => _gseResult; set => SetField(ref _gseResult, value); }
+
+        /// <summary>
         /// Correspondent USDA - Tracking - Guarantee Fee Collected [CORRESPONDENT.X17]
         /// </summary>
         public decimal? GuaranteeFeeCollected { get => _guaranteeFeeCollected; set => SetField(ref _guaranteeFeeCollected, value); }
@@ -1679,6 +1844,21 @@ namespace EncompassRest.Loans
         public DateTime? HazardPremiumDueDate { get => _hazardPremiumDueDate; set => SetField(ref _hazardPremiumDueDate, value); }
 
         /// <summary>
+        /// Correspondent High Cost Result [CORRESPONDENT.X519]
+        /// </summary>
+        public string? HighCostResult { get => _highCostResult; set => SetField(ref _highCostResult, value); }
+
+        /// <summary>
+        /// Correspondent Higher-Priced Covered Trans [CORRESPONDENT.X530]
+        /// </summary>
+        public string? HigherPricedCoveredTrans { get => _higherPricedCoveredTrans; set => SetField(ref _higherPricedCoveredTrans, value); }
+
+        /// <summary>
+        /// Correspondent Higher Priced Result [CORRESPONDENT.X520]
+        /// </summary>
+        public string? HigherPricedResult { get => _higherPricedResult; set => SetField(ref _higherPricedResult, value); }
+
+        /// <summary>
         /// Correspondent - High Priced Mortgage Loan Indicator [CORRESPONDENT.X474]
         /// </summary>
         public bool? HighPricedLoanIndicator { get => _highPricedLoanIndicator; set => SetField(ref _highPricedLoanIndicator, value); }
@@ -1687,6 +1867,11 @@ namespace EncompassRest.Loans
         /// Obsolete - Correspondent High Priced Mortgage Loan Indicator [CORRESPONDENT.X207]
         /// </summary>
         public string? HighPricedMortageLoanIndicator { get => _highPricedMortageLoanIndicator; set => SetField(ref _highPricedMortageLoanIndicator, value); }
+
+        /// <summary>
+        /// Correspondent HMDA Result [CORRESPONDENT.X526]
+        /// </summary>
+        public string? HmdaResult { get => _hmdaResult; set => SetField(ref _hmdaResult, value); }
 
         /// <summary>
         /// Correspondent HOA Budgeted Assessment Income [CORRESPONDENT.X208]
@@ -1835,6 +2020,16 @@ namespace EncompassRest.Loans
         /// Correspondent Jumbo [CORRESPONDENT.X362]
         /// </summary>
         public bool? Jumbo { get => _jumbo; set => SetField(ref _jumbo, value); }
+
+        /// <summary>
+        /// Correspondent Last Action Taken Date [CORRESPONDENT.X555]
+        /// </summary>
+        public DateTime? LastActionTakenDate { get => _lastActionTakenDate; set => SetField(ref _lastActionTakenDate, value); }
+
+        /// <summary>
+        /// Correspondent Last Action Taken Status [CORRESPONDENT.X554]
+        /// </summary>
+        public string? LastActionTakenStatus { get => _lastActionTakenStatus; set => SetField(ref _lastActionTakenStatus, value); }
 
         /// <summary>
         /// Correspondent Last AUS Result [CORRESPONDENT.X231]
@@ -2037,6 +2232,11 @@ namespace EncompassRest.Loans
         public int? LFSStartOnWeekend { get => _lFSStartOnWeekend; set => SetField(ref _lFSStartOnWeekend, value); }
 
         /// <summary>
+        /// Correspondent License Result [CORRESPONDENT.X522]
+        /// </summary>
+        public string? LicenseResult { get => _licenseResult; set => SetField(ref _licenseResult, value); }
+
+        /// <summary>
         /// Correspondent Life Of Loan [CORRESPONDENT.X238]
         /// </summary>
         public bool? LifeOfLoan { get => _lifeOfLoan; set => SetField(ref _lifeOfLoan, value); }
@@ -2059,6 +2259,16 @@ namespace EncompassRest.Loans
         public decimal? LivingArea { get => _livingArea; set => SetField(ref _livingArea, value); }
 
         /// <summary>
+        /// Correspondent Loan Amortization Term Months [CORRESPONDENT.X561]
+        /// </summary>
+        public int? LoanAmortizationTermMonths { get => _loanAmortizationTermMonths; set => SetField(ref _loanAmortizationTermMonths, value); }
+
+        /// <summary>
+        /// Correspondent Loan Amortization Type [CORRESPONDENT.X562]
+        /// </summary>
+        public string? LoanAmortizationType { get => _loanAmortizationType; set => SetField(ref _loanAmortizationType, value); }
+
+        /// <summary>
         /// Correspondent Loan Discount Fee [CORRESPONDENT.X242]
         /// </summary>
         public decimal? LoanDiscountFee { get => _loanDiscountFee; set => SetField(ref _loanDiscountFee, value); }
@@ -2072,6 +2282,11 @@ namespace EncompassRest.Loans
         /// Correspondent Disclosed Product [CORRESPONDENT.X28]
         /// </summary>
         public string? LoanProduct { get => _loanProduct; set => SetField(ref _loanProduct, value); }
+
+        /// <summary>
+        /// Correspondent Loan Purpose Type [CORRESPONDENT.X560]
+        /// </summary>
+        public string? LoanPurposeType { get => _loanPurposeType; set => SetField(ref _loanPurposeType, value); }
 
         /// <summary>
         /// Correspondent Loan Status [CORRESPONDENT.X53]
@@ -2099,6 +2314,11 @@ namespace EncompassRest.Loans
         /// Correspondent Loan Status OCR [CORRESPONDENT.X244]
         /// </summary>
         public string? LoanStatusOcr { get => _loanStatusOcr; set => SetField(ref _loanStatusOcr, value); }
+
+        /// <summary>
+        /// Correspondent Loan Term and Features [CORRESPONDENT.X531]
+        /// </summary>
+        public string? LoanTermAndFeatures { get => _loanTermAndFeatures; set => SetField(ref _loanTermAndFeatures, value); }
 
         /// <summary>
         /// Correspondent LOMA/LOMR [CORRESPONDENT.X247]
@@ -2282,6 +2502,11 @@ namespace EncompassRest.Loans
         public string? MasterPolicyWindOrHailPolicyNumber { get => _masterPolicyWindOrHailPolicyNumber; set => SetField(ref _masterPolicyWindOrHailPolicyNumber, value); }
 
         /// <summary>
+        /// Correspondent Loan Maturity Date [CORRESPONDENT.X563]
+        /// </summary>
+        public DateTime? MaturityDate { get => _maturityDate; set => SetField(ref _maturityDate, value); }
+
+        /// <summary>
         /// Correspondent Max First Change Rate 1 [CORRESPONDENT.X250]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
@@ -2292,6 +2517,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? MaxFirstChangeRate2 { get => _maxFirstChangeRate2; set => SetField(ref _maxFirstChangeRate2, value); }
+
+        /// <summary>
+        /// Correspondent Max Prepayment Penalty [CORRESPONDENT.X543]
+        /// </summary>
+        public decimal? MaxPrepaymentPenalty { get => _maxPrepaymentPenalty; set => SetField(ref _maxPrepaymentPenalty, value); }
 
         /// <summary>
         /// Correspondent Min First Change Rate 1 [CORRESPONDENT.X253]
@@ -2397,6 +2627,11 @@ namespace EncompassRest.Loans
         public StringEnumValue<NfipProgramType> NfipProgramType { get => _nfipProgramType; set => SetField(ref _nfipProgramType, value); }
 
         /// <summary>
+        /// Correspondent NMLS Result [CORRESPONDENT.X523]
+        /// </summary>
+        public string? NmlsResult { get => _nmlsResult; set => SetField(ref _nmlsResult, value); }
+
+        /// <summary>
         /// Correspondent Non-Mortgage Payoff Amount [CORRESPONDENT.X264]
         /// </summary>
         public decimal? NonMortgagePayoffAmount { get => _nonMortgagePayoffAmount; set => SetField(ref _nonMortgagePayoffAmount, value); }
@@ -2472,6 +2707,21 @@ namespace EncompassRest.Loans
         public int? NumberOfUnits { get => _numberOfUnits; set => SetField(ref _numberOfUnits, value); }
 
         /// <summary>
+        /// Correspondent OFAC Result [CORRESPONDENT.X528]
+        /// </summary>
+        public string? OfacResult { get => _ofacResult; set => SetField(ref _ofacResult, value); }
+
+        /// <summary>
+        /// Correspondent Ordered By [CORRESPONDENT.X507]
+        /// </summary>
+        public string? OrderedBy { get => _orderedBy; set => SetField(ref _orderedBy, value); }
+
+        /// <summary>
+        /// Correspondent Ordered Date [CORRESPONDENT.X508]
+        /// </summary>
+        public DateTime? OrderedDate { get => _orderedDate; set => SetField(ref _orderedDate, value); }
+
+        /// <summary>
         /// Correspondent Loan Status - Original Principal Balance [4107]
         /// </summary>
         public decimal? OriginalPrincipalBalance { get => _originalPrincipalBalance; set => SetField(ref _originalPrincipalBalance, value); }
@@ -2485,6 +2735,11 @@ namespace EncompassRest.Loans
         /// Correspondent Other Insurance Type [CORRESPONDENT.X451]
         /// </summary>
         public string? OtherInsuranceType { get => _otherInsuranceType; set => SetField(ref _otherInsuranceType, value); }
+
+        /// <summary>
+        /// Correspondent Other Result [CORRESPONDENT.X527]
+        /// </summary>
+        public string? OtherResult { get => _otherResult; set => SetField(ref _otherResult, value); }
 
         /// <summary>
         /// Correspondent Other Taxes Exclude PITI Payment [CORRESPONDENT.X181]
@@ -2571,6 +2826,11 @@ namespace EncompassRest.Loans
         public bool? PrepaymentPenaltyIndicator { get => _prepaymentPenaltyIndicator; set => SetField(ref _prepaymentPenaltyIndicator, value); }
 
         /// <summary>
+        /// Correspondent Prepayment Penalty Payoff [CORRESPONDENT.X544]
+        /// </summary>
+        public decimal? PrepaymentPenaltyPayoff { get => _prepaymentPenaltyPayoff; set => SetField(ref _prepaymentPenaltyPayoff, value); }
+
+        /// <summary>
         /// Correspondent Prepayment Rider Indicator [CORRESPONDENT.X165]
         /// </summary>
         public bool? PrepaymentRiderIndicator { get => _prepaymentRiderIndicator; set => SetField(ref _prepaymentRiderIndicator, value); }
@@ -2579,6 +2839,16 @@ namespace EncompassRest.Loans
         /// Correspondent Mo Pymt (P&amp;I) [CORRESPONDENT.X3]
         /// </summary>
         public decimal? PrincipalAndInterestMonthlyPaymentAmount { get => _principalAndInterestMonthlyPaymentAmount; set => SetField(ref _principalAndInterestMonthlyPaymentAmount, value); }
+
+        /// <summary>
+        /// Correspondent Principal Reduction Amount [CORRESPONDENT.X553]
+        /// </summary>
+        public decimal? PrincipalReductionAmount { get => _principalReductionAmount; set => SetField(ref _principalReductionAmount, value); }
+
+        /// <summary>
+        /// Correspondent Principal Reduction Required [CORRESPONDENT.X552]
+        /// </summary>
+        public bool? PrincipalReductionRequiredFlag { get => _principalReductionRequiredFlag; set => SetField(ref _principalReductionRequiredFlag, value); }
 
         /// <summary>
         /// Correspondent Compliance Review - Prior Application Date [CORRESPONDENT.X62]
@@ -2667,9 +2937,39 @@ namespace EncompassRest.Loans
         public string? ProposedRealEstateTaxesAmount { get => _proposedRealEstateTaxesAmount; set => SetField(ref _proposedRealEstateTaxesAmount, value); }
 
         /// <summary>
+        /// Correspondent PUD Indicator [CORRESPONDENT.X565]
+        /// </summary>
+        public bool? PudIndicator { get => _pudIndicator; set => SetField(ref _pudIndicator, value); }
+
+        /// <summary>
         /// Correspondent Purchase Contract Sales Price [CORRESPONDENT.X308]
         /// </summary>
         public decimal? PurchaseContractSalesPrice { get => _purchaseContractSalesPrice; set => SetField(ref _purchaseContractSalesPrice, value); }
+
+        /// <summary>
+        /// Correspondent QM Eligible [CORRESPONDENT.X534]
+        /// </summary>
+        public string? QmEligible { get => _qmEligible; set => SetField(ref _qmEligible, value); }
+
+        /// <summary>
+        /// Correspondent QM Loan Type [CORRESPONDENT.X533]
+        /// </summary>
+        public string? QmLoanType { get => _qmLoanType; set => SetField(ref _qmLoanType, value); }
+
+        /// <summary>
+        /// Correspondent QM Points and Fees Limit [CORRESPONDENT.X536]
+        /// </summary>
+        public string? QmPointsAndFeesLimit { get => _qmPointsAndFeesLimit; set => SetField(ref _qmPointsAndFeesLimit, value); }
+
+        /// <summary>
+        /// Correspondent QM Points and Fees Total [CORRESPONDENT.X535]
+        /// </summary>
+        public decimal? QmPointsAndFeesTotal { get => _qmPointsAndFeesTotal; set => SetField(ref _qmPointsAndFeesTotal, value); }
+
+        /// <summary>
+        /// Correspondent QM Price-Based Limit [CORRESPONDENT.X537]
+        /// </summary>
+        public string? QmPriceBasedLimit { get => _qmPriceBasedLimit; set => SetField(ref _qmPriceBasedLimit, value); }
 
         /// <summary>
         /// Correspondent Rate Adjustment Periodic Cap [CORRESPONDENT.X309]
@@ -2693,6 +2993,11 @@ namespace EncompassRest.Loans
         /// Correspondent Loan Status - Rate Sheet ID [3923]
         /// </summary>
         public string? Ratesheet { get => _ratesheet; set => SetField(ref _ratesheet, value); }
+
+        /// <summary>
+        /// Correspondent Real Estate Related Fees [CORRESPONDENT.X540]
+        /// </summary>
+        public decimal? RealEstateRelatedFees { get => _realEstateRelatedFees; set => SetField(ref _realEstateRelatedFees, value); }
 
         /// <summary>
         /// Correspondent Loan Status - Received Date [3917]
@@ -2725,6 +3030,11 @@ namespace EncompassRest.Loans
         public DateTime? RejectedDate { get => _rejectedDate; set => SetField(ref _rejectedDate, value); }
 
         /// <summary>
+        /// Correspondent Remote Online Notary [5004]
+        /// </summary>
+        public bool? RemoteOnlineNotaryFlag { get => _remoteOnlineNotaryFlag; set => SetField(ref _remoteOnlineNotaryFlag, value); }
+
+        /// <summary>
         /// Correspondent - Renovation [CORRESPONDENT.X479]
         /// </summary>
         public bool? Renovation { get => _renovation; set => SetField(ref _renovation, value); }
@@ -2748,6 +3058,11 @@ namespace EncompassRest.Loans
         /// Correspondent Rent Amount Unit 2 [CORRESPONDENT.X315]
         /// </summary>
         public decimal? RentAmountUnit2 { get => _rentAmountUnit2; set => SetField(ref _rentAmountUnit2, value); }
+
+        /// <summary>
+        /// Correspondent Review Id [CORRESPONDENT.X509]
+        /// </summary>
+        public string? ReviewId { get => _reviewId; set => SetField(ref _reviewId, value); }
 
         /// <summary>
         /// Correspondent Riders
@@ -2828,6 +3143,11 @@ namespace EncompassRest.Loans
         public StringEnumValue<PropertyType> StatedPropertyType { get => _statedPropertyType; set => SetField(ref _statedPropertyType, value); }
 
         /// <summary>
+        /// Correspondent State Rules Result [CORRESPONDENT.X521]
+        /// </summary>
+        public string? StateRulesResult { get => _stateRulesResult; set => SetField(ref _stateRulesResult, value); }
+
+        /// <summary>
         /// Correspondent State Taxes Exclude from PITI Payment [CORRESPONDENT.X182]
         /// </summary>
         public bool? StateTaxesExcludePitiPayment { get => _stateTaxesExcludePitiPayment; set => SetField(ref _stateTaxesExcludePitiPayment, value); }
@@ -2841,6 +3161,11 @@ namespace EncompassRest.Loans
         /// Correspondent State Taxes Next Payment Due Date [CORRESPONDENT.X261]
         /// </summary>
         public DateTime? StateTaxesNextPaymentDueDate { get => _stateTaxesNextPaymentDueDate; set => SetField(ref _stateTaxesNextPaymentDueDate, value); }
+
+        /// <summary>
+        /// Correspondent State Total Loan Amount [CORRESPONDENT.X512]
+        /// </summary>
+        public decimal? StateTotalLoanAmount { get => _stateTotalLoanAmount; set => SetField(ref _stateTotalLoanAmount, value); }
 
         /// <summary>
         /// Correspondent Subject Address City [CORRESPONDENT.X330]
@@ -2891,6 +3216,21 @@ namespace EncompassRest.Loans
         /// Correspondent Texas A6 Indicator 2 [CORRESPONDENT.X338]
         /// </summary>
         public bool? TexasA6Indicator2 { get => _texasA6Indicator2; set => SetField(ref _texasA6Indicator2, value); }
+
+        /// <summary>
+        /// Correspondent TILA/RESPA Result [CORRESPONDENT.X516]
+        /// </summary>
+        public string? TilaRespaResult { get => _tilaRespaResult; set => SetField(ref _tilaRespaResult, value); }
+
+        /// <summary>
+        /// Correspondent TILA ROR Result [CORRESPONDENT.X517]
+        /// </summary>
+        public string? TilaRorResult { get => _tilaRorResult; set => SetField(ref _tilaRorResult, value); }
+
+        /// <summary>
+        /// Correspondent TILA Tolerance Result [CORRESPONDENT.X518]
+        /// </summary>
+        public string? TilaToleranceResult { get => _tilaToleranceResult; set => SetField(ref _tilaToleranceResult, value); }
 
         /// <summary>
         /// Correspondent Trans Details Qual Ratio Top [CORRESPONDENT.X41]
@@ -2970,6 +3310,11 @@ namespace EncompassRest.Loans
         public string? UcdSubmissionResult { get => _ucdSubmissionResult; set => SetField(ref _ucdSubmissionResult, value); }
 
         /// <summary>
+        /// Correspondent Underwriting Factors [CORRESPONDENT.X532]
+        /// </summary>
+        public string? UnderwritingFactors { get => _underwritingFactors; set => SetField(ref _underwritingFactors, value); }
+
+        /// <summary>
         /// Correspondent Underwriting Method [CORRESPONDENT.X347]
         /// </summary>
         public StringEnumValue<UnderwritingMethod> UnderwritingMethod { get => _underwritingMethod; set => SetField(ref _underwritingMethod, value); }
@@ -2986,15 +3331,40 @@ namespace EncompassRest.Loans
         public decimal? UnpaidPrincipalBalance { get => _unpaidPrincipalBalance; set => SetField(ref _unpaidPrincipalBalance, value); }
 
         /// <summary>
+        /// Correspondent Upfront MIP Due [CORRESPONDENT.X548]
+        /// </summary>
+        public string? UpfrontMipDue { get => _upfrontMipDue; set => SetField(ref _upfrontMipDue, value); }
+
+        /// <summary>
+        /// Correspondent Upfront MIP Factor Other [CORRESPONDENT.X550]
+        /// </summary>
+        public string? UpfrontMipFactorOther { get => _upfrontMipFactorOther; set => SetField(ref _upfrontMipFactorOther, value); }
+
+        /// <summary>
         /// Correspondent Upfront MIP Rate [CORRESPONDENT.X349]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_6)]
         public decimal? UpfrontMipRate { get => _upfrontMipRate; set => SetField(ref _upfrontMipRate, value); }
 
         /// <summary>
+        /// Correspondent Upfront MIP Received [CORRESPONDENT.X549]
+        /// </summary>
+        public string? UpfrontMipReceived { get => _upfrontMipReceived; set => SetField(ref _upfrontMipReceived, value); }
+
+        /// <summary>
+        /// Correspondent Upfront PMI [CORRESPONDENT.X542]
+        /// </summary>
+        public decimal? UpfrontPmi { get => _upfrontPmi; set => SetField(ref _upfrontPmi, value); }
+
+        /// <summary>
         /// Correspondent Up Front Premium Amt [CORRESPONDENT.X350]
         /// </summary>
         public decimal? UpfrontPremiumAmount { get => _upfrontPremiumAmount; set => SetField(ref _upfrontPremiumAmount, value); }
+
+        /// <summary>
+        /// Correspondent Upfront Received Date [CORRESPONDENT.X551]
+        /// </summary>
+        public DateTime? UpfrontReceivedDate { get => _upfrontReceivedDate; set => SetField(ref _upfrontReceivedDate, value); }
 
         /// <summary>
         /// Correspondent USDA One Time Close [CORRESPONDENT.X445]
@@ -3015,6 +3385,12 @@ namespace EncompassRest.Loans
         /// Correspondent Compliance Review - VA IRRRL Statutory P&amp;I Amount [CORRESPONDENT.X61]
         /// </summary>
         public decimal? VaIrrrlStatutoryPAndIAmount { get => _vaIrrrlStatutoryPAndIAmount; set => SetField(ref _vaIrrrlStatutoryPAndIAmount, value); }
+
+        /// <summary>
+        /// Correspondent Valuation Risk (FRE) [CORRESPONDENT.X559]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_1)]
+        public decimal? ValuationRisk { get => _valuationRisk; set => SetField(ref _valuationRisk, value); }
 
         /// <summary>
         /// Correspondent Valuations

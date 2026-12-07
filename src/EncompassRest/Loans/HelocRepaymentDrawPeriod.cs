@@ -35,7 +35,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// HelocRepaymentDrawPeriod IndexRatePercent [HTDNN02], [HTRNN02]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5, ReadOnly = true)]
         public decimal? IndexRatePercent { get => _indexRatePercent; set => SetField(ref _indexRatePercent, value); }
 
         /// <summary>

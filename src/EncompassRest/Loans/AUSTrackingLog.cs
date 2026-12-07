@@ -81,10 +81,12 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _logCreatedOn;
         private DirtyValue<string?>? _logCreditAgency1;
         private DirtyValue<string?>? _logCreditAgency2;
+        private DirtyValue<string?>? _logCreditReferenceId;
         private DirtyValue<DateTime?>? _logCreditReportDate1;
         private DirtyValue<DateTime?>? _logCreditReportDate2;
         private DirtyValue<string?>? _logCreditReportID1;
         private DirtyValue<string?>? _logCreditReportID2;
+        private DirtyValue<string?>? _logCreditReportType;
         private DirtyValue<StringEnumValue<AmortizationType>>? _logCuredAmortizationType;
         private DirtyValue<int?>? _logCuredAppraisedValue;
         private DirtyValue<string?>? _logCuredAusAverageMedianCreditScore;
@@ -198,6 +200,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _logProposedHousingPITI;
         private DirtyValue<decimal?>? _logProposedMortgageInsurance;
         private DirtyValue<decimal?>? _logProposedOtherPayment;
+        private DirtyValue<decimal?>? _logProposedSupplementalInsurance;
         private DirtyValue<decimal?>? _logProposedTaxes;
         private DirtyValue<decimal?>? _logProposedTotalHousingPayment;
         private DirtyValue<decimal?>? _logProposedTotalMonthlyDebt;
@@ -596,6 +599,11 @@ namespace EncompassRest.Loans
         public string? LogCreditAgency2 { get => _logCreditAgency2; set => SetField(ref _logCreditAgency2, value); }
 
         /// <summary>
+        /// AUS Tracking - Credit Reference ID [AUS.X201]
+        /// </summary>
+        public string? LogCreditReferenceId { get => _logCreditReferenceId; set => SetField(ref _logCreditReferenceId, value); }
+
+        /// <summary>
         /// AUS Tracking - Fannie Mae - Credit Report Date 1 [AUS.X87]
         /// </summary>
         public DateTime? LogCreditReportDate1 { get => _logCreditReportDate1; set => SetField(ref _logCreditReportDate1, value); }
@@ -614,6 +622,11 @@ namespace EncompassRest.Loans
         /// AUS Tracking - Fannie Mae - Credit Report ID 2 [AUS.X90]
         /// </summary>
         public string? LogCreditReportID2 { get => _logCreditReportID2; set => SetField(ref _logCreditReportID2, value); }
+
+        /// <summary>
+        /// AUS Tracking - Credit Report Type [AUS.X202]
+        /// </summary>
+        public string? LogCreditReportType { get => _logCreditReportType; set => SetField(ref _logCreditReportType, value); }
 
         /// <summary>
         /// Cured AUS Tracking - Amortization Type [AUS.CuredX22]
@@ -1208,6 +1221,11 @@ namespace EncompassRest.Loans
         /// AUS Tracking - Proposed Monthly Payment / Debt - Other [AUS.X31]
         /// </summary>
         public decimal? LogProposedOtherPayment { get => _logProposedOtherPayment; set => SetField(ref _logProposedOtherPayment, value); }
+
+        /// <summary>
+        /// AUS Tracking - Proposed Monthly Payment / Debt - Supplemental Insurance [AUS.X200]
+        /// </summary>
+        public decimal? LogProposedSupplementalInsurance { get => _logProposedSupplementalInsurance; set => SetField(ref _logProposedSupplementalInsurance, value); }
 
         /// <summary>
         /// AUS Tracking - Proposed Monthly Payment / Debt - Taxes [AUS.X28]

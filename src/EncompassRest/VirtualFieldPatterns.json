@@ -516,6 +516,46 @@
   },
   {
     "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X192.{0}",
+    "Description": "Last Snapshot - AUS Tracking - File Type - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X193.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Fatal Edit Info - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X194.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Order Status - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X195.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Error Info - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X196.{0}",
+    "Description": "Last Snapshot - AUS Tracking - AUS Order LinkId  - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X197.{0}",
+    "Description": "Last Snapshot - AUS Tracking - AUS Log Extension Id - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X198.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Aus Response File Name - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X199.{0}",
+    "Description": "Last Snapshot - AUS Tracking - AUS Average Median Credit Score - {0}"
+  },
+  {
+    "Format": 101,
     "FieldId": "AUSTRACKING.AUS.X2.{0}",
     "Description": "Last Snapshot - AUS Tracking - Underwriting Risk Assess Other Type - {0}"
   },
@@ -523,6 +563,21 @@
     "Format": 101,
     "FieldId": "AUSTRACKING.AUS.X20.{0}",
     "Description": "Last Snapshot - AUS Tracking - Loan Type - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "AUSTRACKING.AUS.X200.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Proposed Monthly Payment / Debt - Supplemental Insurance - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X201.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Credit Reference ID - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "AUSTRACKING.AUS.X202.{0}",
+    "Description": "Last Snapshot - AUS Tracking - Credit Report Type - {0}"
   },
   {
     "Format": 201,
@@ -1071,6 +1126,96 @@
   },
   {
     "Format": 301,
+    "FieldId": "CPATRACKING.AnticipatedPurchaseDate.{0}",
+    "Description": "CPA Anticipated Purchase Date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "CPATRACKING.CreatedByUserId.{0}",
+    "Description": "CPA Created By User ID - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "CPATRACKING.CreatedByUserName.{0}",
+    "Description": "CPA Created By User Name - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.CurrentPrincipal.{0}",
+    "Description": "CPA Current Principal - {0}"
+  },
+  {
+    "Format": 211,
+    "FieldId": "CPATRACKING.FinalBuyPrice.{0}",
+    "Description": "CPA Final Buy Price - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "CPATRACKING.FirstPaymentDate.{0}",
+    "Description": "CPA First Payment Date - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.FirstScheduledPaymentAmount.{0}",
+    "Description": "CPA First Scheduled Payment Amount - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.LoanAmount.{0}",
+    "Description": "CPA Loan Amount - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.PaymentHistoryCalculatedPurchasedPrincipal.{0}",
+    "Description": "CPA Payment History - Calculated Purchased Principal - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "CPATRACKING.PurchaseDate.{0}",
+    "Description": "CPA Purchase Date - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.PurchaseDetailsInterest.{0}",
+    "Description": "CPA Purchase Details - Interest - {0}"
+  },
+  {
+    "Format": 201,
+    "FieldId": "CPATRACKING.PurchaseDetailsInterestDays.{0}",
+    "Description": "CPA Purchase Details - Interest Days - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.PurchaseDetailsPurchasedPrincipal.{0}",
+    "Description": "CPA Purchase Details - Purchased Principal - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "CPATRACKING.RevisionId.{0}",
+    "Description": "CPA Revision ID - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "CPATRACKING.SnapshotComments.{0}",
+    "Description": "CPA Snapshot Comments - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "CPATRACKING.SnapshotDate.{0}",
+    "Description": "CPA Snapshot Date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "CPATRACKING.Status.{0}",
+    "Description": "CPA Status - {0}"
+  },
+  {
+    "Format": 203,
+    "FieldId": "CPATRACKING.WireAmount.{0}",
+    "Description": "CPA Wire Amount - {0}"
+  },
+  {
+    "Format": 301,
     "FieldId": "DISCLOSEDCD.BorrowerActualReceivedDate.{0}",
     "Description": "CD Borrower Actual Received Date - {0}"
   },
@@ -1128,6 +1273,11 @@
     "Format": 101,
     "FieldId": "DISCLOSEDCD.DisclosureType.{0}",
     "Description": "CD Disclosure Type - {0}"
+  },
+  {
+    "Format": 102,
+    "FieldId": "DISCLOSEDCD.ImportedDisclosure.{0}",
+    "Description": "CD Imported Disclosure - {0}"
   },
   {
     "Format": 301,
@@ -1228,6 +1378,11 @@
     "Format": 101,
     "FieldId": "DISCLOSEDCD.ReasonToleranceCure.{0}",
     "Description": "CD Reason - Tolerance Cure? - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "DISCLOSEDCD.ScheduledFulfillmentDate.{0}",
+    "Description": "CD Scheduled Fulfillment Date - {0}"
   },
   {
     "Format": 101,
@@ -2405,6 +2560,11 @@
     "Description": "LE Disclosure Type - {0}"
   },
   {
+    "Format": 102,
+    "FieldId": "DISCLOSEDLE.ImportedDisclosure.{0}",
+    "Description": "LE Imported Disclosure - {0}"
+  },
+  {
     "Format": 101,
     "FieldId": "DISCLOSEDLE.IntentComments.{0}",
     "Description": "LE Intent Comments - {0}"
@@ -2513,6 +2673,11 @@
     "Format": 101,
     "FieldId": "DISCLOSEDLE.ReasonComments.{0}",
     "Description": "LE Reason Comments - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "DISCLOSEDLE.ScheduledFulfillmentDate.{0}",
+    "Description": "LE Scheduled Fulfillment Date - {0}"
   },
   {
     "Format": 101,
@@ -2705,6 +2870,11 @@
     "Description": "Document Title - {0}"
   },
   {
+    "Format": 201,
+    "FieldId": "ECC.{0}",
+    "Description": "Enhanced Condition Count - {0}"
+  },
+  {
     "Format": 301,
     "FieldId": "EDISCLOSED2015TRK.eDisclosureActualReceivedDate.{0}",
     "Description": "2015 Fulfillment Actual Received Date - {0}"
@@ -2763,6 +2933,26 @@
     "Format": 101,
     "FieldId": "EDISCLOSEDTRK.BorrowerEmailAddress.{0}",
     "Description": "eDisclosure Borrower's Email Address - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.BorrowerInformationalCompletedDate.{0}",
+    "Description": "eDisclosure Borrower Informational Completed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.BorrowerInformationalCompletedIP.{0}",
+    "Description": "eDisclosure Borrower Informational Completed IP - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.BorrowerInformationalViewedDate.{0}",
+    "Description": "eDisclosure Borrower Informational Viewed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.BorrowerInformationalViewedIP.{0}",
+    "Description": "eDisclosure Borrower Informational Viewed IP - {0}"
   },
   {
     "Format": 101,
@@ -2825,6 +3015,26 @@
     "Description": "eDisclosure CoBorrower's Email Address - {0}"
   },
   {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.CoBorrowerInformationalCompletedDate.{0}",
+    "Description": "eDisclosure Co-Borrower Informational Completed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.CoBorrowerInformationalCompletedIP.{0}",
+    "Description": "eDisclosure Co-Borrower Informational Completed IP - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.CoBorrowerInformationalViewedDate.{0}",
+    "Description": "eDisclosure Co-Borrower Informational Viewed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.CoBorrowerInformationalViewedIP.{0}",
+    "Description": "eDisclosure Co-Borrower Informational Viewed IP - {0}"
+  },
+  {
     "Format": 101,
     "FieldId": "EDISCLOSEDTRK.CoBorrowerIPAddressAccepted.{0}",
     "Description": "eDisclosure IP Address CoBorrowers Accepted Consent Form - {0}"
@@ -2885,6 +3095,11 @@
     "Description": "eDisclosure Fulfillment Fullfilled By - {0}"
   },
   {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.FulfillmentTrackingNumber.{0}",
+    "Description": "eDisclosure Fulfillment Tracking Number - {0}"
+  },
+  {
     "Format": 304,
     "FieldId": "EDISCLOSEDTRK.LoanOriginatorDateESigned.{0}",
     "Description": "eDisclosure Date Loan Originator eSigned Disclosures - {0}"
@@ -2893,6 +3108,26 @@
     "Format": 304,
     "FieldId": "EDISCLOSEDTRK.LoanOriginatorDateViewMessage.{0}",
     "Description": "eDisclosure Date Loan Originator Viewed Message - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.LoanOriginatorInformationalCompletedDate.{0}",
+    "Description": "eDisclosure Loan Originator Informational Completed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.LoanOriginatorInformationalCompletedIP.{0}",
+    "Description": "eDisclosure Loan Originator Informational Completed IP - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "EDISCLOSEDTRK.LoanOriginatorInformationalViewedDate.{0}",
+    "Description": "eDisclosure Loan Originator Informational Viewed date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "EDISCLOSEDTRK.LoanOriginatorInformationalViewedIP.{0}",
+    "Description": "eDisclosure Loan Originator Informational Viewed IP - {0}"
   },
   {
     "Format": 101,
@@ -2908,6 +3143,116 @@
     "Format": 304,
     "FieldId": "EDISCLOSEDTRK.SentDate.{0}",
     "Description": "eDisclosure Date Time Sent - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.ADBY.{0}",
+    "Description": "Status Added by User - {0}"
+  },
+  {
+    "Format": 304,
+    "FieldId": "Enhanced.ADTE.{0}",
+    "Description": "Date of Status Added - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.CAT.{0}",
+    "Description": "Category - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.ECOM.{0}",
+    "Description": "External Comment - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.EDES.{0}",
+    "Description": "External Description - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "Enhanced.EDTE.{0}",
+    "Description": "Effective End Date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.EID.{0}",
+    "Description": "External ID - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.ICOM.{0}",
+    "Description": "Internal Comment - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.IDES.{0}",
+    "Description": "Internal Description - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.IID.{0}",
+    "Description": "Internal ID - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.NAME.{0}",
+    "Description": "Condition Name - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.OWN.{0}",
+    "Description": "Condition Owner - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.PAIR.{0}",
+    "Description": "For Borrower Pair - {0}"
+  },
+  {
+    "Format": 102,
+    "FieldId": "Enhanced.PEXT.{0}",
+    "Description": "Print Externally - {0}"
+  },
+  {
+    "Format": 102,
+    "FieldId": "Enhanced.PINT.{0}",
+    "Description": "Print Internally - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.PTO.{0}",
+    "Description": "Prior To - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.RDTL.{0}",
+    "Description": "Recipient Details - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.SCON.{0}",
+    "Description": "Source Of Condition - {0}"
+  },
+  {
+    "Format": 301,
+    "FieldId": "Enhanced.SDTE.{0}",
+    "Description": "Effective Start Date - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.SRC.{0}",
+    "Description": "Source - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.TOW.{0}",
+    "Description": "Tracking Owner - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Enhanced.TYPE.{0}",
+    "Description": "Condition Type - {0}"
   },
   {
     "Format": 101,
@@ -2968,6 +3313,36 @@
     "Format": 201,
     "FieldId": "ENHCOND.INT.TYPE.COUNT.{0}",
     "Description": "Number of Internal Conditions of specific condition type - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.COP.{0}",
+    "Description": "Category Options - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.PTO.{0}",
+    "Description": "Prior To - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.ROP.{0}",
+    "Description": "Recipient Options - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.SOP.{0}",
+    "Description": "Source Options - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.TOP.{0}",
+    "Description": "Tracking Options - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "ENHOP.TOW.{0}",
+    "Description": "Tracking Owners - {0}"
   },
   {
     "Format": 101,
@@ -3053,6 +3428,11 @@
     "Format": 101,
     "FieldId": "Log.MS.Comments.{0}",
     "Description": "Milestone Comments - {0}"
+  },
+  {
+    "Format": 101,
+    "FieldId": "Log.MS.ConsumerStatus.{0}",
+    "Description": "Milestone Consumer Status - {0}"
   },
   {
     "Format": 301,

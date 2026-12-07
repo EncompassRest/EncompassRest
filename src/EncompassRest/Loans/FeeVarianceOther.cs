@@ -53,6 +53,10 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _requiredCureAmount;
         private DirtyValue<string?>? _safeHarborGuid;
         private DirtyValue<string?>? _sSPLGuid;
+        private DirtyValue<string?>? _validCannotIncrease10RevisedCdLogGuids;
+        private DirtyValue<string?>? _validCannotIncrease10RevisedLeLogGuids;
+        private DirtyValue<string?>? _validCannotIncreaseRevisedCdLogGuids;
+        private DirtyValue<string?>? _validCannotIncreaseRevisedLeLogGuids;
 
         /// <summary>
         /// Tolerance Cure Applied Cure Amount [FV.X366]
@@ -311,5 +315,29 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
         public string? SSPLGuid { get => _sSPLGuid; set => SetField(ref _sSPLGuid, value); }
+
+        /// <summary>
+        /// Valid Cannot Increase 10 Revised CD Log Guids [FV.X404]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ValidCannotIncrease10RevisedCdLogGuids { get => _validCannotIncrease10RevisedCdLogGuids; set => SetField(ref _validCannotIncrease10RevisedCdLogGuids, value); }
+
+        /// <summary>
+        /// Valid Cannot Increase 10 Revised LE Log Guids [FV.X403]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ValidCannotIncrease10RevisedLeLogGuids { get => _validCannotIncrease10RevisedLeLogGuids; set => SetField(ref _validCannotIncrease10RevisedLeLogGuids, value); }
+
+        /// <summary>
+        /// Valid Cannot Increase Revised CD Log Guids [FV.X402]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ValidCannotIncreaseRevisedCdLogGuids { get => _validCannotIncreaseRevisedCdLogGuids; set => SetField(ref _validCannotIncreaseRevisedCdLogGuids, value); }
+
+        /// <summary>
+        /// Valid Cannot Increase Revised LE Log Guids [FV.X401]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ValidCannotIncreaseRevisedLeLogGuids { get => _validCannotIncreaseRevisedLeLogGuids; set => SetField(ref _validCannotIncreaseRevisedLeLogGuids, value); }
     }
 }

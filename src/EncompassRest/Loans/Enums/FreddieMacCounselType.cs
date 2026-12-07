@@ -28,9 +28,9 @@ namespace EncompassRest.Loans.Enums
         [Description("D: HUD Approved Agency")]
         D = 3,
         /// <summary>
-        /// E: Credit Smart Tutorial
+        /// E: Smart Credit Tutorial/Government Agency
         /// </summary>
-        [Description("E: Credit Smart Tutorial")]
+        [Description("E: Smart Credit Tutorial/Government Agency")]
         E = 4
     }
 }

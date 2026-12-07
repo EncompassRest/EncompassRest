@@ -107,6 +107,14 @@ namespace EncompassRest
         /// </summary>
         IWebhook Webhook { get; }
         /// <summary>
+        /// The Resource Lock Apis.
+        /// </summary>
+        ResourceLocks.IResourceLocks ResourceLocks { get; }
+        /// <summary>
+        /// V3 Loan Apis. Prefer these for new integrations. V1 loan routes remain available on <see cref="Loans"/>.
+        /// </summary>
+        Loans.V3.ILoansV3 LoansV3 { get; }
+        /// <summary>
         /// Property for sharing common cache between multiple clients such as custom field descriptors.
         /// </summary>
         CommonCache CommonCache { get; }
@@ -220,29 +228,44 @@ namespace EncompassRest
         }
 
         /// <summary>
-        /// This method is for partner API integration only. You probably want <see cref="CreateFromUserCredentialsAsync(ClientParameters, string, string, string, CancellationToken)"/> instead.
+        /// Creates a client for an ISV partner API user. The token request is <c>POST /oauth2/v1/token</c> with <c>grant_type=client_credentials</c>, <c>instance_id</c>, and <c>scope=lp</c>.
+        /// There is no refresh token. A 401 acquires a new token with the same grant.
         /// </summary>
         /// <param name="parameters">The parameters to initialize the client object with.</param>
-        /// <param name="instanceId">The encompass instance id.</param>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
         /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
         /// <returns></returns>
-        [Obsolete("This method is for partner API integration only. You probably want CreateFromUserCredentialsAsync instead.")]
-        public static async Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, CancellationToken cancellationToken = default)
+        /// <remarks>
+        /// See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>.
+        /// Lenders use <see cref="CreateFromUserCredentialsAsync(ClientParameters, string, string, string, CancellationToken)"/>. This grant is for ISV partners.
+        /// </remarks>
+        public static Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, CancellationToken cancellationToken = default) => CreateFromClientCredentialsAsync(parameters, instanceId, "lp", cancellationToken);
+
+        /// <summary>
+        /// Creates a client for an ISV partner API user using the supplied token scope.
+        /// </summary>
+        /// <param name="parameters">The parameters to initialize the client object with.</param>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
+        /// <param name="scope">The token scope. Encompass requires <c>lp</c> for the Lending Platform.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+        /// <returns></returns>
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>.</remarks>
+        public static Task<EncompassRestClient> CreateFromClientCredentialsAsync(ClientParameters parameters, string instanceId, string scope, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNull(parameters, nameof(parameters));
             Preconditions.NotNullOrEmpty(instanceId, nameof(instanceId));
+            Preconditions.NotNullOrEmpty(scope, nameof(scope));
 
-            var client = new EncompassRestClient(parameters);
-            var accessToken = await client.AccessToken.GetTokenFromClientCredentialsAsync(instanceId, nameof(CreateFromClientCredentialsAsync), cancellationToken).ConfigureAwait(false);
-            client.AccessToken.Token = accessToken;
-            await parameters.TryInitializeAsync(client, client.CommonCache, cancellationToken).ConfigureAwait(false);
-            return client;
+            return CreateAsync(parameters, creator => creator.FromClientCredentialsAsync(instanceId, scope), cancellationToken);
         }
 
         private readonly Func<TokenCreator, Task<string>>? _tokenInitializer;
         private int _timeoutRetryCount;
 
         private HttpClient? _httpClient;
+        private HttpClient? _uploadHttpClient;
+        private HttpMessageHandler? _primaryHandler;
+        private HttpMessageHandler? _uploadHandler;
         private Loans.Loans? _loans;
         private Schema.Schema? _schema;
         private Webhook.Webhook? _webhook;
@@ -258,6 +281,10 @@ namespace EncompassRest
         private Calculators.Calculators? _calculators;
         private BaseApiClient? _baseApiClient;
         private EFolder.EFolder? _eFolder;
+        private Loans.V3.LoansV3? _loansV3;
+        private bool _usesExternalHttpPipeline;
+        private int _disposed;
+        private string _baseAddress = "https://api.elliemae.com/";
 
         #region Properties
         /// <summary>
@@ -268,7 +295,7 @@ namespace EncompassRest
         IAccessToken IEncompassRestClient.AccessToken => AccessToken;
 
         /// <inheritdoc/>
-        public TokenExpirationHandling TokenExpirationHandling => _tokenInitializer != null ? TokenExpirationHandling.RetrieveNewToken : TokenExpirationHandling.Default;
+        public TokenExpirationHandling TokenExpirationHandling => _tokenInitializer != null || _usesExternalHttpPipeline ? TokenExpirationHandling.RetrieveNewToken : TokenExpirationHandling.Default;
 
         /// <inheritdoc/>
         public TimeSpan Timeout { get; }
@@ -405,7 +432,10 @@ namespace EncompassRest
 
         IContacts IEncompassRestClient.Contacts => Contacts;
 
-        internal ResourceLocks.ResourceLocks ResourceLocks
+        /// <summary>
+        /// The Resource Lock Apis.
+        /// </summary>
+        public ResourceLocks.ResourceLocks ResourceLocks
         {
             get
             {
@@ -512,6 +542,22 @@ namespace EncompassRest
 
         IEFolder IEncompassRestClient.EFolder => EFolder;
 
+        /// <summary>
+        /// V3 Loan Apis.
+        /// </summary>
+        public Loans.V3.LoansV3 LoansV3
+        {
+            get
+            {
+                var loans = _loansV3;
+                return loans ?? Interlocked.CompareExchange(ref _loansV3, (loans = new Loans.V3.LoansV3(this)), null) ?? loans;
+            }
+        }
+
+        Loans.V3.ILoansV3 IEncompassRestClient.LoansV3 => LoansV3;
+
+        ResourceLocks.IResourceLocks IEncompassRestClient.ResourceLocks => ResourceLocks;
+
         /// <inheritdoc/>
         public CommonCache CommonCache { get; }
 
@@ -522,7 +568,7 @@ namespace EncompassRest
                 var httpClient = _httpClient;
                 if (httpClient == null)
                 {
-                    httpClient = new HttpClient(new RetryHandler(this, _tokenInitializer != null))
+                    httpClient = new HttpClient(new RetryHandler(this, _tokenInitializer != null, _primaryHandler))
                     {
                         Timeout = Timeout
                     };
@@ -548,7 +594,20 @@ namespace EncompassRest
         IBaseApiClient IEncompassRestClient.BaseApiClient => BaseApiClient;
 
         /// <inheritdoc/>
-        public string BaseAddress { get; set; }
+        public string BaseAddress
+        {
+            get => _baseAddress;
+            set => _baseAddress = NormalizeBaseAddress(value);
+        }
+
+        internal static string NormalizeBaseAddress(string? baseAddress)
+        {
+            if (string.IsNullOrWhiteSpace(baseAddress))
+            {
+                return "https://api.elliemae.com/";
+            }
+            return baseAddress!.EndsWith("/", StringComparison.Ordinal) ? baseAddress! : baseAddress + "/";
+        }
         #endregion
 
         /// <summary>
@@ -588,6 +647,11 @@ namespace EncompassRest
             ApiResponse?.Invoke(this, new ApiResponseEventArgs(response));
         }
 
+        internal void InvokeTimeoutRetry(HttpRequestMessage request, HttpResponseMessage response, int retryCount)
+        {
+            TimeoutRetry?.Invoke(this, new TimeoutRetryEventArgs(request, response, retryCount));
+        }
+
         internal EncompassRestClient(ClientParameters parameters, Func<TokenCreator, Task<string>>? tokenInitializer = null)
         {
             Timeout = parameters.Timeout > TimeSpan.Zero ? parameters.Timeout : TimeSpan.FromSeconds(100);
@@ -597,7 +661,63 @@ namespace EncompassRest
             ApiResponse = parameters.ApiResponse;
             CommonCache = (parameters.CommonCache ??= new CommonCache());
             UndefinedCustomFieldHandling = parameters.UndefinedCustomFieldHandling;
-            BaseAddress = (parameters.BaseAddress?.Length ?? 0) == 0 ? "https://api.elliemae.com/" : parameters.BaseAddress!;
+            BaseAddress = NormalizeBaseAddress(parameters.BaseAddress);
+        }
+
+        /// <summary>
+        /// Creates a client that sends requests through HTTP clients supplied by the caller, typically <see cref="System.Net.Http.IHttpClientFactory"/>.
+        /// The API client is expected to apply the bearer token and retry policy itself.
+        /// </summary>
+        internal EncompassRestClient(ClientParameters parameters, HttpClient httpClient, HttpClient tokenHttpClient, HttpClient uploadHttpClient)
+            : this(parameters, null)
+        {
+            _httpClient = httpClient;
+            _uploadHttpClient = uploadHttpClient;
+            _usesExternalHttpPipeline = true;
+            AccessToken.UseHttpClient(tokenHttpClient);
+        }
+
+        internal void SetPrimaryHandler(HttpMessageHandler handler)
+        {
+            if (_httpClient != null)
+            {
+                throw new InvalidOperationException("The HTTP client has already been created.");
+            }
+            _primaryHandler = handler;
+        }
+
+        internal void SetUploadHandler(HttpMessageHandler handler)
+        {
+            if (_uploadHttpClient != null)
+            {
+                throw new InvalidOperationException("The upload HTTP client has already been created.");
+            }
+            _uploadHandler = handler;
+        }
+
+        internal HttpClient UploadHttpClient
+        {
+            get
+            {
+                var uploadClient = _uploadHttpClient;
+                if (uploadClient != null)
+                {
+                    return uploadClient;
+                }
+
+                var ownsHandler = _uploadHandler == null;
+                var created = new HttpClient(_uploadHandler ?? new HttpClientHandler(), ownsHandler)
+                {
+                    Timeout = Timeout
+                };
+                var existing = Interlocked.CompareExchange(ref _uploadHttpClient, created, null);
+                if (existing != null)
+                {
+                    created.Dispose();
+                    return existing;
+                }
+                return created;
+            }
         }
 
 #if IASYNC_DISPOSABLE
@@ -607,19 +727,30 @@ namespace EncompassRest
         /// <returns></returns>
         public async ValueTask DisposeAsync()
         {
-            await AccessToken.RevokeAsync().ConfigureAwait(false);
+            if (!_usesExternalHttpPipeline)
+            {
+                await AccessToken.RevokeAsync().ConfigureAwait(false);
+            }
             Dispose();
         }
 #endif
 
         /// <summary>
-        /// Disposes of the client object.
+        /// Disposes of the client object. A client created by <c>AddEncompassRest</c> does not dispose the factory-owned HTTP clients.
         /// </summary>
         public void Dispose()
         {
-            AccessToken.Dispose();
-            _httpClient?.Dispose();
+            if (Interlocked.Exchange(ref _disposed, 1) == 1)
+            {
+                return;
+            }
             _eFolder?.Dispose();
+            if (!_usesExternalHttpPipeline)
+            {
+                AccessToken.Dispose();
+                _httpClient?.Dispose();
+                _uploadHttpClient?.Dispose();
+            }
         }
 
         internal sealed class RetryHandler : DelegatingHandler
@@ -628,8 +759,8 @@ namespace EncompassRest
             private readonly bool _retryOnUnauthorized;
             private readonly SemaphoreSlim _semaphoreSlim = new SemaphoreSlim(1);
 
-            public RetryHandler(EncompassRestClient client, bool retryOnUnauthorized)
-                : base(new HttpClientHandler())
+            public RetryHandler(EncompassRestClient client, bool retryOnUnauthorized, HttpMessageHandler? innerHandler = null)
+                : base(innerHandler ?? new HttpClientHandler())
             {
                 _client = client;
                 _retryOnUnauthorized = retryOnUnauthorized;

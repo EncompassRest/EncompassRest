@@ -25,6 +25,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _investorConnectDeliveredToCompany;
         private DirtyValue<string?>? _investorConnectDeliveryStatus;
         private DirtyValue<DateTime?>? _investorConnectDeliveryStatusDateTime;
+        private DirtyValue<DateTime?>? _investorCureByDate;
         private DirtyValue<DateTime?>? _investorDeliveryDate;
         private DirtyValue<string?>? _locationCode;
         private DirtyValue<string?>? _packageTrackingNumber;
@@ -34,6 +35,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _poolID;
         private DirtyValue<string?>? _poolNumber;
         private DirtyValue<string?>? _recordingNumber;
+        private DirtyValue<string?>? _resourceId;
+        private DirtyValue<string?>? _senderEmailId;
         private DirtyValue<string?>? _shipmentMethod;
         private DirtyValue<string?>? _shipperName;
         private DirtyList<ShippingContact>? _shippingContacts;
@@ -118,6 +121,11 @@ namespace EncompassRest.Loans
         public DateTime? InvestorConnectDeliveryStatusDateTime { get => _investorConnectDeliveryStatusDateTime; set => SetField(ref _investorConnectDeliveryStatusDateTime, value); }
 
         /// <summary>
+        /// Investor Cure by Date [5045]
+        /// </summary>
+        public DateTime? InvestorCureByDate { get => _investorCureByDate; set => SetField(ref _investorCureByDate, value); }
+
+        /// <summary>
         /// Shipping Investor Delivery Date [2012]
         /// </summary>
         public DateTime? InvestorDeliveryDate { get => _investorDeliveryDate; set => SetField(ref _investorDeliveryDate, value); }
@@ -161,6 +169,18 @@ namespace EncompassRest.Loans
         /// Shipping Recording Number [2015]
         /// </summary>
         public string? RecordingNumber { get => _recordingNumber; set => SetField(ref _recordingNumber, value); }
+
+        /// <summary>
+        /// Investor Connect Resource ID [INVESTOREC.X6]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? ResourceId { get => _resourceId; set => SetField(ref _resourceId, value); }
+
+        /// <summary>
+        /// Email ID of Sender [INVESTOREC.X7]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SenderEmailId { get => _senderEmailId; set => SetField(ref _senderEmailId, value); }
 
         /// <summary>
         /// Shipping Shipment Method [2016]

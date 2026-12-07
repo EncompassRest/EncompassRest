@@ -19,6 +19,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _certificateNumber;
         private DirtyValue<string?>? _commitmentNumber;
         private DirtyValue<bool?>? _communityLendingAfordableHousingInitiative;
+        private DirtyValue<bool?>? _condoApprovedIndicator;
+        private DirtyValue<string?>? _condoEin;
         private DirtyValue<string?>? _contactTitle;
         private DirtyValue<string?>? _contractNumber;
         private DirtyValue<string?>? _cpmProjectId;
@@ -29,6 +31,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _grossRentUnit3;
         private DirtyValue<int?>? _grossRentUnit4;
         private DirtyValue<StringEnumValue<HomeBuyersOwnershipEducationCertificateInFile>>? _homeBuyersOwnershipEducationCertificateInFile;
+        private DirtyValue<string?>? _hudCondoId;
         private DirtyValue<string?>? _id;
         private DirtyValue<string?>? _insurerCode;
         private DirtyValue<decimal?>? _interestedPartyContributions;
@@ -43,7 +46,10 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _originalAmountOfFirstMortgage;
         private DirtyValue<StringEnumValue<OtherTypeDescription>>? _otherTypeDescription;
         private DirtyValue<string?>? _percentageofCoverage;
+        private DirtyValue<DateTime?>? _projectDocExpirationDate;
         private DirtyValue<string?>? _projectName;
+        private DirtyValue<string?>? _projectReviewer;
+        private DirtyValue<string?>? _projectReviewStatus;
         private DirtyValue<StringEnumValue<PropertyFormType>>? _propertyFormType;
         private DirtyValue<StringEnumValue<OtherPropertyType>>? _propertyType;
         private DirtyValue<decimal?>? _required;
@@ -75,6 +81,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _underwritingComment6;
         private DirtyValue<string?>? _underwritingComment7;
         private DirtyValue<string?>? _underwritingComment8;
+        private DirtyValue<int?>? _unitsSold;
         private DirtyValue<decimal?>? _unpaidBalance;
         private DirtyValue<decimal?>? _verified;
 
@@ -137,6 +144,16 @@ namespace EncompassRest.Loans
         public bool? CommunityLendingAfordableHousingInitiative { get => _communityLendingAfordableHousingInitiative; set => SetField(ref _communityLendingAfordableHousingInitiative, value); }
 
         /// <summary>
+        /// Condo Approved Indicator [4975]
+        /// </summary>
+        public bool? CondoApprovedIndicator { get => _condoApprovedIndicator; set => SetField(ref _condoApprovedIndicator, value); }
+
+        /// <summary>
+        /// Condo EIN # [4981]
+        /// </summary>
+        public string? CondoEin { get => _condoEin; set => SetField(ref _condoEin, value); }
+
+        /// <summary>
         /// File Contacts Seller Title [1143]
         /// </summary>
         public string? ContactTitle { get => _contactTitle; set => SetField(ref _contactTitle, value); }
@@ -189,6 +206,11 @@ namespace EncompassRest.Loans
         /// Underwriting Buyer/Homeownrshp Edu Cert [1552]
         /// </summary>
         public StringEnumValue<HomeBuyersOwnershipEducationCertificateInFile> HomeBuyersOwnershipEducationCertificateInFile { get => _homeBuyersOwnershipEducationCertificateInFile; set => SetField(ref _homeBuyersOwnershipEducationCertificateInFile, value); }
+
+        /// <summary>
+        /// HUD Condo ID [4976]
+        /// </summary>
+        public string? HudCondoId { get => _hudCondoId; set => SetField(ref _hudCondoId, value); }
 
         /// <summary>
         /// Tsum Id
@@ -266,14 +288,28 @@ namespace EncompassRest.Loans
         public string? PercentageofCoverage { get => _percentageofCoverage; set => SetField(ref _percentageofCoverage, value); }
 
         /// <summary>
+        /// Project Doc Expiration Date [4980]
+        /// </summary>
+        public DateTime? ProjectDocExpirationDate { get => _projectDocExpirationDate; set => SetField(ref _projectDocExpirationDate, value); }
+
+        /// <summary>
         /// Subject Property Project Name [1298]
         /// </summary>
         public string? ProjectName { get => _projectName; set => SetField(ref _projectName, value); }
 
         /// <summary>
+        /// Project Reviewer [4979]
+        /// </summary>
+        public string? ProjectReviewer { get => _projectReviewer; set => SetField(ref _projectReviewer, value); }
+
+        /// <summary>
+        /// Project Review Status [4978]
+        /// </summary>
+        public string? ProjectReviewStatus { get => _projectReviewStatus; set => SetField(ref _projectReviewStatus, value); }
+
+        /// <summary>
         /// Property Valuation Form Type [TSUM.PropertyFormType]
         /// </summary>
-        [LoanFieldProperty(MissingOptionsJson = "[\"One Unit Residential Appraisal Desk Review Report\"]")]
         public StringEnumValue<PropertyFormType> PropertyFormType { get => _propertyFormType; set => SetField(ref _propertyFormType, value); }
 
         /// <summary>
@@ -435,6 +471,11 @@ namespace EncompassRest.Loans
         /// Underwriting Comment 8 [1829]
         /// </summary>
         public string? UnderwritingComment8 { get => _underwritingComment8; set => SetField(ref _underwritingComment8, value); }
+
+        /// <summary>
+        /// Units which are actually purchased today [4977]
+        /// </summary>
+        public int? UnitsSold { get => _unitsSold; set => SetField(ref _unitsSold, value); }
 
         /// <summary>
         /// Trans Details Sub Fin Additional Mtgs [1732]

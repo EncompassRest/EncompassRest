@@ -36,6 +36,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _creditorName1;
         private DirtyValue<string?>? _creditorName2;
         private DirtyValue<string?>? _creditReportReferenceIdentifier;
+        private DirtyList<CreditScoreReport>? _creditScoreReports;
         private DirtyList<Employment>? _employment;
         private DirtyValue<bool?>? _entityDeleted;
         private DirtyValue<string?>? _equifaxAddress;
@@ -60,6 +61,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _experianScoreRangeTo;
         private DirtyValue<StringEnumValue<State>>? _experianState;
         private DirtyValue<string?>? _experianWebsite;
+        private DirtyList<FannieIncomeCalculator>? _fannieIncomeCalculators;
         private DirtyValue<decimal?>? _fhaVaDebtIncomeRatio;
         private DirtyValue<decimal?>? _fhaVaFamilySupportAmount;
         private DirtyValue<decimal?>? _fhaVaTotalEstimatedMonthlyShelterExpenseAmount;
@@ -72,6 +74,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _freddieMacOccupantDebtRatio;
         private DirtyValue<decimal?>? _freddieMacOccupantHousingRatio;
         private DirtyValue<decimal?>? _freDebtToHousingGapRatio;
+        private DirtyValue<bool?>? _fulfillmentEnabledIndicator;
         private DirtyList<GiftGrant>? _giftsGrants;
         private DirtyValue<decimal?>? _grossBaseIncomeAmount;
         private DirtyValue<decimal?>? _grossIncomeForComortSet;
@@ -143,6 +146,8 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _monthlySecondHomeAmount;
         private DirtyValue<string?>? _mortgageInsuranceAmount;
         private DirtyValue<decimal?>? _netWorthAmount;
+        private DirtyValue<bool?>? _notifyOnReceiptIndicator;
+        private DirtyValue<DateTime?>? _notifyWhenNotReceivedDate;
         private DirtyList<OtherAsset>? _otherAssets;
         private DirtyValue<decimal?>? _otherHousingExpenseAmount;
         private DirtyList<OtherIncomeSource>? _otherIncomeSources;
@@ -151,6 +156,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _otherMortgagePrincipalAndInterestAmount;
         private DirtyValue<decimal?>? _otherTotalIncome;
         private DirtyValue<StringEnumValue<PastCreditRecord>>? _pastCreditRecord;
+        private DirtyValue<bool?>? _preApprovalCreditReport;
         private DirtyValue<bool?>? _prequalCreditReportIndicator;
         private DirtyValue<decimal?>? _presentHousingExpComortSet;
         private DirtyValue<decimal?>? _presentSupplementalPropertyInsuranceAmount;
@@ -174,11 +180,14 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _reoTotalMortgagePaymentsAmount;
         private DirtyValue<decimal?>? _reoTotalMortgagesAndLiensAmount;
         private DirtyValue<int?>? _reoTotalNetRentalIncomeAmount;
+        private DirtyList<RepWarrantTracker>? _repWarrantTrackers;
         private DirtyValue<DateTime?>? _rescissionDate;
         private DirtyValue<DateTime?>? _rescissionNoteSignedDate;
         private DirtyList<Residence>? _residences;
         private DirtyValue<string?>? _respa6;
+        private DirtyValue<DateTime?>? _scheduledFulfillmentDate;
         private DirtyList<SelfEmployedIncome>? _selfEmployedIncomes;
+        private DirtyValue<StringEnumValue<SigningMode>>? _signingMode;
         private DirtyValue<string?>? _sofDBorrCountry;
         private DirtyValue<bool?>? _sofDBorrForeignAddressIndicator;
         private DirtyValue<string?>? _sofDBorrowerAddress;
@@ -194,6 +203,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<SofDBorrowerAddressType>>? _sofDCoBorrowerAddressType;
         private DirtyValue<string?>? _sofDCoBorrowerAddressZipcode;
         private DirtyValue<bool?>? _spouseIncomeConsider;
+        private DirtyValue<decimal?>? _supplementalInsuranceAmount;
         private DirtyList<Tax4506>? _tax4506s;
         private DirtyValue<decimal?>? _topRatioPercent;
         private DirtyValue<decimal?>? _totalAdditionalAssetsAmount;
@@ -235,6 +245,11 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _transUnionScoreRangeTo;
         private DirtyValue<StringEnumValue<State>>? _transUnionState;
         private DirtyValue<string?>? _transUnionWebsite;
+        private DirtyValue<decimal?>? _ulddGrossCashFlow;
+        private DirtyValue<decimal?>? _ulddNetRentalIncome;
+        private DirtyValue<decimal?>? _ulddTotalMonthlyIncome;
+        private DirtyValue<decimal?>? _ulddTotalPayments;
+        private DirtyValue<decimal?>? _ulddTotalPrimaryHousingExpense;
         private DirtyList<URLAAlternateName>? _uRLAAlternateNames;
         private DirtyValue<decimal?>? _userDefinedIncome;
         private DirtyValue<string?>? _userDefinedIncomeDescription;
@@ -377,6 +392,12 @@ namespace EncompassRest.Loans
         public string? CreditReportReferenceIdentifier { get => _creditReportReferenceIdentifier; set => SetField(ref _creditReportReferenceIdentifier, value); }
 
         /// <summary>
+        /// Application CreditScoreReports
+        /// </summary>
+        [AllowNull]
+        public IList<CreditScoreReport> CreditScoreReports { get => GetField(ref _creditScoreReports); set => SetField(ref _creditScoreReports, value); }
+
+        /// <summary>
         /// Application Employment
         /// </summary>
         [AllowNull]
@@ -504,6 +525,12 @@ namespace EncompassRest.Loans
         public string? ExperianWebsite { get => _experianWebsite; set => SetField(ref _experianWebsite, value); }
 
         /// <summary>
+        /// Application FannieIncomeCalculators
+        /// </summary>
+        [AllowNull]
+        public IList<FannieIncomeCalculator> FannieIncomeCalculators { get => GetField(ref _fannieIncomeCalculators); set => SetField(ref _fannieIncomeCalculators, value); }
+
+        /// <summary>
         /// VA Debt-to-Income Ratio [1341]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
@@ -572,6 +599,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
         public decimal? FreDebtToHousingGapRatio { get => _freDebtToHousingGapRatio; set => SetField(ref _freDebtToHousingGapRatio, value); }
+
+        /// <summary>
+        /// Fulfillment Enabled [5011]
+        /// </summary>
+        public bool? FulfillmentEnabledIndicator { get => _fulfillmentEnabledIndicator; set => SetField(ref _fulfillmentEnabledIndicator, value); }
 
         /// <summary>
         /// Application GiftsGrants
@@ -958,6 +990,16 @@ namespace EncompassRest.Loans
         public decimal? NetWorthAmount { get => _netWorthAmount; set => SetField(ref _netWorthAmount, value); }
 
         /// <summary>
+        /// Notify on Receipt [5009]
+        /// </summary>
+        public bool? NotifyOnReceiptIndicator { get => _notifyOnReceiptIndicator; set => SetField(ref _notifyOnReceiptIndicator, value); }
+
+        /// <summary>
+        /// Notify when not Received Date [5010]
+        /// </summary>
+        public DateTime? NotifyWhenNotReceivedDate { get => _notifyWhenNotReceivedDate; set => SetField(ref _notifyWhenNotReceivedDate, value); }
+
+        /// <summary>
         /// Application OtherAssets
         /// </summary>
         [AllowNull]
@@ -1000,6 +1042,11 @@ namespace EncompassRest.Loans
         /// VA Past Credit Record [1326]
         /// </summary>
         public StringEnumValue<PastCreditRecord> PastCreditRecord { get => _pastCreditRecord; set => SetField(ref _pastCreditRecord, value); }
+
+        /// <summary>
+        /// Pre-Approval Credit Report [5006]
+        /// </summary>
+        public bool? PreApprovalCreditReport { get => _preApprovalCreditReport; set => SetField(ref _preApprovalCreditReport, value); }
 
         /// <summary>
         /// Prequal Credit Report Indicator  [4750]
@@ -1047,7 +1094,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Underwriting Hazard Ins [1726]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? ProposedHazardInsuranceAmount { get => _proposedHazardInsuranceAmount; set => SetField(ref _proposedHazardInsuranceAmount, value); }
 
         /// <summary>
@@ -1132,6 +1178,12 @@ namespace EncompassRest.Loans
         public int? ReoTotalNetRentalIncomeAmount { get => _reoTotalNetRentalIncomeAmount; set => SetField(ref _reoTotalNetRentalIncomeAmount, value); }
 
         /// <summary>
+        /// Application RepWarrantTrackers
+        /// </summary>
+        [AllowNull]
+        public IList<RepWarrantTracker> RepWarrantTrackers { get => GetField(ref _repWarrantTrackers); set => SetField(ref _repWarrantTrackers, value); }
+
+        /// <summary>
         /// Correspondent Rescission Date [CORRESPONDENT.X316]
         /// </summary>
         public DateTime? RescissionDate { get => _rescissionDate; set => SetField(ref _rescissionDate, value); }
@@ -1153,10 +1205,20 @@ namespace EncompassRest.Loans
         public string? Respa6 { get => _respa6; set => SetField(ref _respa6, value); }
 
         /// <summary>
+        /// Scheduled Fulfillment Date [5012]
+        /// </summary>
+        public DateTime? ScheduledFulfillmentDate { get => _scheduledFulfillmentDate; set => SetField(ref _scheduledFulfillmentDate, value); }
+
+        /// <summary>
         /// Application SelfEmployedIncomes
         /// </summary>
         [AllowNull]
         public IList<SelfEmployedIncome> SelfEmployedIncomes { get => GetField(ref _selfEmployedIncomes); set => SetField(ref _selfEmployedIncomes, value); }
+
+        /// <summary>
+        /// Signing Mode [5008]
+        /// </summary>
+        public StringEnumValue<SigningMode> SigningMode { get => _signingMode; set => SetField(ref _signingMode, value); }
 
         /// <summary>
         /// Denial Info - Borrower Country [DENIAL.X98]
@@ -1234,6 +1296,11 @@ namespace EncompassRest.Loans
         /// VA Veteran Income Consider Spouse Income [1006]
         /// </summary>
         public bool? SpouseIncomeConsider { get => _spouseIncomeConsider; set => SetField(ref _spouseIncomeConsider, value); }
+
+        /// <summary>
+        /// Supplemental Property Insurance Amount [4947]
+        /// </summary>
+        public decimal? SupplementalInsuranceAmount { get => _supplementalInsuranceAmount; set => SetField(ref _supplementalInsuranceAmount, value); }
 
         /// <summary>
         /// Application Tax4506s
@@ -1464,6 +1531,36 @@ namespace EncompassRest.Loans
         /// Disclosure Cred Bureau 2 Co Website [DISCLOSURE.X639]
         /// </summary>
         public string? TransUnionWebsite { get => _transUnionWebsite; set => SetField(ref _transUnionWebsite, value); }
+
+        /// <summary>
+        /// ULDD - Total Cash Flow [ULDD.X231]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddGrossCashFlow { get => _ulddGrossCashFlow; set => SetField(ref _ulddGrossCashFlow, value); }
+
+        /// <summary>
+        /// ULDD - Net Rental Income [ULDD.X235]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddNetRentalIncome { get => _ulddNetRentalIncome; set => SetField(ref _ulddNetRentalIncome, value); }
+
+        /// <summary>
+        /// ULDD - Total Monthly Income [ULDD.X234]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddTotalMonthlyIncome { get => _ulddTotalMonthlyIncome; set => SetField(ref _ulddTotalMonthlyIncome, value); }
+
+        /// <summary>
+        /// ULDD - Total Monthly Payments [ULDD.X230]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddTotalPayments { get => _ulddTotalPayments; set => SetField(ref _ulddTotalPayments, value); }
+
+        /// <summary>
+        /// ULDD - Total Monthly Housing Expense [ULDD.X229]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? UlddTotalPrimaryHousingExpense { get => _ulddTotalPrimaryHousingExpense; set => SetField(ref _ulddTotalPrimaryHousingExpense, value); }
 
         /// <summary>
         /// Application URLAAlternateNames

@@ -29,13 +29,16 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _holderName;
         private DirtyValue<string?>? _holderPhone;
         private DirtyValue<string?>? _id;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<StringEnumValue<LiabilityOrExpenseType>>? _liabilityOrExpenseType;
         private DirtyValue<decimal?>? _monthlyPayment;
         private DirtyValue<int?>? _monthsLeft;
         private DirtyValue<string?>? _otherDescription;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
+        private DirtyValue<string?>? _sourceOfCreditData;
         private DirtyValue<string?>? _title;
         private DirtyValue<string?>? _titleFax;
         private DirtyValue<string?>? _titlePhone;
@@ -140,6 +143,11 @@ namespace EncompassRest.Loans
         public string? Id { get => _id; set => SetField(ref _id, value); }
 
         /// <summary>
+        /// Other Liabilities Mortgage Property Import Source (Internal) [URLAROLNN26]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
+
+        /// <summary>
         /// Other Liabilities Liability or Expense Type [URLAROLNN02]
         /// </summary>
         public StringEnumValue<LiabilityOrExpenseType> LiabilityOrExpenseType { get => _liabilityOrExpenseType; set => SetField(ref _liabilityOrExpenseType, value); }
@@ -160,6 +168,12 @@ namespace EncompassRest.Loans
         public string? OtherDescription { get => _otherDescription; set => SetField(ref _otherDescription, value); }
 
         /// <summary>
+        /// Populated Contact Indicator [URLAROLNN24]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
+
+        /// <summary>
         /// Depository Print - See Attached Authorization [URLAROLNN18]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Print \\\"See attached borrower's authorization\\\" on signature line.\"}")]
@@ -176,6 +190,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Print user's name as title\"}")]
         public bool? PrintUserNameIndicator { get => _printUserNameIndicator; set => SetField(ref _printUserNameIndicator, value); }
+
+        /// <summary>
+        /// Other Liabilities Import Source of Credit Data [URLAROLNN25]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SourceOfCreditData { get => _sourceOfCreditData; set => SetField(ref _sourceOfCreditData, value); }
 
         /// <summary>
         /// Depository From Title [URLAROLNN14]

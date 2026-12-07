@@ -32,6 +32,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _applicantAddressPostalCode;
         private DirtyValue<StringEnumValue<State>>? _applicantAddressState;
         private DirtyValue<string?>? _applicantAddressStreetLine1;
+        private DirtyValue<string?>? _applicantAddressStreetLine2;
         private DirtyValue<DateTime?>? _applicantBirthDate;
         private DirtyValue<string?>? _applicantEmailAddressText;
         private DirtyValue<string?>? _applicantFirstNameWithMiddleName;
@@ -46,6 +47,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _borrowerPaidDiscountPointsTotalAmount;
         private DirtyValue<StringEnumValue<BuildingType>>? _buildingType;
         private DirtyValue<bool?>? _buyerPurchasingLotSeparately;
+        private DirtyValue<bool?>? _canAappBeUtilizedFlag;
         private DirtyValue<decimal?>? _cashDisbursedToBorrowerAmount;
         private DirtyValue<decimal?>? _cashPaymentFromVeteran;
         private DirtyValue<decimal?>? _cdNonShoppableLessFundingFee;
@@ -60,6 +62,13 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _dateAquiredLand;
         private DirtyValue<DateTime?>? _dateOfAssignment;
         private DirtyValue<DateTime?>? _dateSAR;
+        private DirtyValue<string?>? _destroyedPropertyCity;
+        private DirtyValue<string?>? _destroyedPropertyLoanDate;
+        private DirtyValue<string?>? _destroyedPropertyLossDate;
+        private DirtyValue<string?>? _destroyedPropertyPostalCode;
+        private DirtyValue<string?>? _destroyedPropertyRemarks;
+        private DirtyValue<StringEnumValue<State>>? _destroyedPropertyState;
+        private DirtyValue<string?>? _destroyedPropertyStreetAddress;
         private DirtyValue<decimal?>? _disabilityAmountCollected;
         private DirtyValue<decimal?>? _disbursementsLessPayoffAmount;
         private DirtyValue<decimal?>? _discountPercentage;
@@ -70,6 +79,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _energyImprovementsAdditionOfFeature;
         private DirtyValue<string?>? _entitlementCode;
         private DirtyValue<string?>? _equipmentOtherDescription;
+        private DirtyValue<string?>? _escrowItemsToComplete;
         private DirtyValue<decimal?>? _estimatedImpactofHomeEquityRemainingAmount;
         private DirtyValue<decimal?>? _estimatedImpactofInterestRate;
         private DirtyValue<decimal?>? _estimatedImpactofLoanBalanceAmount;
@@ -83,6 +93,8 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _existingReasonableAppraisedValue;
         private DirtyValue<decimal?>? _existingTotalRemainingPaymentAmount;
         private DirtyValue<string?>? _existingVALoanNumber;
+        private DirtyValue<StringEnumValue<FinalAction>>? _finalAction;
+        private DirtyValue<DateTime?>? _finalActionDate;
         private DirtyValue<decimal?>? _finalDiscountAmount;
         private DirtyValue<decimal?>? _finalFundingFeeAmount;
         private DirtyValue<DateTime?>? _finalRecoupmentFormProvidedDate;
@@ -90,6 +102,8 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _firstTimeUse;
         private DirtyValue<bool?>? _fundingFeeExempt;
         private DirtyValue<bool?>? _garbageDisposalIndicator;
+        private DirtyValue<bool?>? _gatedCommunityFlag;
+        private DirtyValue<bool?>? _houseAlarmFlag;
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _includeLenderCreditIndicator;
         private DirtyValue<bool?>? _includeSectionAIndicator;
@@ -122,6 +136,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _loanAnalysisRemarks7;
         private DirtyValue<string?>? _loanAnalysisRemarks8;
         private DirtyValue<string?>? _loanAnalysisRemarks9;
+        private DirtyValue<StringEnumValue<LoanAppraisalType>>? _loanAppraisalType;
         private DirtyValue<StringEnumValue<LoanCode>>? _loanCode;
         private DirtyValue<StringEnumValue<LoanProcedure>>? _loanProcedure;
         private DirtyValue<bool?>? _loanProcessedUnderAU;
@@ -133,6 +148,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _loanSummaryRemarks6;
         private DirtyValue<string?>? _loanSummaryRemarks7;
         private DirtyValue<string?>? _loanSummaryRemarks8;
+        private DirtyValue<StringEnumValue<LoanUse>>? _loanUse;
         private DirtyValue<string?>? _lotDimensions;
         private DirtyValue<string?>? _mailingAddress;
         private DirtyValue<string?>? _mailingCity;
@@ -143,13 +159,17 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<MilitaryBranchOfService>>? _militaryBranchOfService;
         private DirtyList<MilitaryService>? _militaryServices;
         private DirtyValue<string?>? _mineralRightsReserved;
+        private DirtyValue<decimal?>? _modifiedInterestRate;
+        private DirtyValue<int?>? _modifiedTerm;
         private DirtyValue<string?>? _nameOfOccupant;
         private DirtyValue<string?>? _nameOfOwner;
         private DirtyValue<string?>? _nameOfWarrantyProgram;
         private DirtyValue<decimal?>? _negativeRents;
         private DirtyValue<bool?>? _noEnergyImprovements;
         private DirtyValue<string?>? _nonrealtyDescription;
+        private DirtyValue<bool?>? _notDischargedReserve;
         private DirtyValue<string?>? _numberOfBuildings;
+        private DirtyValue<int?>? _numberOfPagesInSalesContract;
         private DirtyValue<string?>? _occupantTelephone;
         private DirtyValue<bool?>? _onMilitaryDutyFollowingSeparation;
         private DirtyValue<decimal?>? _originalInterestRate;
@@ -163,6 +183,8 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _otherEstateProperty;
         private DirtyValue<bool?>? _otherImprovements;
         private DirtyValue<bool?>? _otherLoanType;
+        private DirtyValue<string?>? _otherSpecialInstruction;
+        private DirtyValue<bool?>? _ownsDestroyedProperty;
         private DirtyValue<string?>? _paidInFullVALoanNumber;
         private DirtyValue<bool?>? _payoffIndicator1;
         private DirtyValue<bool?>? _payoffIndicator2;
@@ -174,6 +196,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _payoffIndicator8;
         private DirtyValue<bool?>? _payoffIndicator9;
         private DirtyValue<decimal?>? _pestReportFee;
+        private DirtyValue<bool?>? _petsOnPremisesFlag;
         private DirtyValue<string?>? _plansSubmitted;
         private DirtyValue<string?>? _pOCAddress;
         private DirtyValue<string?>? _pOCCity;
@@ -181,6 +204,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _pOCPhone;
         private DirtyValue<StringEnumValue<State>>? _pOCState;
         private DirtyValue<string?>? _pOCZipCode;
+        private DirtyValue<bool?>? _preDischargeClaimPending;
         private DirtyValue<decimal?>? _preliminaryDiscountAmount;
         private DirtyValue<decimal?>? _preliminaryFundingFeeAmount;
         private DirtyValue<decimal?>? _preliminaryTotal;
@@ -202,19 +226,30 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<VaLoanDataPurposeOfLoan>>? _purposeOfLoan;
         private DirtyValue<bool?>? _rangeOvenIndicator;
         private DirtyValue<bool?>? _reasonableValueCompleted;
+        private DirtyValue<bool?>? _refinancedModified;
         private DirtyValue<decimal?>? _refinancePropertyExistingLienAmount;
         private DirtyValue<bool?>? _refrigeratorIndicator;
         private DirtyValue<string?>? _rent;
         private DirtyValue<bool?>? _replacementOfSystem;
         private DirtyValue<StringEnumValue<RiskClassification>>? _riskClasification;
+        private DirtyValue<string?>? _sellerOwnerEmail;
+        private DirtyValue<string?>? _sellerOwnerPhone;
         private DirtyValue<string?>? _serviceNumber;
         private DirtyValue<bool?>? _solarHeatingOrCooling;
         private DirtyValue<string?>? _specialAssessmentComments1;
         private DirtyValue<string?>? _specialAssessmentComments2;
         private DirtyValue<string?>? _specialAssessmentComments3;
+        private DirtyValue<bool?>? _specialEnergyEfficiencyFlag;
+        private DirtyValue<StringEnumValue<SponsorType>>? _sponsorType;
         private DirtyValue<StringEnumValue<StreetAccess>>? _streetAccess;
         private DirtyValue<StringEnumValue<StreetMaintenance>>? _streetMaintenance;
+        private DirtyValue<string?>? _subjectAddrLatitudeLongitudeGrid;
+        private DirtyValue<bool?>? _subjectAddrVerifiedByUspsFlag;
+        private DirtyValue<bool?>? _subjectPropertyLeaseholdFlag;
         private DirtyValue<StringEnumValue<SystemUsed>>? _systemUsed;
+        private DirtyValue<string?>? _tideWaterPocEmail;
+        private DirtyValue<string?>? _tideWaterPocName;
+        private DirtyValue<string?>? _tideWaterPocPhone;
         private DirtyValue<string?>? _title;
         private DirtyValue<string?>? _titleLimitations1;
         private DirtyValue<string?>? _titleLimitations2;
@@ -236,6 +271,10 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<TypeOfOwnsership>>? _typeOfOwnsership;
         private DirtyValue<StringEnumValue<TypeOfStructure>>? _typeOfStructure;
         private DirtyValue<StringEnumValue<TypeOfVeteran>>? _typeOfVeteran;
+        private DirtyValue<StringEnumValue<UnderwriterRecommendation>>? _underwriterRecommendation;
+        private DirtyValue<DateTime?>? _underwriterRecommendationDate;
+        private DirtyValue<string?>? _underwriterVaIdNumber;
+        private DirtyValue<bool?>? _unmarriedSpouseStatus;
         private DirtyValue<bool?>? _unsecuredLoanType;
         private DirtyValue<StringEnumValue<UtilitiesDescription>>? _utilitiesElectricDescription;
         private DirtyValue<StringEnumValue<UtilitiesDescription>>? _utilitiesGasDescription;
@@ -266,6 +305,7 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _vANOVIssuedDate;
         private DirtyValue<StringEnumValue<AmortizationType>>? _vAOriginalAmortizationType;
         private DirtyValue<decimal?>? _vAOriginalMonthlyPayment;
+        private DirtyValue<StringEnumValue<VaPurposeOfLoan>>? _vaPurposeOfLoan;
         private DirtyValue<string?>? _vAQualification2ndTierEntitlement;
         private DirtyValue<StringEnumValue<VAQualificationCountryRegion>>? _vAQualificationCountryRegion;
         private DirtyValue<decimal?>? _vAQualificationCountyLimits;
@@ -300,6 +340,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _vATrackingSARName;
         private DirtyValue<bool?>? _ventFanIndicator;
         private DirtyValue<bool?>? _veteranDischargedIndicator;
+        private DirtyValue<bool?>? _veteranNotDischarged;
+        private DirtyValue<bool?>? _veteranSellerWorksNightsFlag;
         private DirtyValue<StringEnumValue<VeteranServiceType>>? _veteranServiceType;
         private DirtyValue<string?>? _warrantorAddress;
         private DirtyValue<string?>? _warrantorCity;
@@ -308,6 +350,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _warrantorPostalCode;
         private DirtyValue<StringEnumValue<State>>? _warrantorState;
         private DirtyValue<DateTime?>? _warrantyProgramExpirationDate;
+        private DirtyValue<StringEnumValue<WillUseCertificateFor>>? _willUseCertificateFor;
         private DirtyValue<bool?>? _wWCarpetIndicator;
 
         /// <summary>
@@ -421,6 +464,11 @@ namespace EncompassRest.Loans
         public string? ApplicantAddressStreetLine1 { get => _applicantAddressStreetLine1; set => SetField(ref _applicantAddressStreetLine1, value); }
 
         /// <summary>
+        /// VA Veteran Addr Line Two [4859]
+        /// </summary>
+        public string? ApplicantAddressStreetLine2 { get => _applicantAddressStreetLine2; set => SetField(ref _applicantAddressStreetLine2, value); }
+
+        /// <summary>
         /// VaLoanData ApplicantBirthDate [VAELIG.X1]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
@@ -501,6 +549,11 @@ namespace EncompassRest.Loans
         public bool? BuyerPurchasingLotSeparately { get => _buyerPurchasingLotSeparately; set => SetField(ref _buyerPurchasingLotSeparately, value); }
 
         /// <summary>
+        /// Can Assisted Appraisal Processing Program (AAPP) be Utilized on Ths Appraisal Assignment? [4877]
+        /// </summary>
+        public bool? CanAappBeUtilizedFlag { get => _canAappBeUtilizedFlag; set => SetField(ref _canAappBeUtilizedFlag, value); }
+
+        /// <summary>
         /// VA Management Tool - Cash-Out Refinance - Amount of Cash Directly Disbursed to Borrower(s) [VASUMM.X114]
         /// </summary>
         public decimal? CashDisbursedToBorrowerAmount { get => _cashDisbursedToBorrowerAmount; set => SetField(ref _cashDisbursedToBorrowerAmount, value); }
@@ -576,6 +629,42 @@ namespace EncompassRest.Loans
         public DateTime? DateSAR { get => _dateSAR; set => SetField(ref _dateSAR, value); }
 
         /// <summary>
+        /// VA Cert of Eligibility - Property Destroyed City [VAELIG.X133]
+        /// </summary>
+        public string? DestroyedPropertyCity { get => _destroyedPropertyCity; set => SetField(ref _destroyedPropertyCity, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Date of Loan for Property Destroyed [VAELIG.X130]
+        /// </summary>
+        public string? DestroyedPropertyLoanDate { get => _destroyedPropertyLoanDate; set => SetField(ref _destroyedPropertyLoanDate, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Date of Loss for Property Destroyed [VAELIG.X131]
+        /// </summary>
+        public string? DestroyedPropertyLossDate { get => _destroyedPropertyLossDate; set => SetField(ref _destroyedPropertyLossDate, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Property Destroyed Zip [VAELIG.X135]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.ZIPCODE)]
+        public string? DestroyedPropertyPostalCode { get => _destroyedPropertyPostalCode; set => SetField(ref _destroyedPropertyPostalCode, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Property Destroyed Remarks [VAELIG.X136]
+        /// </summary>
+        public string? DestroyedPropertyRemarks { get => _destroyedPropertyRemarks; set => SetField(ref _destroyedPropertyRemarks, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Property Destroyed State [VAELIG.X134]
+        /// </summary>
+        public StringEnumValue<State> DestroyedPropertyState { get => _destroyedPropertyState; set => SetField(ref _destroyedPropertyState, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Property Destroyed Street Address [VAELIG.X132]
+        /// </summary>
+        public string? DestroyedPropertyStreetAddress { get => _destroyedPropertyStreetAddress; set => SetField(ref _destroyedPropertyStreetAddress, value); }
+
+        /// <summary>
         /// VA Management Tool - Disability Amount Collected [VASUMM.X68]
         /// </summary>
         public decimal? DisabilityAmountCollected { get => _disabilityAmountCollected; set => SetField(ref _disabilityAmountCollected, value); }
@@ -629,6 +718,11 @@ namespace EncompassRest.Loans
         /// VA Equipment Other [320]
         /// </summary>
         public string? EquipmentOtherDescription { get => _equipmentOtherDescription; set => SetField(ref _equipmentOtherDescription, value); }
+
+        /// <summary>
+        /// VA Loan Disbursement - Items to be completed as part of the escrow [VASUMM.X153]
+        /// </summary>
+        public string? EscrowItemsToComplete { get => _escrowItemsToComplete; set => SetField(ref _escrowItemsToComplete, value); }
 
         /// <summary>
         /// VA Management Tool - Cash-Out Refinance - Estimated Impact of Home Equity Remaining Amount [VASUMM.X113]
@@ -698,6 +792,16 @@ namespace EncompassRest.Loans
         public string? ExistingVALoanNumber { get => _existingVALoanNumber; set => SetField(ref _existingVALoanNumber, value); }
 
         /// <summary>
+        /// VA Loan Analysis Final Action [VALA.X33]
+        /// </summary>
+        public StringEnumValue<FinalAction> FinalAction { get => _finalAction; set => SetField(ref _finalAction, value); }
+
+        /// <summary>
+        /// VA Loan Analysis Final Action Date [VALA.X34]
+        /// </summary>
+        public DateTime? FinalActionDate { get => _finalActionDate; set => SetField(ref _finalActionDate, value); }
+
+        /// <summary>
         /// VA Discount (Based from line 9) [VARRRWS.X8]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
@@ -735,6 +839,16 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Garbage Disposal\"}")]
         public bool? GarbageDisposalIndicator { get => _garbageDisposalIndicator; set => SetField(ref _garbageDisposalIndicator, value); }
+
+        /// <summary>
+        /// Special Instruction - Gated Community? [4868]
+        /// </summary>
+        public bool? GatedCommunityFlag { get => _gatedCommunityFlag; set => SetField(ref _gatedCommunityFlag, value); }
+
+        /// <summary>
+        /// Special Instruction - House Alarm? [4867]
+        /// </summary>
+        public bool? HouseAlarmFlag { get => _houseAlarmFlag; set => SetField(ref _houseAlarmFlag, value); }
 
         /// <summary>
         /// VaLoanData Id
@@ -899,6 +1013,11 @@ namespace EncompassRest.Loans
         public string? LoanAnalysisRemarks9 { get => _loanAnalysisRemarks9; set => SetField(ref _loanAnalysisRemarks9, value); }
 
         /// <summary>
+        /// Subject Property Appraisal Type [4863]
+        /// </summary>
+        public StringEnumValue<LoanAppraisalType> LoanAppraisalType { get => _loanAppraisalType; set => SetField(ref _loanAppraisalType, value); }
+
+        /// <summary>
         /// VA Veteran Loan Code [958]
         /// </summary>
         public StringEnumValue<LoanCode> LoanCode { get => _loanCode; set => SetField(ref _loanCode, value); }
@@ -955,6 +1074,11 @@ namespace EncompassRest.Loans
         public string? LoanSummaryRemarks8 { get => _loanSummaryRemarks8; set => SetField(ref _loanSummaryRemarks8, value); }
 
         /// <summary>
+        /// Loan Use [4864]
+        /// </summary>
+        public StringEnumValue<LoanUse> LoanUse { get => _loanUse; set => SetField(ref _loanUse, value); }
+
+        /// <summary>
         /// Subject Property Lot Dimensions [1042]
         /// </summary>
         public string? LotDimensions { get => _lotDimensions; set => SetField(ref _lotDimensions, value); }
@@ -1007,6 +1131,17 @@ namespace EncompassRest.Loans
         public string? MineralRightsReserved { get => _mineralRightsReserved; set => SetField(ref _mineralRightsReserved, value); }
 
         /// <summary>
+        /// VA Loan Disbursement - Modified Interest Rate [VASUMM.X151]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        public decimal? ModifiedInterestRate { get => _modifiedInterestRate; set => SetField(ref _modifiedInterestRate, value); }
+
+        /// <summary>
+        /// VA Loan Disbursement - Modified Term [VASUMM.X152]
+        /// </summary>
+        public int? ModifiedTerm { get => _modifiedTerm; set => SetField(ref _modifiedTerm, value); }
+
+        /// <summary>
         /// Subject Property Occupant Name [730]
         /// </summary>
         public string? NameOfOccupant { get => _nameOfOccupant; set => SetField(ref _nameOfOccupant, value); }
@@ -1038,9 +1173,19 @@ namespace EncompassRest.Loans
         public string? NonrealtyDescription { get => _nonrealtyDescription; set => SetField(ref _nonrealtyDescription, value); }
 
         /// <summary>
+        /// VA Loan Disbursement - VA Not discharged Reserve-Nat'l Guard [VASUMM.X156]
+        /// </summary>
+        public bool? NotDischargedReserve { get => _notDischargedReserve; set => SetField(ref _notDischargedReserve, value); }
+
+        /// <summary>
         /// Subject Property # Buildings [604]
         /// </summary>
         public string? NumberOfBuildings { get => _numberOfBuildings; set => SetField(ref _numberOfBuildings, value); }
+
+        /// <summary>
+        /// Number of Pages in Uploaded Sales Contract [4871]
+        /// </summary>
+        public int? NumberOfPagesInSalesContract { get => _numberOfPagesInSalesContract; set => SetField(ref _numberOfPagesInSalesContract, value); }
 
         /// <summary>
         /// Subject Property Occupant Phone [731]
@@ -1113,6 +1258,16 @@ namespace EncompassRest.Loans
         public bool? OtherLoanType { get => _otherLoanType; set => SetField(ref _otherLoanType, value); }
 
         /// <summary>
+        /// Other Special Instructions or Invoice Information [4870]
+        /// </summary>
+        public string? OtherSpecialInstruction { get => _otherSpecialInstruction; set => SetField(ref _otherSpecialInstruction, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Owns VA Property Destroyed by Federal Disaster [VAELIG.X129]
+        /// </summary>
+        public bool? OwnsDestroyedProperty { get => _ownsDestroyedProperty; set => SetField(ref _ownsDestroyedProperty, value); }
+
+        /// <summary>
         /// VA Loan Summ Paid In Full Loan # [VASUMM.X14]
         /// </summary>
         public string? PaidInFullVALoanNumber { get => _paidInFullVALoanNumber; set => SetField(ref _paidInFullVALoanNumber, value); }
@@ -1168,6 +1323,11 @@ namespace EncompassRest.Loans
         public decimal? PestReportFee { get => _pestReportFee; set => SetField(ref _pestReportFee, value); }
 
         /// <summary>
+        /// Special Instruction - Pets on Premises? [4866]
+        /// </summary>
+        public bool? PetsOnPremisesFlag { get => _petsOnPremisesFlag; set => SetField(ref _petsOnPremisesFlag, value); }
+
+        /// <summary>
         /// VA New/Prop Constr Plan Prev Case # [1022]
         /// </summary>
         [LoanFieldProperty(ReadOnly = true)]
@@ -1204,6 +1364,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.ZIPCODE)]
         public string? POCZipCode { get => _pOCZipCode; set => SetField(ref _pOCZipCode, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Pre-Discharge Claim Pending [VAELIG.X115]
+        /// </summary>
+        public bool? PreDischargeClaimPending { get => _preDischargeClaimPending; set => SetField(ref _preDischargeClaimPending, value); }
 
         /// <summary>
         /// VA Discount Amt [VARRRWS.X3]
@@ -1317,6 +1482,11 @@ namespace EncompassRest.Loans
         public bool? ReasonableValueCompleted { get => _reasonableValueCompleted; set => SetField(ref _reasonableValueCompleted, value); }
 
         /// <summary>
+        /// VA Loan Disbursement - Loan Being Refinanced Modified [VASUMM.X150]
+        /// </summary>
+        public bool? RefinancedModified { get => _refinancedModified; set => SetField(ref _refinancedModified, value); }
+
+        /// <summary>
         /// VA Management Tool - Loan Info Refi Existing Lien [VASUMM.X149]
         /// </summary>
         public decimal? RefinancePropertyExistingLienAmount { get => _refinancePropertyExistingLienAmount; set => SetField(ref _refinancePropertyExistingLienAmount, value); }
@@ -1342,6 +1512,17 @@ namespace EncompassRest.Loans
         /// VA Loan Summ Risk Classification [VASUMM.X21]
         /// </summary>
         public StringEnumValue<RiskClassification> RiskClasification { get => _riskClasification; set => SetField(ref _riskClasification, value); }
+
+        /// <summary>
+        /// Seller/Home Owner POC Email [4879]
+        /// </summary>
+        public string? SellerOwnerEmail { get => _sellerOwnerEmail; set => SetField(ref _sellerOwnerEmail, value); }
+
+        /// <summary>
+        /// Seller/Home Owner POC Phone Number (Include Area Code) [4878]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? SellerOwnerPhone { get => _sellerOwnerPhone; set => SetField(ref _sellerOwnerPhone, value); }
 
         /// <summary>
         /// VA Svc # [VAVOB.X67]
@@ -1373,6 +1554,16 @@ namespace EncompassRest.Loans
         public string? SpecialAssessmentComments3 { get => _specialAssessmentComments3; set => SetField(ref _specialAssessmentComments3, value); }
 
         /// <summary>
+        /// Special Instruction - Special Energy Efficiency? [4869]
+        /// </summary>
+        public bool? SpecialEnergyEfficiencyFlag { get => _specialEnergyEfficiencyFlag; set => SetField(ref _specialEnergyEfficiencyFlag, value); }
+
+        /// <summary>
+        /// Sponsor Type [4876]
+        /// </summary>
+        public StringEnumValue<SponsorType> SponsorType { get => _sponsorType; set => SetField(ref _sponsorType, value); }
+
+        /// <summary>
         /// Subject Property Street Access [720]
         /// </summary>
         public StringEnumValue<StreetAccess> StreetAccess { get => _streetAccess; set => SetField(ref _streetAccess, value); }
@@ -1383,9 +1574,40 @@ namespace EncompassRest.Loans
         public StringEnumValue<StreetMaintenance> StreetMaintenance { get => _streetMaintenance; set => SetField(ref _streetMaintenance, value); }
 
         /// <summary>
+        /// Subject Property Address Latitude/Longitude GRID [4860]
+        /// </summary>
+        public string? SubjectAddrLatitudeLongitudeGrid { get => _subjectAddrLatitudeLongitudeGrid; set => SetField(ref _subjectAddrLatitudeLongitudeGrid, value); }
+
+        /// <summary>
+        /// Subject Property Address Verified by USPS? [4862]
+        /// </summary>
+        public bool? SubjectAddrVerifiedByUspsFlag { get => _subjectAddrVerifiedByUspsFlag; set => SetField(ref _subjectAddrVerifiedByUspsFlag, value); }
+
+        /// <summary>
+        /// Subject Property Leasehold? [4861]
+        /// </summary>
+        public bool? SubjectPropertyLeaseholdFlag { get => _subjectPropertyLeaseholdFlag; set => SetField(ref _subjectPropertyLeaseholdFlag, value); }
+
+        /// <summary>
         /// VA Loan Summ Underwriting System Used [VASUMM.X17]
         /// </summary>
         public StringEnumValue<SystemUsed> SystemUsed { get => _systemUsed; set => SetField(ref _systemUsed, value); }
+
+        /// <summary>
+        /// TIDEWATER POC Email Address [4874]
+        /// </summary>
+        public string? TideWaterPocEmail { get => _tideWaterPocEmail; set => SetField(ref _tideWaterPocEmail, value); }
+
+        /// <summary>
+        /// TIDEWATER POC Name [4872]
+        /// </summary>
+        public string? TideWaterPocName { get => _tideWaterPocName; set => SetField(ref _tideWaterPocName, value); }
+
+        /// <summary>
+        /// TIDEWATER POC Phone Number (Include Area Code) [4873]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.PHONE)]
+        public string? TideWaterPocPhone { get => _tideWaterPocPhone; set => SetField(ref _tideWaterPocPhone, value); }
 
         /// <summary>
         /// VA New/Prop Constr Title [GAPPR.X5]
@@ -1494,6 +1716,26 @@ namespace EncompassRest.Loans
         /// VA Veteran Type [VAVOB.X72]
         /// </summary>
         public StringEnumValue<TypeOfVeteran> TypeOfVeteran { get => _typeOfVeteran; set => SetField(ref _typeOfVeteran, value); }
+
+        /// <summary>
+        /// VA Loan Analysis Underwriter Recommendation [VALA.X31]
+        /// </summary>
+        public StringEnumValue<UnderwriterRecommendation> UnderwriterRecommendation { get => _underwriterRecommendation; set => SetField(ref _underwriterRecommendation, value); }
+
+        /// <summary>
+        /// VA Loan Analysis Underwriter Recommendation Date [VALA.X32]
+        /// </summary>
+        public DateTime? UnderwriterRecommendationDate { get => _underwriterRecommendationDate; set => SetField(ref _underwriterRecommendationDate, value); }
+
+        /// <summary>
+        /// VA Loan Disbursement - Underwriter VA ID Number [VASUMM.X154]
+        /// </summary>
+        public string? UnderwriterVaIdNumber { get => _underwriterVaIdNumber; set => SetField(ref _underwriterVaIdNumber, value); }
+
+        /// <summary>
+        /// VA Loan Disbursement - VA Unmarried surviving spouse status not changed [VASUMM.X157]
+        /// </summary>
+        public bool? UnmarriedSpouseStatus { get => _unmarriedSpouseStatus; set => SetField(ref _unmarriedSpouseStatus, value); }
 
         /// <summary>
         /// VA Loan Disbursement - Type of Loan - Unsecured  [VASUMM.X54]
@@ -1645,6 +1887,11 @@ namespace EncompassRest.Loans
         /// VA Management - Qualification - Original Monthly Payment [VASUMM.X19]
         /// </summary>
         public decimal? VAOriginalMonthlyPayment { get => _vAOriginalMonthlyPayment; set => SetField(ref _vAOriginalMonthlyPayment, value); }
+
+        /// <summary>
+        /// VA Loan Disbursement - Trans Details Loan Purpose VA [VASUMM.X155]
+        /// </summary>
+        public StringEnumValue<VaPurposeOfLoan> VaPurposeOfLoan { get => _vaPurposeOfLoan; set => SetField(ref _vaPurposeOfLoan, value); }
 
         /// <summary>
         /// VA Management Tool - 2nd Tier Entitlement [VASUMM.X96]
@@ -1821,6 +2068,16 @@ namespace EncompassRest.Loans
         public bool? VeteranDischargedIndicator { get => _veteranDischargedIndicator; set => SetField(ref _veteranDischargedIndicator, value); }
 
         /// <summary>
+        /// VA Loan Disbursement - Veteran Has Not Been Discharged [VASUMM.X158]
+        /// </summary>
+        public bool? VeteranNotDischarged { get => _veteranNotDischarged; set => SetField(ref _veteranNotDischarged, value); }
+
+        /// <summary>
+        /// Special Instruction - Veteran/Seller Works Nights? [4865]
+        /// </summary>
+        public bool? VeteranSellerWorksNightsFlag { get => _veteranSellerWorksNightsFlag; set => SetField(ref _veteranSellerWorksNightsFlag, value); }
+
+        /// <summary>
         /// VA Veteran Service Status [955]
         /// </summary>
         public StringEnumValue<VeteranServiceType> VeteranServiceType { get => _veteranServiceType; set => SetField(ref _veteranServiceType, value); }
@@ -1861,6 +2118,11 @@ namespace EncompassRest.Loans
         /// Subject Property Warranty Program Expiration Date [725]
         /// </summary>
         public DateTime? WarrantyProgramExpirationDate { get => _warrantyProgramExpirationDate; set => SetField(ref _warrantyProgramExpirationDate, value); }
+
+        /// <summary>
+        /// VA Cert of Eligibility - Indicate how You Will Use Your Certificate of Eligibility [VAELIG.X116]
+        /// </summary>
+        public StringEnumValue<WillUseCertificateFor> WillUseCertificateFor { get => _willUseCertificateFor; set => SetField(ref _willUseCertificateFor, value); }
 
         /// <summary>
         /// VA Equipment W/W Carpet [318]

@@ -37,6 +37,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _lastDisclosedClosingDisclosure2015;
         private DirtyValue<int?>? _lastDisclosedLoanEstimate2015;
         private DirtyValue<decimal?>? _lenderAmountPaid2015;
+        private DirtyValue<bool?>? _lenderObligatedIndicator2015;
         private DirtyValue<decimal?>? _lenderPAC2015;
         private DirtyValue<decimal?>? _lenderPOC2015;
         private DirtyValue<decimal?>? _monthlyPayment;
@@ -209,6 +210,12 @@ namespace EncompassRest.Loans
         /// Gfe2010Fee LenderAmountPaid2015
         /// </summary>
         public decimal? LenderAmountPaid2015 { get => _lenderAmountPaid2015; set => SetField(ref _lenderAmountPaid2015, value); }
+
+        /// <summary>
+        /// Gfe2010Fee LenderObligatedIndicator2015
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? LenderObligatedIndicator2015 { get => _lenderObligatedIndicator2015; set => SetField(ref _lenderObligatedIndicator2015, value); }
 
         /// <summary>
         /// Gfe2010Fee LenderPAC2015

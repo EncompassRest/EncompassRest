@@ -594,7 +594,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Intrm Serv Next Pymnt Index Rate [SERVICE.X16]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? NextPaymentIndexCurrentValuePercent { get => _nextPaymentIndexCurrentValuePercent; set => SetField(ref _nextPaymentIndexCurrentValuePercent, value); }
 
         /// <summary>

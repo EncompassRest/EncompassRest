@@ -23,6 +23,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _hasEscrowCityPropertyTaxesIndicator;
         private DirtyValue<bool?>? _hasEscrowFloodInsurancesIndicator;
         private DirtyValue<bool?>? _hasEscrowHomeownerInsurancesIndicator;
+        private DirtyValue<bool?>? _hasEscrowMortgageInsurancesIndicator;
         private DirtyValue<bool?>? _hasEscrowPropertyTaxesIndicator;
         private DirtyValue<bool?>? _hasEscrowUserDefinedIndicator1;
         private DirtyValue<bool?>? _hasEscrowUserDefinedIndicator2;
@@ -167,6 +168,11 @@ namespace EncompassRest.Loans
         /// Incl Escrow-Homeowners Ins [NEWHUD.X339]
         /// </summary>
         public bool? HasEscrowHomeownerInsurancesIndicator { get => _hasEscrowHomeownerInsurancesIndicator; set => SetField(ref _hasEscrowHomeownerInsurancesIndicator, value); }
+
+        /// <summary>
+        /// Include Escrow - Mortgage Insurance [NEWHUD.X1728]
+        /// </summary>
+        public bool? HasEscrowMortgageInsurancesIndicator { get => _hasEscrowMortgageInsurancesIndicator; set => SetField(ref _hasEscrowMortgageInsurancesIndicator, value); }
 
         /// <summary>
         /// Incl Escrow-Prop Taxes [NEWHUD.X337]

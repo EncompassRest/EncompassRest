@@ -10,6 +10,7 @@ namespace EncompassRest.Tests
     public class MismoExportTests : TestBaseClass
     {
         [TestMethod]
+        [ApiTest]
         public async Task ExportMismo()
         {
             var client = await GetTestClientAsync();

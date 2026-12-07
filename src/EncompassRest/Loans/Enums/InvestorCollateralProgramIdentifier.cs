@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Runtime.Serialization;
 
 namespace EncompassRest.Loans.Enums
 {
@@ -8,9 +9,9 @@ namespace EncompassRest.Loans.Enums
     public enum InvestorCollateralProgramIdentifier
     {
         /// <summary>
-        /// DU Refi Plus Property Fieldwork Waiver
+        /// DU Refi Plus Property Fieldwork Waiver - Retired
         /// </summary>
-        [Description("DU Refi Plus Property Fieldwork Waiver")]
+        [Description("DU Refi Plus Property Fieldwork Waiver - Retired")]
         DURefiPlusPropertyFieldworkWaiver = 0,
         /// <summary>
         /// DU Property Inspection Report Form 2075
@@ -18,14 +19,19 @@ namespace EncompassRest.Loans.Enums
         [Description("DU Property Inspection Report Form 2075")]
         DUPropertyInspectionReportForm2075 = 1,
         /// <summary>
-        /// Level 1 Property Inspection Waiver
+        /// Level 1 Property Inspection Waiver - Retired
         /// </summary>
-        [Description("Level 1 Property Inspection Waiver")]
+        [Description("Level 1 Property Inspection Waiver - Retired")]
         Level1PropertyInspectionWaiver = 2,
         /// <summary>
-        /// Property Inspection Waiver
+        /// Property Inspection Waiver - Retired
         /// </summary>
-        [Description("Property Inspection Waiver")]
-        PropertyInspectionWaiver = 3
+        [Description("Property Inspection Waiver - Retired")]
+        PropertyInspectionWaiver = 3,
+        /// <summary>
+        /// Value Acceptance
+        /// </summary>
+        [EnumMember(Value = "Value Acceptance")]
+        ValueAcceptance = 4
     }
 }

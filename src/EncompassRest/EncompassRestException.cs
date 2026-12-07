@@ -16,8 +16,8 @@ namespace EncompassRest
     {
         internal static async Task<EncompassRestException> CreateAsync(string message, HttpResponseMessage response)
         {
-            var responseContent = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-            var requestContent = GetRequestContent(response.RequestMessage.Content);
+            var responseContent = response.Content != null ? await response.Content.ReadAsStringAsync().ConfigureAwait(false) : null;
+            var requestContent = response.RequestMessage?.Content != null ? GetRequestContent(response.RequestMessage.Content) : null;
             var correlationId = GetCorrelationId(response);
             return new EncompassRestException(message, response, responseContent, requestContent, correlationId);
         }

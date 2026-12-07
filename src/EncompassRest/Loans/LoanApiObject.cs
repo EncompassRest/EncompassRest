@@ -25,7 +25,12 @@ namespace EncompassRest.Loans
         public string LoanId { get; }
 
         internal LoanApiObject(EncompassRestClient client, string loanId, string? baseApiPath)
-            : base(client, $"encompass/v1/loans/{loanId}{baseApiPath?.PrecedeWith("/")}")
+            : this(client, loanId, baseApiPath, "v1")
+        {
+        }
+
+        internal LoanApiObject(EncompassRestClient client, string loanId, string? baseApiPath, string apiVersion)
+            : base(client, $"encompass/{apiVersion}/loans/{loanId}{baseApiPath?.PrecedeWith("/")}")
         {
             LoanId = loanId;
         }

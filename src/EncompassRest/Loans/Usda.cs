@@ -137,6 +137,8 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _termOfBuydown;
         private DirtyValue<string?>? _thirdPartyOriginator;
         private DirtyValue<string?>? _title;
+        private DirtyValue<decimal?>? _totalAdjustedAnnualIncome;
+        private DirtyValue<decimal?>? _totalAnnualIncome;
         private DirtyValue<decimal?>? _totalBorrowerStableBaseIncome;
         private DirtyValue<decimal?>? _totalBorrowerStableOtherIncome;
         private DirtyValue<decimal?>? _totalHouseholdDeduction;
@@ -796,6 +798,18 @@ namespace EncompassRest.Loans
         /// USDA - Loan Closing - Title [USDA.X149]
         /// </summary>
         public string? Title { get => _title; set => SetField(ref _title, value); }
+
+        /// <summary>
+        /// USDA - Total Adjusted Annual income for the household [USDA.X223]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? TotalAdjustedAnnualIncome { get => _totalAdjustedAnnualIncome; set => SetField(ref _totalAdjustedAnnualIncome, value); }
+
+        /// <summary>
+        /// USDA - Total Annual income for the household [USDA.X222]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? TotalAnnualIncome { get => _totalAnnualIncome; set => SetField(ref _totalAnnualIncome, value); }
 
         /// <summary>
         /// USDA - Annual Adjusted Income - Total of Borrower and Coborrower Stable Base Income [USDA.X207]

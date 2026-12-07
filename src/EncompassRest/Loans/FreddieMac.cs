@@ -15,9 +15,12 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _amountOfFinancedMI;
         private DirtyValue<string?>? _aPNCity;
         private DirtyValue<bool?>? _armsLengthTransactionIndicator;
+        private DirtyValue<bool?>? _assumptionFreOwnedLoanIndicator;
         private DirtyValue<bool?>? _borrowerQualifiesAsVeteranIndicator;
         private DirtyValue<string?>? _brokerOriginated;
         private DirtyValue<StringEnumValue<BuydownContributor>>? _buydownContributor;
+        private DirtyValue<bool?>? _choiceRenoExpressInProgressIndicator;
+        private DirtyValue<bool?>? _choiceRenovationInProgressIndicator;
         private DirtyValue<StringEnumValue<CondoClass>>? _condoClass;
         private DirtyValue<decimal?>? _convertibleFeeAmount;
         private DirtyValue<decimal?>? _convertibleFeePercent;
@@ -29,6 +32,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _deedRestrictionTermInMonth;
         private DirtyValue<bool?>? _energyImprovementIndicator;
         private DirtyValue<decimal?>? _financingConcessions;
+        private DirtyValue<string?>? _freCondominiumProjectIdentifier;
         private DirtyValue<string?>? _freddieFiel11;
         private DirtyValue<string?>? _freddieFiel12;
         private DirtyValue<string?>? _freddieFiel13;
@@ -45,7 +49,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _hELOCActualBalance;
         private DirtyValue<string?>? _hELOCCreditLimit;
         private DirtyValue<bool?>? _homeOne;
+        private DirtyValue<decimal?>? _htltv;
         private DirtyValue<string?>? _id;
+        private DirtyValue<string?>? _inspectionId;
         private DirtyValue<string?>? _lenderAltPhone;
         private DirtyValue<string?>? _lenderRegistration;
         private DirtyValue<string?>? _loanProspectorID;
@@ -53,6 +59,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _longLegalDescription;
         private DirtyValue<StringEnumValue<LossCoverage>>? _lossCoverage;
         private DirtyValue<string?>? _lPKeyNumber;
+        private DirtyValue<decimal?>? _ltv;
         private DirtyValue<StringEnumValue<MIRefundOption>>? _mIRefundOption;
         private DirtyValue<StringEnumValue<MortgageInsuranceCompany>>? _mortgageInsuranceCompany;
         private DirtyValue<decimal?>? _netPurchasePrice;
@@ -78,6 +85,9 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<FreddieMacPropertyType>>? _propertyType;
         private DirtyValue<StringEnumValue<FreddieMacPurposeOfLoan>>? _purposeOfLoan;
         private DirtyValue<StringEnumValue<RenewableEnergyComponentType>>? _renewableEnergyComponentType;
+        private DirtyValue<StringEnumValue<RenewableEnergyComponentType2>>? _renewableEnergyComponentType2;
+        private DirtyValue<StringEnumValue<RenewableEnergyComponentType3>>? _renewableEnergyComponentType3;
+        private DirtyValue<StringEnumValue<RenewableEnergyComponentType4>>? _renewableEnergyComponentType4;
         private DirtyValue<StringEnumValue<RenewalOption>>? _renewalOption;
         private DirtyValue<StringEnumValue<RenewalType>>? _renewalType;
         private DirtyValue<StringEnumValue<RequiredDocumentType>>? _requiredDocumentType;
@@ -96,6 +106,9 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _specialInstruction4;
         private DirtyValue<string?>? _specialInstruction5;
         private DirtyValue<string?>? _state;
+        private DirtyValue<decimal?>? _tltv;
+        private DirtyValue<decimal?>? _totalAcquisitionCosts;
+        private DirtyValue<string?>? _tpoPartyId;
         private DirtyValue<bool?>? _transferLoanToConduitIndicator;
         private DirtyValue<StringEnumValue<YearsOfCoverage>>? _yearsOfCoverage;
 
@@ -138,6 +151,11 @@ namespace EncompassRest.Loans
         public bool? ArmsLengthTransactionIndicator { get => _armsLengthTransactionIndicator; set => SetField(ref _armsLengthTransactionIndicator, value); }
 
         /// <summary>
+        /// Freddie Mac Assumption FRE Owned Loan [CASASRN.X222]
+        /// </summary>
+        public bool? AssumptionFreOwnedLoanIndicator { get => _assumptionFreOwnedLoanIndicator; set => SetField(ref _assumptionFreOwnedLoanIndicator, value); }
+
+        /// <summary>
         /// Borr Qualifies as Veteran [156]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"One or more borrowers qualifies as a veteran\"}")]
@@ -152,6 +170,16 @@ namespace EncompassRest.Loans
         /// Freddie Mac Buydown Contributor [CASASRN.X141]
         /// </summary>
         public StringEnumValue<BuydownContributor> BuydownContributor { get => _buydownContributor; set => SetField(ref _buydownContributor, value); }
+
+        /// <summary>
+        /// Freddie Mac CHOICERenoEXpressInProgress [CASASRN.X223]
+        /// </summary>
+        public bool? ChoiceRenoExpressInProgressIndicator { get => _choiceRenoExpressInProgressIndicator; set => SetField(ref _choiceRenoExpressInProgressIndicator, value); }
+
+        /// <summary>
+        /// Freddie Mac CHOICERenovationInProgress [CASASRN.X224]
+        /// </summary>
+        public bool? ChoiceRenovationInProgressIndicator { get => _choiceRenovationInProgressIndicator; set => SetField(ref _choiceRenovationInProgressIndicator, value); }
 
         /// <summary>
         /// Freddie Mac Lender Condo Class [CASASRN.X84]
@@ -182,7 +210,7 @@ namespace EncompassRest.Loans
         public decimal? ConvertibleMinRateAdjPercent { get => _convertibleMinRateAdjPercent; set => SetField(ref _convertibleMinRateAdjPercent, value); }
 
         /// <summary>
-        /// Freddie Mac Correspondent Assignment Center ID [CASASRN.X203]
+        /// Freddie Mac Loan Assignment ID [CASASRN.X203]
         /// </summary>
         public string? CorrespondentAssignmentID { get => _correspondentAssignmentID; set => SetField(ref _correspondentAssignmentID, value); }
 
@@ -213,6 +241,11 @@ namespace EncompassRest.Loans
         public decimal? FinancingConcessions { get => _financingConcessions; set => SetField(ref _financingConcessions, value); }
 
         /// <summary>
+        /// Freddie Mac Condominium Project Identifier [CASASRN.X221]
+        /// </summary>
+        public string? FreCondominiumProjectIdentifier { get => _freCondominiumProjectIdentifier; set => SetField(ref _freCondominiumProjectIdentifier, value); }
+
+        /// <summary>
         /// Freddie Mac AccountChek Asset ID (Bor) [CASASRN.X31]
         /// </summary>
         public string? FreddieFiel11 { get => _freddieFiel11; set => SetField(ref _freddieFiel11, value); }
@@ -233,7 +266,7 @@ namespace EncompassRest.Loans
         public string? FreddieFiel14 { get => _freddieFiel14; set => SetField(ref _freddieFiel14, value); }
 
         /// <summary>
-        /// Correspondent Assignment Name [CASASRN.X35]
+        /// Freddie Mac Loan Assignment Name [CASASRN.X35]
         /// </summary>
         public string? FreddieFiel15 { get => _freddieFiel15; set => SetField(ref _freddieFiel15, value); }
 
@@ -269,7 +302,7 @@ namespace EncompassRest.Loans
         public StringEnumValue<FreddieMacIncomeBasedDeedRestrictions> FreddieMacIncomeBasedDeedRestrictions { get => _freddieMacIncomeBasedDeedRestrictions; set => SetField(ref _freddieMacIncomeBasedDeedRestrictions, value); }
 
         /// <summary>
-        /// Freddie Mac Offering identifier [CASASRN.X209]
+        /// Freddie Mac Program Identifier [CASASRN.X209]
         /// </summary>
         public StringEnumValue<FreddieMacOfferingIdentifier> FreddieMacOfferingIdentifier { get => _freddieMacOfferingIdentifier; set => SetField(ref _freddieMacOfferingIdentifier, value); }
 
@@ -294,9 +327,20 @@ namespace EncompassRest.Loans
         public bool? HomeOne { get => _homeOne; set => SetField(ref _homeOne, value); }
 
         /// <summary>
+        /// Freddie Mac HTLTV [CASASRN.X219]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? Htltv { get => _htltv; set => SetField(ref _htltv, value); }
+
+        /// <summary>
         /// FreddieMac Id
         /// </summary>
         public string? Id { get => _id; set => SetField(ref _id, value); }
+
+        /// <summary>
+        /// Freddie Mac Property Data Identifier [CASASRN.X220]
+        /// </summary>
+        public string? InspectionId { get => _inspectionId; set => SetField(ref _inspectionId, value); }
 
         /// <summary>
         /// Freddie Mac Lender Alt Phone [CASASRN.X80]
@@ -310,7 +354,7 @@ namespace EncompassRest.Loans
         public string? LenderRegistration { get => _lenderRegistration; set => SetField(ref _lenderRegistration, value); }
 
         /// <summary>
-        /// Freddie Mac Loan Prospector ID [CASASRN.X200]
+        /// Freddie Mac Loan Product Advisor ID [CASASRN.X200]
         /// </summary>
         public string? LoanProspectorID { get => _loanProspectorID; set => SetField(ref _loanProspectorID, value); }
 
@@ -334,6 +378,12 @@ namespace EncompassRest.Loans
         /// Freddie Mac LP Key # [CASASRN.X13]
         /// </summary>
         public string? LPKeyNumber { get => _lPKeyNumber; set => SetField(ref _lPKeyNumber, value); }
+
+        /// <summary>
+        /// Freddie Mac LTV [CASASRN.X217]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? Ltv { get => _ltv; set => SetField(ref _ltv, value); }
 
         /// <summary>
         /// Freddie Mac MI Refundable Option [CASASRN.X146]
@@ -470,6 +520,21 @@ namespace EncompassRest.Loans
         public StringEnumValue<RenewableEnergyComponentType> RenewableEnergyComponentType { get => _renewableEnergyComponentType; set => SetField(ref _renewableEnergyComponentType, value); }
 
         /// <summary>
+        /// Renewable Energy Component Type 2 [CASASRN.X214]
+        /// </summary>
+        public StringEnumValue<RenewableEnergyComponentType2> RenewableEnergyComponentType2 { get => _renewableEnergyComponentType2; set => SetField(ref _renewableEnergyComponentType2, value); }
+
+        /// <summary>
+        /// Renewable Energy Component Type 3 [CASASRN.X215]
+        /// </summary>
+        public StringEnumValue<RenewableEnergyComponentType3> RenewableEnergyComponentType3 { get => _renewableEnergyComponentType3; set => SetField(ref _renewableEnergyComponentType3, value); }
+
+        /// <summary>
+        /// Renewable Energy Component Type 4 [CASASRN.X216]
+        /// </summary>
+        public StringEnumValue<RenewableEnergyComponentType4> RenewableEnergyComponentType4 { get => _renewableEnergyComponentType4; set => SetField(ref _renewableEnergyComponentType4, value); }
+
+        /// <summary>
         /// Freddie Mac MI Renewal Option [CASASRN.X150]
         /// </summary>
         public StringEnumValue<RenewalOption> RenewalOption { get => _renewalOption; set => SetField(ref _renewalOption, value); }
@@ -562,6 +627,23 @@ namespace EncompassRest.Loans
         /// Freddie Mac Lender APN State [CASASRN.X18]
         /// </summary>
         public string? State { get => _state; set => SetField(ref _state, value); }
+
+        /// <summary>
+        /// Freddie Mac TLTV [CASASRN.X218]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_4)]
+        public decimal? Tltv { get => _tltv; set => SetField(ref _tltv, value); }
+
+        /// <summary>
+        /// Total Acquisition Costs [CASASRN.X226]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public decimal? TotalAcquisitionCosts { get => _totalAcquisitionCosts; set => SetField(ref _totalAcquisitionCosts, value); }
+
+        /// <summary>
+        /// Freddie Mac TPO Party ID [CASASRN.X225]
+        /// </summary>
+        public string? TpoPartyId { get => _tpoPartyId; set => SetField(ref _tpoPartyId, value); }
 
         /// <summary>
         /// Freddie Mac Transfer Loan to Conduit [CASASRN.X10]

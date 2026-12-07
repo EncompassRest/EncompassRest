@@ -255,6 +255,23 @@ namespace EncompassRest.Loans
             StandardFieldsLastRefreshedUtc = DateTime.UtcNow;
         }
 
+        // Converts a schema field pattern such as IRNN64 to IR{0:00}64. When the pattern's prefix also contains NN, as in
+        // FANNIEICNN01 or INVESTORCONNNN01, only the last NN is the instance specifier.
+        internal static string GetFieldIdPattern(string fieldPattern)
+        {
+            if (fieldPattern.StartsWith("NBOCNB"))
+            {
+                return fieldPattern.Replace("NBOCNB", "NBOC{0:00}");
+            }
+            var fieldId = fieldPattern.Replace("NN", "{0:00}");
+            if (fieldId.IndexOf("{0") != fieldId.LastIndexOf("{0"))
+            {
+                var instanceSpecifierIndex = fieldPattern.LastIndexOf("NN");
+                fieldId = $"{fieldPattern.Substring(0, instanceSpecifierIndex)}{{0:00}}{fieldPattern.Substring(instanceSpecifierIndex + 2)}";
+            }
+            return fieldId;
+        }
+
         internal delegate void PopulateFieldMappingsAction(string entityName, Type? ellieType, EntitySchema entitySchema, HashSet<string> requiredProperties, bool serializeWholeList);
 
         internal static void PopulateFieldMappings(string entityName, string currentPath, Type? ellieType, EntitySchema entitySchema, EntitySchema? previousEntitySchema, Dictionary<string, EntitySchema> entityTypes, Dictionary<string, StandardFieldInfo> fields, Dictionary<string, StandardFieldInfo> fieldPatterns, bool extendedFieldInfo, PopulateFieldMappingsAction? action, Func<string, string>? descriptionRetriever, TextWriter? output)
@@ -518,7 +535,7 @@ namespace EncompassRest.Loans
                                     }
                                 }
 
-                                fieldId = fieldPattern.StartsWith("NBOCNB") ? fieldPattern.Replace("NBOCNB", "NBOC{0:00}") : fieldPattern.Replace("NN", "{0:00}");
+                                fieldId = GetFieldIdPattern(fieldPattern);
 
                                 if (descriptionRetriever != null)
                                 {

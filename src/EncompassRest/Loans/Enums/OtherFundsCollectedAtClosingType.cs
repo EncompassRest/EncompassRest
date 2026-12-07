@@ -25,6 +25,10 @@ namespace EncompassRest.Loans.Enums
         /// Principal Curtailment - Retired
         /// </summary>
         [Description("Principal Curtailment - Retired")]
-        PrincipalCurtailment = 3
+        PrincipalCurtailment = 3,
+        /// <summary>
+        /// Buydown
+        /// </summary>
+        Buydown = 4
     }
 }

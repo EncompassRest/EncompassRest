@@ -26,15 +26,18 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _holderName;
         private DirtyValue<string?>? _holderPhone;
         private DirtyValue<string?>? _id;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<decimal?>? _monthlyAmount;
         private DirtyValue<string?>? _otherDescription;
         private DirtyValue<DateTime?>? _otherIncomeSourceDate;
         private DirtyValue<int?>? _otherIncomeSourceIndex;
         private DirtyValue<StringEnumValue<BorrowerOrCoBorrower>>? _owner;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
         private DirtyValue<bool?>? _seasonalIncomeIndicator;
+        private DirtyValue<string?>? _sourceOfIncomeData;
         private DirtyValue<string?>? _title;
         private DirtyValue<string?>? _titleFax;
         private DirtyValue<string?>? _titlePhone;
@@ -124,6 +127,11 @@ namespace EncompassRest.Loans
         public string? Id { get => _id; set => SetField(ref _id, value); }
 
         /// <summary>
+        /// Other Income Import Source (Internal) [URLAROISNN24]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
+
+        /// <summary>
         /// Monthly Amount [URLAROISNN22]
         /// </summary>
         public decimal? MonthlyAmount { get => _monthlyAmount; set => SetField(ref _monthlyAmount, value); }
@@ -149,6 +157,12 @@ namespace EncompassRest.Loans
         public StringEnumValue<BorrowerOrCoBorrower> Owner { get => _owner; set => SetField(ref _owner, value); }
 
         /// <summary>
+        /// Seasonal Income [URLAROISNN65]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
+
+        /// <summary>
         /// Other Income Source Print - See Attached Authorization [URLAROISNN04]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Print \\\"See attached borrower's authorization\\\" on signature line.\"}")]
@@ -170,6 +184,12 @@ namespace EncompassRest.Loans
         /// Seasonal Income [URLAROISNN21]
         /// </summary>
         public bool? SeasonalIncomeIndicator { get => _seasonalIncomeIndicator; set => SetField(ref _seasonalIncomeIndicator, value); }
+
+        /// <summary>
+        /// Source Of Income Data [URLAROISNN23]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SourceOfIncomeData { get => _sourceOfIncomeData; set => SetField(ref _sourceOfIncomeData, value); }
 
         /// <summary>
         /// Other Income Source From Title [URLAROISNN14]

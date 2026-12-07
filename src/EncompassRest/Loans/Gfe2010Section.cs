@@ -113,6 +113,7 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _loCompensationTotalLoCompensationAmount;
         private DirtyValue<decimal?>? _loCompensationTotalSellerPaidDiscountPointAmount4;
         private DirtyValue<bool?>? _loCompensationUseLoCompensationToolIndicator;
+        private DirtyValue<decimal?>? _percentageDiscountPointsPaidByBorrower;
         private DirtyValue<string?>? _projectedPaymentTableColumns;
         private DirtyValue<bool?>? _projectedPaymentTableCustomized;
         private DirtyValue<string?>? _projectedPaymentTableType;
@@ -675,6 +676,12 @@ namespace EncompassRest.Loans
         /// Itemize Fees on Line 802 Use LO Compensation Tool [NEWHUD.X1139]
         /// </summary>
         public bool? LoCompensationUseLoCompensationToolIndicator { get => _loCompensationUseLoCompensationToolIndicator; set => SetField(ref _loCompensationUseLoCompensationToolIndicator, value); }
+
+        /// <summary>
+        /// Percentage Discount Points Paid By Borrower [NEWHUD.X1727]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
+        public decimal? PercentageDiscountPointsPaidByBorrower { get => _percentageDiscountPointsPaidByBorrower; set => SetField(ref _percentageDiscountPointsPaidByBorrower, value); }
 
         /// <summary>
         /// Projected Payment Table number of columns [NEWHUD2.XPJTCOLUMNS]

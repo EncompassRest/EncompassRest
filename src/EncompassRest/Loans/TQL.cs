@@ -11,6 +11,9 @@ namespace EncompassRest.Loans
     /// </summary>
     public sealed partial class TQL : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<string?>? _acePdrOfferedComments;
+        private DirtyValue<DateTime?>? _acePdrOfferedExpirationDate;
+        private DirtyValue<string?>? _acePdrOfferedLoanLevel;
         private DirtyValue<string?>? _citibank4506TBaselineReportRequired;
         private DirtyValue<string?>? _citibankCCVPBaselineReportRequired;
         private DirtyValue<string?>? _citibankComplianceBaselineReportRequired;
@@ -33,6 +36,9 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _ecStatusUlddDate;
         private DirtyValue<DateTime?>? _fannieApprWaiverOfferedDate;
         private DirtyValue<DateTime?>? _fannieAssetRepAndWarrantDate;
+        private DirtyValue<string?>? _fannieMaeDoRecommendation;
+        private DirtyValue<string?>? _fannieMaeMissionScore;
+        private DirtyValue<string?>? _fannieMaeMissionScoreComments;
         private DirtyValue<DateTime?>? _fannieMiscDate1;
         private DirtyValue<DateTime?>? _fannieMiscDate2;
         private DirtyValue<DateTime?>? _fannieUcdpStatusDate;
@@ -43,13 +49,55 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _floodReceivedDate;
         private DirtyValue<string?>? _floodStatus;
         private DirtyValue<string?>? _floodTransactionType;
+        private DirtyValue<string?>? _fnmaAcceptanceAndPropertyOffered;
+        private DirtyValue<DateTime?>? _fnmaAcceptanceAndPropertyOfferedCloseByDate;
+        private DirtyValue<string?>? _fnmaAcceptanceAndPropertyOfferedComments;
+        private DirtyValue<string?>? _fnmaDesktopAppraisalOffered;
+        private DirtyValue<DateTime?>? _fnmaDesktopAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _fnmaDesktopAppraisalOfferedComments;
+        private DirtyValue<string?>? _fnmaHybridAppraisalOffered;
+        private DirtyValue<DateTime?>? _fnmaHybridAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _fnmaHybridAppraisalOfferedComments;
+        private DirtyValue<DateTime?>? _fnmaPositiveCashFlowCloseByDate;
+        private DirtyValue<string?>? _fnmaPositiveCashFlowComments;
+        private DirtyValue<string?>? _fnmaPositiveCashFlowLoanLevel;
+        private DirtyValue<DateTime?>? _fnmaPositiveRentPaymentHistoryCloseByDate;
+        private DirtyValue<string?>? _fnmaPositiveRentPaymentHistoryComments;
+        private DirtyValue<string?>? _fnmaPositiveRentPaymentHistoryLoanLevel;
+        private DirtyValue<string?>? _fnmaTraditionalAppraisalOffered;
+        private DirtyValue<DateTime?>? _fnmaTraditionalAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _fnmaTraditionalAppraisalOfferedComments;
+        private DirtyValue<string?>? _freAceOffered;
+        private DirtyValue<DateTime?>? _freAceOfferedCloseByDate;
+        private DirtyValue<string?>? _freAceOfferedComments;
         private DirtyValue<DateTime?>? _freddieApprWaiverOfferedDate;
         private DirtyValue<DateTime?>? _freddieAssetRepAndWarrantDate;
         private DirtyValue<DateTime?>? _freddieColRepAndWarrantDate;
         private DirtyValue<DateTime?>? _freddieIncomeRepAndWarrantDate;
+        private DirtyValue<DateTime?>? _freddieMacEmpRepWarrantyCloseByDate;
+        private DirtyValue<string?>? _freddieMacEmpRepWarrantyComments;
+        private DirtyValue<string?>? _freddieMacEmpRepWarrantyIndicatorCode;
+        private DirtyValue<string?>? _freddieMacLpaRiskClassComments;
+        private DirtyValue<string?>? _freddieMacMissionIndex;
+        private DirtyValue<string?>? _freddieMacMissionIndexComments;
         private DirtyValue<DateTime?>? _freddieMiscDate1;
         private DirtyValue<DateTime?>? _freddieMiscDate2;
         private DirtyValue<DateTime?>? _freddieUcdpStatusDate;
+        private DirtyValue<string?>? _freDesktopAppraisalOffered;
+        private DirtyValue<DateTime?>? _freDesktopAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _freDesktopAppraisalOfferedComments;
+        private DirtyValue<string?>? _freHybridAppraisalOffered;
+        private DirtyValue<DateTime?>? _freHybridAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _freHybridAppraisalOfferedComments;
+        private DirtyValue<DateTime?>? _frePositiveCashFlowCloseByDate;
+        private DirtyValue<string?>? _frePositiveCashFlowComments;
+        private DirtyValue<string?>? _frePositiveCashFlowLoanLevel;
+        private DirtyValue<DateTime?>? _frePositiveRentPaymentHistoryCloseByDate;
+        private DirtyValue<string?>? _frePositiveRentPaymentHistoryComments;
+        private DirtyValue<string?>? _frePositiveRentPaymentHistoryLoanLevel;
+        private DirtyValue<string?>? _freTraditionalAppraisalOffered;
+        private DirtyValue<DateTime?>? _freTraditionalAppraisalOfferedCloseByDate;
+        private DirtyValue<string?>? _freTraditionalAppraisalOfferedComments;
         private DirtyList<GSETracker>? _gSETrackers;
         private DirtyValue<string?>? _homeward4506TBaselineReportRequired;
         private DirtyValue<string?>? _homewardComplianceBaselineReportRequired;
@@ -134,6 +182,21 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _wellsFargoComplianceBaselineReportRequired;
         private DirtyValue<string?>? _wellsFargoFloodBaselineReportRequired;
         private DirtyValue<string?>? _wellsFargoFraudBaselineReportRequired;
+
+        /// <summary>
+        /// "ACE+ PDR" Offered Comments [TQL.X242]
+        /// </summary>
+        public string? AcePdrOfferedComments { get => _acePdrOfferedComments; set => SetField(ref _acePdrOfferedComments, value); }
+
+        /// <summary>
+        /// "ACE+ PDR" Offered Expiration Date [TQL.X244]
+        /// </summary>
+        public DateTime? AcePdrOfferedExpirationDate { get => _acePdrOfferedExpirationDate; set => SetField(ref _acePdrOfferedExpirationDate, value); }
+
+        /// <summary>
+        /// "ACE+ PDR" Offered Loan Level [TQL.X243]
+        /// </summary>
+        public string? AcePdrOfferedLoanLevel { get => _acePdrOfferedLoanLevel; set => SetField(ref _acePdrOfferedLoanLevel, value); }
 
         /// <summary>
         /// Citibank 4506T Baseline Report Required [TQL.X59]
@@ -255,6 +318,21 @@ namespace EncompassRest.Loans
         public DateTime? FannieAssetRepAndWarrantDate { get => _fannieAssetRepAndWarrantDate; set => SetField(ref _fannieAssetRepAndWarrantDate, value); }
 
         /// <summary>
+        /// FNMA DO Recommendation Loan Level [TQL.X281]
+        /// </summary>
+        public string? FannieMaeDoRecommendation { get => _fannieMaeDoRecommendation; set => SetField(ref _fannieMaeDoRecommendation, value); }
+
+        /// <summary>
+        /// FNMA Mission Score Loan Level [TQL.X283]
+        /// </summary>
+        public string? FannieMaeMissionScore { get => _fannieMaeMissionScore; set => SetField(ref _fannieMaeMissionScore, value); }
+
+        /// <summary>
+        /// FNMA Mission Score Comments [TQL.X284]
+        /// </summary>
+        public string? FannieMaeMissionScoreComments { get => _fannieMaeMissionScoreComments; set => SetField(ref _fannieMaeMissionScoreComments, value); }
+
+        /// <summary>
         /// TQL - Fannie Misc Date 1 [TQL.X128]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
@@ -309,6 +387,111 @@ namespace EncompassRest.Loans
         public string? FloodTransactionType { get => _floodTransactionType; set => SetField(ref _floodTransactionType, value); }
 
         /// <summary>
+        /// FNMA Value Acceptance + Property Data Offered [TQL.X264]
+        /// </summary>
+        public string? FnmaAcceptanceAndPropertyOffered { get => _fnmaAcceptanceAndPropertyOffered; set => SetField(ref _fnmaAcceptanceAndPropertyOffered, value); }
+
+        /// <summary>
+        /// FNMA Value Acceptance + Property Data Offered Close By Date [TQL.X265]
+        /// </summary>
+        public DateTime? FnmaAcceptanceAndPropertyOfferedCloseByDate { get => _fnmaAcceptanceAndPropertyOfferedCloseByDate; set => SetField(ref _fnmaAcceptanceAndPropertyOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Value Acceptance + Property Data Offered Comments [TQL.X263]
+        /// </summary>
+        public string? FnmaAcceptanceAndPropertyOfferedComments { get => _fnmaAcceptanceAndPropertyOfferedComments; set => SetField(ref _fnmaAcceptanceAndPropertyOfferedComments, value); }
+
+        /// <summary>
+        /// FNMA Desktop Appraisal Offered [TQL.X270]
+        /// </summary>
+        public string? FnmaDesktopAppraisalOffered { get => _fnmaDesktopAppraisalOffered; set => SetField(ref _fnmaDesktopAppraisalOffered, value); }
+
+        /// <summary>
+        /// FNMA Desktop Appraisal Offered Close By Date [TQL.X271]
+        /// </summary>
+        public DateTime? FnmaDesktopAppraisalOfferedCloseByDate { get => _fnmaDesktopAppraisalOfferedCloseByDate; set => SetField(ref _fnmaDesktopAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Desktop Appraisal Offered Comments [TQL.X269]
+        /// </summary>
+        public string? FnmaDesktopAppraisalOfferedComments { get => _fnmaDesktopAppraisalOfferedComments; set => SetField(ref _fnmaDesktopAppraisalOfferedComments, value); }
+
+        /// <summary>
+        /// FNMA Hybrid Appraisal Offered [TQL.X267]
+        /// </summary>
+        public string? FnmaHybridAppraisalOffered { get => _fnmaHybridAppraisalOffered; set => SetField(ref _fnmaHybridAppraisalOffered, value); }
+
+        /// <summary>
+        /// FNMA Hybrid Appraisal Offered Close By Date [TQL.X268]
+        /// </summary>
+        public DateTime? FnmaHybridAppraisalOfferedCloseByDate { get => _fnmaHybridAppraisalOfferedCloseByDate; set => SetField(ref _fnmaHybridAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Hybrid Appraisal Offered Comments [TQL.X266]
+        /// </summary>
+        public string? FnmaHybridAppraisalOfferedComments { get => _fnmaHybridAppraisalOfferedComments; set => SetField(ref _fnmaHybridAppraisalOfferedComments, value); }
+
+        /// <summary>
+        /// FNMA Positive Cash Flow Close By Date [TQL.X277]
+        /// </summary>
+        public DateTime? FnmaPositiveCashFlowCloseByDate { get => _fnmaPositiveCashFlowCloseByDate; set => SetField(ref _fnmaPositiveCashFlowCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Positive Cash Flow Comments [TQL.X275]
+        /// </summary>
+        public string? FnmaPositiveCashFlowComments { get => _fnmaPositiveCashFlowComments; set => SetField(ref _fnmaPositiveCashFlowComments, value); }
+
+        /// <summary>
+        /// FNMA Positive Cash Flow Loan Level [TQL.X276]
+        /// </summary>
+        public string? FnmaPositiveCashFlowLoanLevel { get => _fnmaPositiveCashFlowLoanLevel; set => SetField(ref _fnmaPositiveCashFlowLoanLevel, value); }
+
+        /// <summary>
+        /// FNMA Positive Rent Payment History Close By Date [TQL.X280]
+        /// </summary>
+        public DateTime? FnmaPositiveRentPaymentHistoryCloseByDate { get => _fnmaPositiveRentPaymentHistoryCloseByDate; set => SetField(ref _fnmaPositiveRentPaymentHistoryCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Positive Rent Payment History Comments [TQL.X278]
+        /// </summary>
+        public string? FnmaPositiveRentPaymentHistoryComments { get => _fnmaPositiveRentPaymentHistoryComments; set => SetField(ref _fnmaPositiveRentPaymentHistoryComments, value); }
+
+        /// <summary>
+        /// FNMA Positive Rent Payment History Loan Level [TQL.X279]
+        /// </summary>
+        public string? FnmaPositiveRentPaymentHistoryLoanLevel { get => _fnmaPositiveRentPaymentHistoryLoanLevel; set => SetField(ref _fnmaPositiveRentPaymentHistoryLoanLevel, value); }
+
+        /// <summary>
+        /// FNMA Traditional Appraisal Offered [TQL.X273]
+        /// </summary>
+        public string? FnmaTraditionalAppraisalOffered { get => _fnmaTraditionalAppraisalOffered; set => SetField(ref _fnmaTraditionalAppraisalOffered, value); }
+
+        /// <summary>
+        /// FNMA Traditional Appraisal Offered Close By Date [TQL.X274]
+        /// </summary>
+        public DateTime? FnmaTraditionalAppraisalOfferedCloseByDate { get => _fnmaTraditionalAppraisalOfferedCloseByDate; set => SetField(ref _fnmaTraditionalAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FNMA Traditional Appraisal Offered Comments [TQL.X272]
+        /// </summary>
+        public string? FnmaTraditionalAppraisalOfferedComments { get => _fnmaTraditionalAppraisalOfferedComments; set => SetField(ref _fnmaTraditionalAppraisalOfferedComments, value); }
+
+        /// <summary>
+        /// FRE ACE Offered [TQL.X246]
+        /// </summary>
+        public string? FreAceOffered { get => _freAceOffered; set => SetField(ref _freAceOffered, value); }
+
+        /// <summary>
+        /// FRE ACE Offered Close By Date [TQL.X247]
+        /// </summary>
+        public DateTime? FreAceOfferedCloseByDate { get => _freAceOfferedCloseByDate; set => SetField(ref _freAceOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FRE ACE Offered Comments [TQL.X245]
+        /// </summary>
+        public string? FreAceOfferedComments { get => _freAceOfferedComments; set => SetField(ref _freAceOfferedComments, value); }
+
+        /// <summary>
         /// TQL - Freddie Appr Waiver Offered Date [TQL.X130]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
@@ -333,6 +516,37 @@ namespace EncompassRest.Loans
         public DateTime? FreddieIncomeRepAndWarrantDate { get => _freddieIncomeRepAndWarrantDate; set => SetField(ref _freddieIncomeRepAndWarrantDate, value); }
 
         /// <summary>
+        /// Employment Rep and Warrant Close By Date [TQL.X288]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
+        public DateTime? FreddieMacEmpRepWarrantyCloseByDate { get => _freddieMacEmpRepWarrantyCloseByDate; set => SetField(ref _freddieMacEmpRepWarrantyCloseByDate, value); }
+
+        /// <summary>
+        /// Employment Rep and Warrant Comments [TQL.X289]
+        /// </summary>
+        public string? FreddieMacEmpRepWarrantyComments { get => _freddieMacEmpRepWarrantyComments; set => SetField(ref _freddieMacEmpRepWarrantyComments, value); }
+
+        /// <summary>
+        /// Employment Rep and Warrant Indicator [TQL.X287]
+        /// </summary>
+        public string? FreddieMacEmpRepWarrantyIndicatorCode { get => _freddieMacEmpRepWarrantyIndicatorCode; set => SetField(ref _freddieMacEmpRepWarrantyIndicatorCode, value); }
+
+        /// <summary>
+        /// FRE LPA Risk Class Comments [TQL.X282]
+        /// </summary>
+        public string? FreddieMacLpaRiskClassComments { get => _freddieMacLpaRiskClassComments; set => SetField(ref _freddieMacLpaRiskClassComments, value); }
+
+        /// <summary>
+        /// FRE Mission Index Loan Level [TQL.X285]
+        /// </summary>
+        public string? FreddieMacMissionIndex { get => _freddieMacMissionIndex; set => SetField(ref _freddieMacMissionIndex, value); }
+
+        /// <summary>
+        /// FRE Mission Index Comments [TQL.X286]
+        /// </summary>
+        public string? FreddieMacMissionIndexComments { get => _freddieMacMissionIndexComments; set => SetField(ref _freddieMacMissionIndexComments, value); }
+
+        /// <summary>
         /// TQL - Freddie Misc Date 1 [TQL.X134]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
@@ -349,6 +563,81 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DATETIME)]
         public DateTime? FreddieUcdpStatusDate { get => _freddieUcdpStatusDate; set => SetField(ref _freddieUcdpStatusDate, value); }
+
+        /// <summary>
+        /// FRE Desktop Appraisal Offered [TQL.X252]
+        /// </summary>
+        public string? FreDesktopAppraisalOffered { get => _freDesktopAppraisalOffered; set => SetField(ref _freDesktopAppraisalOffered, value); }
+
+        /// <summary>
+        /// FRE Desktop Appraisal Offered Close By Date [TQL.X253]
+        /// </summary>
+        public DateTime? FreDesktopAppraisalOfferedCloseByDate { get => _freDesktopAppraisalOfferedCloseByDate; set => SetField(ref _freDesktopAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FRE Desktop Appraisal Offered Comments [TQL.X251]
+        /// </summary>
+        public string? FreDesktopAppraisalOfferedComments { get => _freDesktopAppraisalOfferedComments; set => SetField(ref _freDesktopAppraisalOfferedComments, value); }
+
+        /// <summary>
+        /// FRE Hybrid Appraisal Offered [TQL.X249]
+        /// </summary>
+        public string? FreHybridAppraisalOffered { get => _freHybridAppraisalOffered; set => SetField(ref _freHybridAppraisalOffered, value); }
+
+        /// <summary>
+        /// FRE Hybrid Appraisal Offered Close By Date [TQL.X250]
+        /// </summary>
+        public DateTime? FreHybridAppraisalOfferedCloseByDate { get => _freHybridAppraisalOfferedCloseByDate; set => SetField(ref _freHybridAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FRE Hybrid Appraisal Offered Comments [TQL.X248]
+        /// </summary>
+        public string? FreHybridAppraisalOfferedComments { get => _freHybridAppraisalOfferedComments; set => SetField(ref _freHybridAppraisalOfferedComments, value); }
+
+        /// <summary>
+        /// FRE Positive Cash Flow Close By Date [TQL.X259]
+        /// </summary>
+        public DateTime? FrePositiveCashFlowCloseByDate { get => _frePositiveCashFlowCloseByDate; set => SetField(ref _frePositiveCashFlowCloseByDate, value); }
+
+        /// <summary>
+        /// FRE Positive Cash Flow Comments [TQL.X257]
+        /// </summary>
+        public string? FrePositiveCashFlowComments { get => _frePositiveCashFlowComments; set => SetField(ref _frePositiveCashFlowComments, value); }
+
+        /// <summary>
+        /// FRE Positive Cash Flow Loan Level [TQL.X258]
+        /// </summary>
+        public string? FrePositiveCashFlowLoanLevel { get => _frePositiveCashFlowLoanLevel; set => SetField(ref _frePositiveCashFlowLoanLevel, value); }
+
+        /// <summary>
+        /// FRE Positive Rent Payment History Close By Date [TQL.X262]
+        /// </summary>
+        public DateTime? FrePositiveRentPaymentHistoryCloseByDate { get => _frePositiveRentPaymentHistoryCloseByDate; set => SetField(ref _frePositiveRentPaymentHistoryCloseByDate, value); }
+
+        /// <summary>
+        /// FRE Positive Rent Payment History Comments [TQL.X260]
+        /// </summary>
+        public string? FrePositiveRentPaymentHistoryComments { get => _frePositiveRentPaymentHistoryComments; set => SetField(ref _frePositiveRentPaymentHistoryComments, value); }
+
+        /// <summary>
+        /// FRE Positive Rent Payment History Loan Level [TQL.X261]
+        /// </summary>
+        public string? FrePositiveRentPaymentHistoryLoanLevel { get => _frePositiveRentPaymentHistoryLoanLevel; set => SetField(ref _frePositiveRentPaymentHistoryLoanLevel, value); }
+
+        /// <summary>
+        /// FRE Traditional Appraisal Offered [TQL.X255]
+        /// </summary>
+        public string? FreTraditionalAppraisalOffered { get => _freTraditionalAppraisalOffered; set => SetField(ref _freTraditionalAppraisalOffered, value); }
+
+        /// <summary>
+        /// FRE Traditional Appraisal Offered Close By Date [TQL.X256]
+        /// </summary>
+        public DateTime? FreTraditionalAppraisalOfferedCloseByDate { get => _freTraditionalAppraisalOfferedCloseByDate; set => SetField(ref _freTraditionalAppraisalOfferedCloseByDate, value); }
+
+        /// <summary>
+        /// FRE Traditional Appraisal Offered Comments [TQL.X254]
+        /// </summary>
+        public string? FreTraditionalAppraisalOfferedComments { get => _freTraditionalAppraisalOfferedComments; set => SetField(ref _freTraditionalAppraisalOfferedComments, value); }
 
         /// <summary>
         /// TQL GSETrackers

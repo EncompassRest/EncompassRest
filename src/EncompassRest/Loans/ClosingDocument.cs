@@ -11,6 +11,7 @@ namespace EncompassRest.Loans
     /// </summary>
     public sealed partial class ClosingDocument : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<DateTime?>? _actualRescindedDate;
         private DirtyValue<string?>? _additionalLienHolderAddress;
         private DirtyValue<string?>? _additionalLienHolderAddressCity;
         private DirtyValue<string?>? _additionalLienHolderAddressPostalCode;
@@ -151,6 +152,7 @@ namespace EncompassRest.Loans
         private DirtyValue<int?>? _mfgHomeManufactureYear;
         private DirtyValue<string?>? _mfgHomeModelIdentifier;
         private DirtyValue<StringEnumValue<MfgHomeNewOrUsed>>? _mfgHomeNewOrUsed;
+        private DirtyValue<bool?>? _mfgHomePermanentlyAffixedIndicator;
         private DirtyValue<string?>? _mfgHomeSerialNumberIdentifier;
         private DirtyValue<int?>? _mfgHomeWidthFeetCount;
         private DirtyValue<string?>? _mineralRightsDescription;
@@ -163,6 +165,8 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _originalPincipalAmountSecured;
         private DirtyValue<string?>? _otherOptionDescription;
         private DirtyValue<string?>? _parentAffiliatedCoName;
+        private DirtyValue<string?>? _partnerId;
+        private DirtyValue<string?>? _partnerName;
         private DirtyValue<string?>? _payToTheOrderOfDescription;
         private DirtyValue<StringEnumValue<PerDiemCalculationMethodType>>? _perDiemCalculationMethodType;
         private DirtyValue<string?>? _planCode;
@@ -186,12 +190,17 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _refinanceBalloonMortgageGuarantee;
         private DirtyValue<bool?>? _refinanceRightOfRescissionExemptFlag;
         private DirtyValue<string?>? _renewalExtensionDescription;
+        private DirtyValue<string?>? _rescindedBy;
         private DirtyValue<DateTime?>? _rescissionDate;
+        private DirtyValue<StringEnumValue<RescissionMethodType>>? _rescissionMethodType;
+        private DirtyValue<StringEnumValue<RescissionReceiptType>>? _rescissionReceiptType;
+        private DirtyValue<bool?>? _rescissionWaivedFlag;
         private DirtyList<RespaHudDetail>? _respaHudDetails;
         private DirtyValue<string?>? _rMLANamePreceding10Years;
         private DirtyValue<string?>? _rmlLenderBrokerRepresents;
         private DirtyValue<string?>? _secondTransferYear;
         private DirtyValue<decimal?>? _secondTransferYearValue;
+        private DirtyValue<string?>? _serviceCode;
         private DirtyValue<DateTime?>? _signatureDateFor1003;
         private DirtyValue<StringEnumValue<SpecialFloodHazardAreaIndictor>>? _specialFloodHazardAreaIndictor;
         private DirtyList<StateLicense>? _stateLicenses;
@@ -208,6 +217,11 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _totalDisbursed;
         private DirtyValue<string?>? _trust2Beneficiaries;
         private DirtyValue<StringEnumValue<WeConductBusiness>>? _weConductBusiness;
+
+        /// <summary>
+        /// Rescinded Date [4908]
+        /// </summary>
+        public DateTime? ActualRescindedDate { get => _actualRescindedDate; set => SetField(ref _actualRescindedDate, value); }
 
         /// <summary>
         /// Closing Docs Mfg Home Address of Additional Lien Holder [3651]
@@ -327,7 +341,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Borrower Vesting Borr 1 Org Type [1861]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? BorrowerOrganizationType1 { get => _borrowerOrganizationType1; set => SetField(ref _borrowerOrganizationType1, value); }
 
         /// <summary>
@@ -338,7 +351,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Borrower Vesting Borr 1 Org State [1860]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? BorrowerOrganizedUnderTheLawsOfJurisdictionName1 { get => _borrowerOrganizedUnderTheLawsOfJurisdictionName1; set => SetField(ref _borrowerOrganizedUnderTheLawsOfJurisdictionName1, value); }
 
         /// <summary>
@@ -349,7 +361,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Borrower Vesting Borr 1 Org Tax ID [1862]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? BorrowerTaxIdentificationNumberIdentifier1 { get => _borrowerTaxIdentificationNumberIdentifier1; set => SetField(ref _borrowerTaxIdentificationNumberIdentifier1, value); }
 
         /// <summary>
@@ -380,7 +391,6 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Borrower Vesting Borr 1 Corp/Trust Name [1859]
         /// </summary>
-        [LoanFieldProperty(ReadOnly = true)]
         public string? BorrowerUnparsedName1 { get => _borrowerUnparsedName1; set => SetField(ref _borrowerUnparsedName1, value); }
 
         /// <summary>
@@ -959,6 +969,12 @@ namespace EncompassRest.Loans
         public StringEnumValue<MfgHomeNewOrUsed> MfgHomeNewOrUsed { get => _mfgHomeNewOrUsed; set => SetField(ref _mfgHomeNewOrUsed, value); }
 
         /// <summary>
+        /// Manufactured Housing Permanently Affixed [5095]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"was\",\"N\":\"was not\"}")]
+        public bool? MfgHomePermanentlyAffixedIndicator { get => _mfgHomePermanentlyAffixedIndicator; set => SetField(ref _mfgHomePermanentlyAffixedIndicator, value); }
+
+        /// <summary>
         /// Closing Docs Mfg Home Serial No [2583]
         /// </summary>
         public string? MfgHomeSerialNumberIdentifier { get => _mfgHomeSerialNumberIdentifier; set => SetField(ref _mfgHomeSerialNumberIdentifier, value); }
@@ -1018,6 +1034,18 @@ namespace EncompassRest.Loans
         /// State Disc - Parent or Affiliated Co Name [DISCLOSURE.X204]
         /// </summary>
         public string? ParentAffiliatedCoName { get => _parentAffiliatedCoName; set => SetField(ref _parentAffiliatedCoName, value); }
+
+        /// <summary>
+        /// Partner Id [4982]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? PartnerId { get => _partnerId; set => SetField(ref _partnerId, value); }
+
+        /// <summary>
+        /// Partner Name [4983]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? PartnerName { get => _partnerName; set => SetField(ref _partnerName, value); }
 
         /// <summary>
         /// REGZ Transfer To [1951]
@@ -1138,9 +1166,29 @@ namespace EncompassRest.Loans
         public string? RenewalExtensionDescription { get => _renewalExtensionDescription; set => SetField(ref _renewalExtensionDescription, value); }
 
         /// <summary>
+        /// Rescinded By [4909]
+        /// </summary>
+        public string? RescindedBy { get => _rescindedBy; set => SetField(ref _rescindedBy, value); }
+
+        /// <summary>
         /// REGZ Loan Info Rescission Date [L724]
         /// </summary>
         public DateTime? RescissionDate { get => _rescissionDate; set => SetField(ref _rescissionDate, value); }
+
+        /// <summary>
+        /// Rescission Method [4910]
+        /// </summary>
+        public StringEnumValue<RescissionMethodType> RescissionMethodType { get => _rescissionMethodType; set => SetField(ref _rescissionMethodType, value); }
+
+        /// <summary>
+        /// Rescission Receipt Type [4911]
+        /// </summary>
+        public StringEnumValue<RescissionReceiptType> RescissionReceiptType { get => _rescissionReceiptType; set => SetField(ref _rescissionReceiptType, value); }
+
+        /// <summary>
+        /// Rescission Waived [4907]
+        /// </summary>
+        public bool? RescissionWaivedFlag { get => _rescissionWaivedFlag; set => SetField(ref _rescissionWaivedFlag, value); }
 
         /// <summary>
         /// ClosingDocument RespaHudDetails
@@ -1169,6 +1217,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
         public decimal? SecondTransferYearValue { get => _secondTransferYearValue; set => SetField(ref _secondTransferYearValue, value); }
+
+        /// <summary>
+        /// Service Code [5061]
+        /// </summary>
+        public string? ServiceCode { get => _serviceCode; set => SetField(ref _serviceCode, value); }
 
         /// <summary>
         /// Closing Docs 1003 Signature Date [3261]

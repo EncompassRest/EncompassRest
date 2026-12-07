@@ -37,6 +37,7 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _includeTaxesAndInsuranceIndicator;
         private DirtyValue<bool?>? _isDebtNotSecuredToSubjectPropertyIndicator;
+        private DirtyValue<bool?>? _keepHelocOpenAfterPayoff;
         private DirtyValue<int?>? _lates12Month120Day;
         private DirtyValue<int?>? _lates12Month150Day;
         private DirtyValue<int?>? _lates12Month30Day;
@@ -63,6 +64,7 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<Owner>>? _owner;
         private DirtyValue<bool?>? _payoffIncludedIndicator;
         private DirtyValue<bool?>? _payoffStatusIndicator;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<decimal?>? _prepaymentPenaltyAmount;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
@@ -225,6 +227,12 @@ namespace EncompassRest.Loans
         public bool? IsDebtNotSecuredToSubjectPropertyIndicator { get => _isDebtNotSecuredToSubjectPropertyIndicator; set => SetField(ref _isDebtNotSecuredToSubjectPropertyIndicator, value); }
 
         /// <summary>
+        /// Keep HELOC Open after Pay Off [FLNN19]
+        /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"Y\":\"Keep HELOC Open after Pay Off\"}")]
+        public bool? KeepHelocOpenAfterPayoff { get => _keepHelocOpenAfterPayoff; set => SetField(ref _keepHelocOpenAfterPayoff, value); }
+
+        /// <summary>
         /// Liability 12 Month 120 Day Lates [FLNN55]
         /// </summary>
         public int? Lates12Month120Day { get => _lates12Month120Day; set => SetField(ref _lates12Month120Day, value); }
@@ -356,6 +364,12 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Will be paid off (*)\"}")]
         public bool? PayoffStatusIndicator { get => _payoffStatusIndicator; set => SetField(ref _payoffStatusIndicator, value); }
+
+        /// <summary>
+        /// Populated Contact Indicator [FLNN40]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
 
         /// <summary>
         /// Liability Prepayment Penalty [FLNN39]

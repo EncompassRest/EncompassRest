@@ -56,17 +56,27 @@ namespace EncompassRest
         }
 
         /// <summary>
-        /// This method is for partner API integration only. You probably want <see cref="FromUserCredentialsAsync(string, string, string, CancellationToken)"/> instead.
+        /// Retrieves an access token with the ISV client-credentials grant. Scope is <c>lp</c>.
         /// </summary>
-        /// <param name="instanceId">The encompass instance id.</param>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
         /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
         /// <returns></returns>
-        [Obsolete("This method is for partner API integration only. You probably want FromUserCredentialsAsync instead.")]
-        public Task<string> FromClientCredentialsAsync(string instanceId, CancellationToken cancellationToken = default)
+        /// <remarks>See <see href="https://developer.icemortgagetechnology.com/developer-connect/docs/authentication">Authorization</see>.</remarks>
+        public Task<string> FromClientCredentialsAsync(string instanceId, CancellationToken cancellationToken = default) => FromClientCredentialsAsync(instanceId, "lp", cancellationToken);
+
+        /// <summary>
+        /// Retrieves an access token with the ISV client-credentials grant and the supplied scope.
+        /// </summary>
+        /// <param name="instanceId">The Encompass instance id, for example <c>BE1111234</c>.</param>
+        /// <param name="scope">The token scope. Encompass requires <c>lp</c> for the Lending Platform.</param>
+        /// <param name="cancellationToken">The token to monitor for cancellation requests. The default value is <see cref="CancellationToken.None"/>.</param>
+        /// <returns></returns>
+        public Task<string> FromClientCredentialsAsync(string instanceId, string scope, CancellationToken cancellationToken = default)
         {
             Preconditions.NotNullOrEmpty(instanceId, nameof(instanceId));
+            Preconditions.NotNullOrEmpty(scope, nameof(scope));
 
-            return _client.AccessToken.GetTokenFromClientCredentialsAsync(instanceId, nameof(FromClientCredentialsAsync), CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, RequestCancellationToken).Token);
+            return _client.AccessToken.GetTokenFromClientCredentialsAsync(instanceId, scope, nameof(FromClientCredentialsAsync), CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, RequestCancellationToken).Token);
         }
     }
 }

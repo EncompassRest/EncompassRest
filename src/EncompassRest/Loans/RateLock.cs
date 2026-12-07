@@ -11,6 +11,8 @@ namespace EncompassRest.Loans
     /// </summary>
     public sealed partial class RateLock : DirtyExtensibleObject, IIdentifiable
     {
+        private DirtyValue<string?>? _accountName;
+        private DirtyValue<string?>? _accountNumber;
         private DirtyValue<decimal?>? _actualSellAmount;
         private DirtyValue<decimal?>? _actualSellPrice;
         private DirtyValue<decimal?>? _actualSellSideSRP;
@@ -69,6 +71,9 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _buySidePriceNetBuyPrice;
         private DirtyValue<decimal?>? _buySidePriceRate;
         private DirtyValue<decimal?>? _buySidePriceTotalAdjustment;
+        private DirtyValue<string?>? _buySideProductListingName;
+        private DirtyValue<string?>? _buySideProviderId;
+        private DirtyValue<string?>? _buySideProviderName;
         private DirtyValue<decimal?>? _buySideRate;
         private DirtyValue<decimal?>? _buySideRateNetBuyRate;
         private DirtyValue<string?>? _buySideRateSheetID;
@@ -302,6 +307,8 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _correspondentWarehouseBankWireConfirmationNumber;
         private DirtyValue<bool?>? _correspondentWarehouseBankWireInstructionsReceivedIndicator;
         private DirtyValue<string?>? _correspondentWarehouseBankZip;
+        private DirtyValue<string?>? _cpaComments;
+        private DirtyValue<bool?>? _cpaConfirmed;
         private DirtyValue<string?>? _creditScoreToUse;
         private DirtyValue<int?>? _cumulatedDaystoExtend;
         private DirtyValue<bool?>? _currentAcquisition;
@@ -328,6 +335,7 @@ namespace EncompassRest.Loans
         private DirtyValue<DateTime?>? _dateSold;
         private DirtyValue<DateTime?>? _dateWarehoused;
         private DirtyValue<int?>? _daysToExtend;
+        private DirtyValue<StringEnumValue<DecisionCreditScoreModel>>? _decisionCreditScoreModel;
         private DirtyValue<string?>? _deliveryType;
         private DirtyValue<decimal?>? _diffAmountReceived;
         private DirtyValue<decimal?>? _diffImpounds;
@@ -366,10 +374,12 @@ namespace EncompassRest.Loans
         private DirtyList<ExtraPayment>? _extraPayments;
         private DirtyValue<bool?>? _fHASecondaryResidence;
         private DirtyValue<decimal?>? _fHAUpfrontMIPremiumPercent;
+        private DirtyValue<string?>? _finalCreditTo;
         private DirtyValue<int?>? _financedNumberOfUnits;
         private DirtyValue<StringEnumValue<PartyType>>? _firstPaymenTo;
         private DirtyValue<decimal?>? _firstSubordinateAmount;
         private DirtyValue<bool?>? _firstTimeHomebuyersIndicator;
+        private DirtyValue<string?>? _floatDateUpdatedOn;
         private DirtyValue<string?>? _fNMProductPlanIdentifier;
         private DirtyValue<decimal?>? _fundingAmount;
         private DirtyValue<decimal?>? _gainLossPercentage;
@@ -424,6 +434,8 @@ namespace EncompassRest.Loans
         private DirtyList<LockRequestBorrower>? _lockRequestBorrowers;
         private DirtyValue<StringEnumValue<LockRequestLoanPurposeType>>? _lockRequestLoanPurposeType;
         private DirtyValue<StringEnumValue<LockValidationStatus>>? _lockValidationStatus;
+        private DirtyValue<DateTime?>? _lockValidationTimestamp;
+        private DirtyValue<bool?>? _lotOwnedFreeAndClearIndicator;
         private DirtyValue<decimal?>? _lTV;
         private DirtyValue<string?>? _minFICO;
         private DirtyValue<string?>? _minFICO2;
@@ -447,6 +459,8 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _priceConcessionIndicator;
         private DirtyValue<StringEnumValue<PriceConcessionRequestStatus>>? _priceConcessionRequestStatus;
         private DirtyValue<decimal?>? _pricingConcessionRequested;
+        private DirtyValue<StringEnumValue<PricingCreditModel>>? _pricingCreditModel;
+        private DirtyValue<string?>? _pricingCreditScore;
         private DirtyValue<string?>? _pricingHistoryData;
         private DirtyValue<string?>? _pricingUpdated;
         private DirtyValue<decimal?>? _principle;
@@ -507,7 +521,10 @@ namespace EncompassRest.Loans
         private DirtyValue<decimal?>? _requestPriceRate;
         private DirtyValue<decimal?>? _requestPriceRateRequested;
         private DirtyValue<decimal?>? _requestPriceTotalAdjustment;
+        private DirtyValue<string?>? _requestProductListingName;
         private DirtyValue<string?>? _requestProgramNotes;
+        private DirtyValue<string?>? _requestProviderId;
+        private DirtyValue<string?>? _requestProviderName;
         private DirtyValue<decimal?>? _requestRate;
         private DirtyValue<decimal?>? _requestRateRequested;
         private DirtyValue<string?>? _requestRateSheetID;
@@ -549,7 +566,10 @@ namespace EncompassRest.Loans
         private DirtyValue<string?>? _sellSidePoolNumber;
         private DirtyValue<decimal?>? _sellSidePriceRate;
         private DirtyValue<decimal?>? _sellSidePriceTotalAdjustment;
+        private DirtyValue<string?>? _sellSideProductListingName;
         private DirtyValue<string?>? _sellSideProductName;
+        private DirtyValue<string?>? _sellSideProviderId;
+        private DirtyValue<string?>? _sellSideProviderName;
         private DirtyValue<decimal?>? _sellSideRate;
         private DirtyValue<string?>? _sellSideRateSheetID;
         private DirtyValue<decimal?>? _sellSideRateTotalAdjustment;
@@ -578,13 +598,25 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<UnitType>>? _subjectPropertyUnitType;
         private DirtyValue<decimal?>? _teaserRate;
         private DirtyValue<string?>? _timeLockedWithInvestor;
+        private DirtyValue<decimal?>? _totalBranchPriceConcession;
         private DirtyValue<decimal?>? _totalBuyPrice;
+        private DirtyValue<decimal?>? _totalCorporatePriceConcession;
         private DirtyValue<decimal?>? _totalForLesserOfSumAsIs;
         private DirtyValue<decimal?>? _totalPrice;
         private DirtyValue<decimal?>? _totalSubordinateFinancing;
         private DirtyValue<bool?>? _twelveMonthMortgageRentalHistoryIndicator;
         private DirtyValue<string?>? _type;
         private DirtyValue<bool?>? _usePoint;
+
+        /// <summary>
+        /// Purchase Advice Account Name [5118]
+        /// </summary>
+        public string? AccountName { get => _accountName; set => SetField(ref _accountName, value); }
+
+        /// <summary>
+        /// Purchase Advice Account Number [5119]
+        /// </summary>
+        public string? AccountNumber { get => _accountNumber; set => SetField(ref _accountNumber, value); }
 
         /// <summary>
         /// Purchase Advice Actual Sell Amount [3424]
@@ -898,6 +930,24 @@ namespace EncompassRest.Loans
         public decimal? BuySidePriceTotalAdjustment { get => _buySidePriceTotalAdjustment; set => SetField(ref _buySidePriceTotalAdjustment, value); }
 
         /// <summary>
+        /// Rate Lock Buy Side Product Listing Name [5101]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? BuySideProductListingName { get => _buySideProductListingName; set => SetField(ref _buySideProductListingName, value); }
+
+        /// <summary>
+        /// Rate Lock Buy Side Provider ID [5099]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? BuySideProviderId { get => _buySideProviderId; set => SetField(ref _buySideProviderId, value); }
+
+        /// <summary>
+        /// Rate Lock Buy Side Provider Name [5100]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? BuySideProviderName { get => _buySideProviderName; set => SetField(ref _buySideProviderName, value); }
+
+        /// <summary>
         /// Rate Lock Buy Side Base Rate [2152]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
@@ -940,6 +990,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock BuySideStartingAdjPrice
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public decimal? BuySideStartingAdjPrice { get => _buySideStartingAdjPrice; set => SetField(ref _buySideStartingAdjPrice, value); }
 
         /// <summary>
@@ -1114,6 +1165,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideDaystoExtend
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public int? CompSideDaystoExtend { get => _compSideDaystoExtend; set => SetField(ref _compSideDaystoExtend, value); }
 
         /// <summary>
@@ -1125,21 +1177,25 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideExtendedLockExpires
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public DateTime? CompSideExtendedLockExpires { get => _compSideExtendedLockExpires; set => SetField(ref _compSideExtendedLockExpires, value); }
 
         /// <summary>
         /// RateLock CompSideInvestorStatus
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideInvestorStatus { get => _compSideInvestorStatus; set => SetField(ref _compSideInvestorStatus, value); }
 
         /// <summary>
         /// RateLock CompSideInvestorStatusDate
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public DateTime? CompSideInvestorStatusDate { get => _compSideInvestorStatusDate; set => SetField(ref _compSideInvestorStatusDate, value); }
 
         /// <summary>
         /// RateLock CompSideInvestorTradeNumber
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideInvestorTradeNumber { get => _compSideInvestorTradeNumber; set => SetField(ref _compSideInvestorTradeNumber, value); }
 
         /// <summary>
@@ -1160,6 +1216,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideLockExtendPriceAdjustment
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public decimal? CompSideLockExtendPriceAdjustment { get => _compSideLockExtendPriceAdjustment; set => SetField(ref _compSideLockExtendPriceAdjustment, value); }
 
         /// <summary>
@@ -1183,6 +1240,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideMasterContractNumber
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideMasterContractNumber { get => _compSideMasterContractNumber; set => SetField(ref _compSideMasterContractNumber, value); }
 
         /// <summary>
@@ -1205,6 +1263,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideOriginalLockExpires
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public DateTime? CompSideOriginalLockExpires { get => _compSideOriginalLockExpires; set => SetField(ref _compSideOriginalLockExpires, value); }
 
         /// <summary>
@@ -1239,6 +1298,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideRequestedBy
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideRequestedBy { get => _compSideRequestedBy; set => SetField(ref _compSideRequestedBy, value); }
 
         /// <summary>
@@ -1255,11 +1315,13 @@ namespace EncompassRest.Loans
         /// <summary>
         /// RateLock CompSideTradeGuid
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideTradeGuid { get => _compSideTradeGuid; set => SetField(ref _compSideTradeGuid, value); }
 
         /// <summary>
         /// RateLock CompSideTradeNumber
         /// </summary>
+        [Obsolete("Encompass no longer returns this property in the loan schema. It is kept for backward compatibility.")]
         public string? CompSideTradeNumber { get => _compSideTradeNumber; set => SetField(ref _compSideTradeNumber, value); }
 
         /// <summary>
@@ -1918,7 +1980,7 @@ namespace EncompassRest.Loans
         public DateTime? CorrespondentPaymentHistoryFirstBorrowerPaymentDueDate { get => _correspondentPaymentHistoryFirstBorrowerPaymentDueDate; set => SetField(ref _correspondentPaymentHistoryFirstBorrowerPaymentDueDate, value); }
 
         /// <summary>
-        /// Correspondent Purchase Advice Payment History Calculator ◦1st Payment Due to Investor [CPA.PaymentHistory.FirstInvestorPaymentDate]
+        /// Correspondent Purchase Advice Payment History Calculator 1st Payment Due to Investor [CPA.PaymentHistory.FirstInvestorPaymentDate]
         /// </summary>
         public DateTime? CorrespondentPaymentHistoryFirstInvestorPaymentDate { get => _correspondentPaymentHistoryFirstInvestorPaymentDate; set => SetField(ref _correspondentPaymentHistoryFirstInvestorPaymentDate, value); }
 
@@ -2101,6 +2163,17 @@ namespace EncompassRest.Loans
         public string? CorrespondentWarehouseBankZip { get => _correspondentWarehouseBankZip; set => SetField(ref _correspondentWarehouseBankZip, value); }
 
         /// <summary>
+        /// Purchase Advice CPA Comments [5121]
+        /// </summary>
+        public string? CpaComments { get => _cpaComments; set => SetField(ref _cpaComments, value); }
+
+        /// <summary>
+        /// Purchase Advice CPA Confirmed [5120]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? CpaConfirmed { get => _cpaConfirmed; set => SetField(ref _cpaConfirmed, value); }
+
+        /// <summary>
         /// RateLock CreditScoreToUse
         /// </summary>
         public string? CreditScoreToUse { get => _creditScoreToUse; set => SetField(ref _creditScoreToUse, value); }
@@ -2244,6 +2317,11 @@ namespace EncompassRest.Loans
         public int? DaysToExtend { get => _daysToExtend; set => SetField(ref _daysToExtend, value); }
 
         /// <summary>
+        /// Lock Req Decision Credit Score Model [5130]
+        /// </summary>
+        public StringEnumValue<DecisionCreditScoreModel> DecisionCreditScoreModel { get => _decisionCreditScoreModel; set => SetField(ref _decisionCreditScoreModel, value); }
+
+        /// <summary>
         /// Rate Lock Request Delivery Type [3965]
         /// </summary>
         public string? DeliveryType { get => _deliveryType; set => SetField(ref _deliveryType, value); }
@@ -2317,7 +2395,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Rate Lock Request - Loan Info ARM Disclosure Type [4512]
         /// </summary>
-        [LoanFieldProperty(OptionsJson = "{\"UST1YW\":\"1 Year UST CM (weekly)\",\"UST3YW\":\"3 Year UST CM (weekly)\",\"UST5YW\":\"5 Year UST CM (weekly)\",\"UST7YW\":\"7 Year UST CM (weekly)\",\"UST10YW\":\"10 Year UST CM (weekly)\",\"UST20YW\":\"20 Year UST CM (weekly)\",\"UST30YW\":\"30 Year UST CM (weekly)\",\"UST1Y\":\"1 Year US Treasury CM (daily)\",\"UST3Y\":\"3 Year US Treasury CM (daily)\",\"UST5Y\":\"5 Year US Treasury CM (daily)\",\"UST7Y\":\"7 Year US Treasury CM (daily)\",\"UST10Y\":\"10 Year US Treasury CM (daily)\",\"UST20Y\":\"20 Year US Treasury CM (daily)\",\"UST30Y\":\"30 Year US Treasury CM (daily)\",\"3MoCD(12MoAvg)\":\"3-MonthCD (12-Month Avg)\",\"6MCDW\":\"6 Month CD (Secondary Market) weekly\",\"UST6M\":\"6 Month US Treasury CM (daily)\",\"FRBCommercial3M\":\"90 Day AA Commercial Paper Rates (Nonfinancial)\",\"WSJPrime\":\"WSJ Prime Rate (daily)\",\"WSJPrimeWkly\":\"WSJ Prime Rate (weekly)\"}")]
+        [LoanFieldProperty(OptionsJson = "{\"UST1YW\":\"1 Year UST CM (weekly)\",\"UST3YW\":\"3 Year UST CM (weekly)\",\"UST5YW\":\"5 Year UST CM (weekly)\",\"UST7YW\":\"7 Year UST CM (weekly)\",\"UST10YW\":\"10 Year UST CM (weekly)\",\"UST20YW\":\"20 Year UST CM (weekly)\",\"UST30YW\":\"30 Year UST CM (weekly)\",\"UST1Y\":\"1 Year US Treasury CM (daily)\",\"UST3Y\":\"3 Year US Treasury CM (daily)\",\"UST5Y\":\"5 Year US Treasury CM (daily)\",\"UST7Y\":\"7 Year US Treasury CM (daily)\",\"UST2Y\":\"2 Year US Treasury CM (daily)\",\"UST2YW\":\"2 Year US Treasury CM (weekly)\",\"UST2YM\":\"2 Year US Treasury CM (monthly)\",\"UST10Y\":\"10 Year US Treasury CM (daily)\",\"UST20Y\":\"20 Year US Treasury CM (daily)\",\"UST30Y\":\"30 Year US Treasury CM (daily)\",\"3MoCD(12MoAvg)\":\"3-MonthCD (12-Month Avg)\",\"6MCDW\":\"6 Month CD (Secondary Market) weekly\",\"UST6M\":\"6 Month US Treasury Bill (secondary market) (daily) (Retired)\",\"UST6Mo\":\"6-Month US Treasury CM (daily)\",\"UST6MoW\":\"6-Month US Treasury CM (weekly)\",\"UST6MoM\":\"6-Month US Treasury CM (monthly)\",\"FRBCommercial3M\":\"90 Day AA Commercial Paper Rates (Nonfinancial)\",\"FHLMC30Y30D\":\"Freddie Mac 30Y/30D delivery (Retired)\",\"FHLMC30Y60D\":\"Freddie Mac 30Y/60D delivery (Retired)\",\"FHLMC30Y90D\":\"Freddie Mac 30Y/90D delivery (Retired)\",\"FREDDIE_US15Y\":\"Freddie Mac PMMS US 15-Year FRM\",\"FREDDIE_US30Y\":\"Freddie Mac PMMS US 30-Year FRM\",\"FREDDIE_US5YARM\":\"Freddie Mac PMMS US 5-Year ARM (Retired)\",\"FNMA15Y60D\":\"Fannie Mae 15Y/60D delivery (Retired)\",\"FNMA30Y30D\":\"Fannie Mae 30Y/30D delivery (Retired)\",\"FNMA30Y60D\":\"Fannie Mae 30Y/60D delivery (Retired)\",\"FNMA30Y90D\":\"Fannie Mae 30Y/90D delivery (Retired)\",\"WSJPrime\":\"WSJ Prime Rate (daily)\",\"WSJPrimeWkly\":\"WSJ Prime Rate (weekly)\",\"WSJPrimeMtly\":\"WSJ Prime Rate (monthly)\"}")]
         public StringEnumValue<IndexMargin> DisclosureType { get => _disclosureType; set => SetField(ref _disclosureType, value); }
 
         /// <summary>
@@ -2450,6 +2528,11 @@ namespace EncompassRest.Loans
         public decimal? FHAUpfrontMIPremiumPercent { get => _fHAUpfrontMIPremiumPercent; set => SetField(ref _fHAUpfrontMIPremiumPercent, value); }
 
         /// <summary>
+        /// Purchase Advice Final Credit To [5117]
+        /// </summary>
+        public string? FinalCreditTo { get => _finalCreditTo; set => SetField(ref _finalCreditTo, value); }
+
+        /// <summary>
         /// Lock Request Subject Property # Units [3529]
         /// </summary>
         public int? FinancedNumberOfUnits { get => _financedNumberOfUnits; set => SetField(ref _financedNumberOfUnits, value); }
@@ -2468,6 +2551,12 @@ namespace EncompassRest.Loans
         /// Lock Request Borr First Time Homebuyer [3528]
         /// </summary>
         public bool? FirstTimeHomebuyersIndicator { get => _firstTimeHomebuyersIndicator; set => SetField(ref _firstTimeHomebuyersIndicator, value); }
+
+        /// <summary>
+        /// Lock Request Field For Float Date Updated On [5035]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? FloatDateUpdatedOn { get => _floatDateUpdatedOn; set => SetField(ref _floatDateUpdatedOn, value); }
 
         /// <summary>
         /// Lock Request Amort Type ARM Descr [2956]
@@ -2563,7 +2652,7 @@ namespace EncompassRest.Loans
         /// <summary>
         /// Rate Lock Request - Loan Info ARM Index [4513]
         /// </summary>
-        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3)]
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_5)]
         public decimal? IndexCurrentValuePercent { get => _indexCurrentValuePercent; set => SetField(ref _indexCurrentValuePercent, value); }
 
         /// <summary>
@@ -2752,6 +2841,17 @@ namespace EncompassRest.Loans
         public StringEnumValue<LockValidationStatus> LockValidationStatus { get => _lockValidationStatus; set => SetField(ref _lockValidationStatus, value); }
 
         /// <summary>
+        /// Rate Lock Validation Timestamp [5059]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DATETIME, ReadOnly = true)]
+        public DateTime? LockValidationTimestamp { get => _lockValidationTimestamp; set => SetField(ref _lockValidationTimestamp, value); }
+
+        /// <summary>
+        /// Lock Request Lot Owned Free and Clear [5038]
+        /// </summary>
+        public bool? LotOwnedFreeAndClearIndicator { get => _lotOwnedFreeAndClearIndicator; set => SetField(ref _lotOwnedFreeAndClearIndicator, value); }
+
+        /// <summary>
         /// Lock Request Loan to Value (LTV) [3241]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_3, ReadOnly = true)]
@@ -2871,6 +2971,16 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_10)]
         public decimal? PricingConcessionRequested { get => _pricingConcessionRequested; set => SetField(ref _pricingConcessionRequested, value); }
+
+        /// <summary>
+        /// Lock Request - Pricing Credit Model [5135]
+        /// </summary>
+        public StringEnumValue<PricingCreditModel> PricingCreditModel { get => _pricingCreditModel; set => SetField(ref _pricingCreditModel, value); }
+
+        /// <summary>
+        /// Lock Request - Pricing Credit Score [5137]
+        /// </summary>
+        public string? PricingCreditScore { get => _pricingCreditScore; set => SetField(ref _pricingCreditScore, value); }
 
         /// <summary>
         /// RateLock PricingHistoryData
@@ -3155,8 +3265,9 @@ namespace EncompassRest.Loans
         public DateTime? RequestOriginalLockExpires { get => _requestOriginalLockExpires; set => SetField(ref _requestOriginalLockExpires, value); }
 
         /// <summary>
-        /// Lock Request Penelaty Term [2964]
+        /// Lock Request Penalty Term [2964]
         /// </summary>
+        [LoanFieldProperty(OptionsJson = "{\"4 Years\":\"4 Years\",\"5 Years\":\"5 Years\"}")]
         public StringEnumValue<PenaltyTerm> RequestPenaltyTerm { get => _requestPenaltyTerm; set => SetField(ref _requestPenaltyTerm, value); }
 
         /// <summary>
@@ -3188,9 +3299,27 @@ namespace EncompassRest.Loans
         public decimal? RequestPriceTotalAdjustment { get => _requestPriceTotalAdjustment; set => SetField(ref _requestPriceTotalAdjustment, value); }
 
         /// <summary>
+        /// Rate Lock Request Product Listing Name [5098]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? RequestProductListingName { get => _requestProductListingName; set => SetField(ref _requestProductListingName, value); }
+
+        /// <summary>
         /// Rate Lock Request Program Notes [4456]
         /// </summary>
         public string? RequestProgramNotes { get => _requestProgramNotes; set => SetField(ref _requestProgramNotes, value); }
+
+        /// <summary>
+        /// Rate Lock Request Provider ID [5096]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? RequestProviderId { get => _requestProviderId; set => SetField(ref _requestProviderId, value); }
+
+        /// <summary>
+        /// Rate Lock Request Provider Name [5097]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? RequestProviderName { get => _requestProviderName; set => SetField(ref _requestProviderName, value); }
 
         /// <summary>
         /// Rate Lock Request Base Rate [2092]
@@ -3421,9 +3550,27 @@ namespace EncompassRest.Loans
         public decimal? SellSidePriceTotalAdjustment { get => _sellSidePriceTotalAdjustment; set => SetField(ref _sellSidePriceTotalAdjustment, value); }
 
         /// <summary>
+        /// Rate Lock Sell Side Product Listing Name [5104]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SellSideProductListingName { get => _sellSideProductListingName; set => SetField(ref _sellSideProductListingName, value); }
+
+        /// <summary>
         /// Rate Lock Sell Side Product Name [4094]
         /// </summary>
         public string? SellSideProductName { get => _sellSideProductName; set => SetField(ref _sellSideProductName, value); }
+
+        /// <summary>
+        /// Rate Lock Sell Side Provider ID [5102]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SellSideProviderId { get => _sellSideProviderId; set => SetField(ref _sellSideProviderId, value); }
+
+        /// <summary>
+        /// Rate Lock Sell Side Provider Name [5103]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public string? SellSideProviderName { get => _sellSideProviderName; set => SetField(ref _sellSideProviderName, value); }
 
         /// <summary>
         /// Rate Lock Sell Side Base Rate [2223]
@@ -3578,10 +3725,22 @@ namespace EncompassRest.Loans
         public string? TimeLockedWithInvestor { get => _timeLockedWithInvestor; set => SetField(ref _timeLockedWithInvestor, value); }
 
         /// <summary>
+        /// Rate Lock Total Branch Price Concession [4857]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_10)]
+        public decimal? TotalBranchPriceConcession { get => _totalBranchPriceConcession; set => SetField(ref _totalBranchPriceConcession, value); }
+
+        /// <summary>
         /// Rate Lock Buy Side Total Buy Price [2218]
         /// </summary>
         [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_10)]
         public decimal? TotalBuyPrice { get => _totalBuyPrice; set => SetField(ref _totalBuyPrice, value); }
+
+        /// <summary>
+        /// Rate Lock Total Corporate Price Concession [4858]
+        /// </summary>
+        [LoanFieldProperty(Format = LoanFieldFormat.DECIMAL_10)]
+        public decimal? TotalCorporatePriceConcession { get => _totalCorporatePriceConcession; set => SetField(ref _totalCorporatePriceConcession, value); }
 
         /// <summary>
         /// Lock Request FHA 203k D2 Lesser of Sum(A2+B14)/A4 [3845]

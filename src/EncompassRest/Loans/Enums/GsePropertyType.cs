@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 namespace EncompassRest.Loans.Enums
 {
     /// <summary>
-    /// GSEPropertyType
+    /// GsePropertyType
     /// </summary>
     public enum GsePropertyType
     {
@@ -17,9 +17,8 @@ namespace EncompassRest.Loans.Enums
         /// </summary>
         Condominium = 1,
         /// <summary>
-        /// Co-Operative
+        /// Cooperative
         /// </summary>
-        [Description("Co-Operative")]
         Cooperative = 2,
         /// <summary>
         /// Detached
@@ -63,6 +62,53 @@ namespace EncompassRest.Loans.Enums
         /// MH Advantage
         /// </summary>
         [Description("MH Advantage")]
-        MHAdvantage = 11
+        MHAdvantage = 11,
+        /// <summary>
+        /// Single Family
+        /// </summary>
+        [Description("Single Family")]
+        SingleFamily = 12,
+        /// <summary>
+        /// Townhouse
+        /// </summary>
+        Townhouse = 13,
+        /// <summary>
+        /// 2 to 4 Units
+        /// </summary>
+        [Description("2 to 4 Units")]
+        TwoToFourUnitProperty = 14,
+        /// <summary>
+        /// Multi-Family+4
+        /// </summary>
+        [Description("Multi-Family+4")]
+        MultifamilyMoreThanFourUnits = 15,
+        /// <summary>
+        /// Mobile Home
+        /// </summary>
+        [Description("Mobile Home")]
+        ManufacturedMobileHome = 16,
+        /// <summary>
+        /// Commercial
+        /// </summary>
+        [Description("Commercial")]
+        CommercialNonResidential = 17,
+        /// <summary>
+        /// Home And Business Combined
+        /// </summary>
+        [Description("Home And Business Combined")]
+        HomeAndBusinessCombined = 18,
+        /// <summary>
+        /// Mixed Use
+        /// </summary>
+        [Description("Mixed Use")]
+        MixedUseResidential = 19,
+        /// <summary>
+        /// Farm
+        /// </summary>
+        Farm = 20,
+        /// <summary>
+        /// Land
+        /// </summary>
+        Land = 21
     }
 }

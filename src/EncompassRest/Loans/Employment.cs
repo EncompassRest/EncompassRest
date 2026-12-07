@@ -30,6 +30,8 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _currentEmploymentIndicator;
         private DirtyValue<bool?>? _doesNotApply;
         private DirtyValue<string?>? _email;
+        private DirtyValue<string?>? _employerAlias1;
+        private DirtyValue<string?>? _employerAlias2;
         private DirtyValue<string?>? _employerComments;
         private DirtyValue<string?>? _employerName;
         private DirtyValue<decimal?>? _employmentMonthlyIncomeAmount;
@@ -41,6 +43,7 @@ namespace EncompassRest.Loans
         private DirtyValue<bool?>? _foreignIncome;
         private DirtyValue<string?>? _id;
         private DirtyValue<bool?>? _individualEmployer;
+        private DirtyValue<StringEnumValue<InternalImportSource>>? _internalImportSource;
         private DirtyValue<int?>? _jobTermMonths;
         private DirtyValue<decimal?>? _militaryCombatPay;
         private DirtyValue<bool?>? _militaryEmployer;
@@ -57,14 +60,19 @@ namespace EncompassRest.Loans
         private DirtyValue<StringEnumValue<BorrowerOrCoBorrower>>? _owner;
         private DirtyValue<StringEnumValue<OwnershipInterestType>>? _ownershipInterestType;
         private DirtyValue<string?>? _phoneNumber;
+        private DirtyValue<bool?>? _populatedContactIndicator;
         private DirtyValue<string?>? _positionDescription;
         private DirtyValue<bool?>? _printAttachmentIndicator;
         private DirtyValue<bool?>? _printUserJobTitleIndicator;
         private DirtyValue<bool?>? _printUserNameIndicator;
         private DirtyValue<decimal?>? _quartersAllowance;
         private DirtyValue<decimal?>? _rationsAllowance;
+        private DirtyValue<string?>? _referenceId1;
+        private DirtyValue<string?>? _referenceId2;
         private DirtyValue<bool?>? _seasonalIncome;
         private DirtyValue<bool?>? _selfEmployedIndicator;
+        private DirtyValue<StringEnumValue<ServiceProvider1>>? _serviceProvider1;
+        private DirtyValue<StringEnumValue<ServiceProvider2>>? _serviceProvider2;
         private DirtyValue<string?>? _sourceOfIncomeData;
         private DirtyValue<bool?>? _specialEmployerRelationshipIndicator;
         private DirtyValue<DateTime?>? _startDate;
@@ -189,6 +197,16 @@ namespace EncompassRest.Loans
         public string? Email { get => _email; set => SetField(ref _email, value); }
 
         /// <summary>
+        /// Employment EmployerAlias1 [BENN82], [CENN82]
+        /// </summary>
+        public string? EmployerAlias1 { get => _employerAlias1; set => SetField(ref _employerAlias1, value); }
+
+        /// <summary>
+        /// Employment EmployerAlias2 [BENN83], [CENN83]
+        /// </summary>
+        public string? EmployerAlias2 { get => _employerAlias2; set => SetField(ref _employerAlias2, value); }
+
+        /// <summary>
         /// Employment EmployerComments [BENN31], [CENN31]
         /// </summary>
         public string? EmployerComments { get => _employerComments; set => SetField(ref _employerComments, value); }
@@ -245,6 +263,11 @@ namespace EncompassRest.Loans
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Employer is an Individual\"}")]
         public bool? IndividualEmployer { get => _individualEmployer; set => SetField(ref _individualEmployer, value); }
+
+        /// <summary>
+        /// Employment InternalImportSource [BENN18], [CENN18]
+        /// </summary>
+        public StringEnumValue<InternalImportSource> InternalImportSource { get => _internalImportSource; set => SetField(ref _internalImportSource, value); }
 
         /// <summary>
         /// Employment JobTermMonths [BENN52], [CENN52]
@@ -331,6 +354,12 @@ namespace EncompassRest.Loans
         public string? PhoneNumber { get => _phoneNumber; set => SetField(ref _phoneNumber, value); }
 
         /// <summary>
+        /// Employment PopulatedContactIndicator [BENN84], [CENN84]
+        /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
+        public bool? PopulatedContactIndicator { get => _populatedContactIndicator; set => SetField(ref _populatedContactIndicator, value); }
+
+        /// <summary>
         /// Employment PositionDescription
         /// </summary>
         public string? PositionDescription { get => _positionDescription; set => SetField(ref _positionDescription, value); }
@@ -361,6 +390,16 @@ namespace EncompassRest.Loans
         public decimal? RationsAllowance { get => _rationsAllowance; set => SetField(ref _rationsAllowance, value); }
 
         /// <summary>
+        /// Employment ReferenceId1 [BENN87], [CENN87]
+        /// </summary>
+        public string? ReferenceId1 { get => _referenceId1; set => SetField(ref _referenceId1, value); }
+
+        /// <summary>
+        /// Employment ReferenceId2 [BENN88], [CENN88]
+        /// </summary>
+        public string? ReferenceId2 { get => _referenceId2; set => SetField(ref _referenceId2, value); }
+
+        /// <summary>
         /// Employment SeasonalIncome [BENN76], [CENN76]
         /// </summary>
         [LoanFieldProperty(OptionsJson = "{\"Y\":\"Seasonal Income\"}")]
@@ -372,8 +411,19 @@ namespace EncompassRest.Loans
         public bool? SelfEmployedIndicator { get => _selfEmployedIndicator; set => SetField(ref _selfEmployedIndicator, value); }
 
         /// <summary>
+        /// Employment ServiceProvider1 [BENN85], [CENN85]
+        /// </summary>
+        public StringEnumValue<ServiceProvider1> ServiceProvider1 { get => _serviceProvider1; set => SetField(ref _serviceProvider1, value); }
+
+        /// <summary>
+        /// Employment ServiceProvider2 [BENN86], [CENN86]
+        /// </summary>
+        public StringEnumValue<ServiceProvider2> ServiceProvider2 { get => _serviceProvider2; set => SetField(ref _serviceProvider2, value); }
+
+        /// <summary>
         /// Employment SourceOfIncomeData [BENN81], [CENN81]
         /// </summary>
+        [LoanFieldProperty(ReadOnly = true)]
         public string? SourceOfIncomeData { get => _sourceOfIncomeData; set => SetField(ref _sourceOfIncomeData, value); }
 
         /// <summary>
